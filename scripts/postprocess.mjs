@@ -20,7 +20,7 @@ export async function postprocess(group) {
     const root = "sdks/python/src/wise_sdk/generated";
     await patch(`${root}/core/http_client.py`,
       '        "x-access-token",',
-      '        "x-access-token",\n        "x-2fa-approval",\n        "one-time-token",\n        "x-tw-twcard-card-token",');
+      '        "x-access-token",\n        "x-signature",\n        "x-signature-timestamp",\n        "x-2fa-approval",\n        "one-time-token",\n        "x-tw-twcard-card-token",');
     await patch(`${root}/core/http_client.py`,
       'return response.status_code >= 500 or response.status_code in [429, 408, 409]',
       'return (500 <= response.status_code < 600 or response.status_code in [429, 408]) and (_parse_retry_after(response.headers) or 0) <= MAX_RETRY_DELAY_SECONDS');
@@ -104,7 +104,7 @@ export async function postprocess(group) {
   }
   const fetcher = `${root}/core/fetcher/Fetcher.ts`;
   await patch(fetcher, '    "x-access-token",',
-    '    "x-access-token",\n    "x-2fa-approval",\n    "one-time-token",\n    "x-tw-twcard-card-token",');
+    '    "x-access-token",\n    "x-signature",\n    "x-signature-timestamp",\n    "x-2fa-approval",\n    "one-time-token",\n    "x-tw-twcard-card-token",');
   await patch(fetcher, "response.status >= 200 && response.status < 400", "response.status >= 200 && response.status < 300");
   await patch(fetcher, 'import { getResponseBody } from "./getResponseBody.js";',
     'import { getResponseBody, InvalidJsonResponseError } from "./getResponseBody.js";');
