@@ -13,6 +13,10 @@ export interface Ubo {
     addressFirstLine?: string | undefined;
     /** Address post code. */
     postCode?: string | undefined;
+    /** City of residential address. */
+    city?: string | undefined;
+    /** State or region of residential address. */
+    state?: string | undefined;
     /** Percentage of ownership. */
     ownershipPercentage?: (number | null) | undefined;
 }

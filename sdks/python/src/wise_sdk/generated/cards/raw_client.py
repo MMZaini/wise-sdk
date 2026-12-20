@@ -16,6 +16,7 @@ from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.bad_request_error import BadRequestError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unprocessable_entity_error import UnprocessableEntityError
+from .types.get_permissions_cards_response import GetPermissionsCardsResponse
 from .types.list_cards_response import ListCardsResponse
 from .types.update_status_cards_request_status import UpdateStatusCardsRequestStatus
 from pydantic import ValidationError
@@ -82,9 +83,9 @@ class RawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -140,9 +141,9 @@ class RawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -221,9 +222,9 @@ class RawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -280,9 +281,67 @@ class RawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_permissions(
+        self, *, profile_id: int, card_token: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> HttpResponse[GetPermissionsCardsResponse]:
+        """
+        Retrieves the current spending permissions configured for a card.
+
+        Parameters
+        ----------
+        profile_id : int
+            The ID of the profile that owns the card.
+
+        card_token : str
+            The unique token identifying the card.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetPermissionsCardsResponse]
+            Card permissions retrieved successfully.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            f"spend/profiles/{quote_path_param(profile_id)}/cards/{quote_path_param(card_token)}/spending-permissions",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetPermissionsCardsResponse,
+                    parse_obj_as(
+                        type_=GetPermissionsCardsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -374,9 +433,9 @@ class RawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -449,9 +508,9 @@ class AsyncRawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -507,9 +566,9 @@ class AsyncRawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -588,9 +647,9 @@ class AsyncRawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -647,9 +706,67 @@ class AsyncRawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_permissions(
+        self, *, profile_id: int, card_token: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> AsyncHttpResponse[GetPermissionsCardsResponse]:
+        """
+        Retrieves the current spending permissions configured for a card.
+
+        Parameters
+        ----------
+        profile_id : int
+            The ID of the profile that owns the card.
+
+        card_token : str
+            The unique token identifying the card.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetPermissionsCardsResponse]
+            Card permissions retrieved successfully.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            f"spend/profiles/{quote_path_param(profile_id)}/cards/{quote_path_param(card_token)}/spending-permissions",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetPermissionsCardsResponse,
+                    parse_obj_as(
+                        type_=GetPermissionsCardsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -741,9 +858,9 @@ class AsyncRawCardsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

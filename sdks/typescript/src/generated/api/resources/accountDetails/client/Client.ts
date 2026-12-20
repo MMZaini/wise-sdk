@@ -98,10 +98,7 @@ export class AccountDetailsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -116,88 +113,6 @@ export class AccountDetailsClient {
             _response.rawResponse,
             "POST",
             "/profiles/{profileId}/bank-details",
-        );
-    }
-
-    /**
-     * Returns a list with all the `AVAILABLE` and `ACTIVE` account details for the given profile, including examples. Account receive options can also include local and international details to receive money on the currency balance.
-     *
-     * Example bank account details are returned for any currency where bank account details have not been requested and issued. Examples will always include an `id` of `null`.
-     *
-     * @param {Wise.GetAccountDetailsRequest} request
-     * @param {AccountDetailsClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Wise.TooManyRequestsError}
-     * @throws {@link errors.WiseError}
-     * @throws {@link errors.WiseTimeoutError}
-     *
-     * @example
-     *     await client.accountDetails.get({
-     *         profileId: BigInt("12345678")
-     *     })
-     */
-    public get(
-        request: Wise.GetAccountDetailsRequest,
-        requestOptions?: AccountDetailsClient.RequestOptions,
-    ): core.HttpResponsePromise<Wise.BankAccountDetails[]> {
-        return core.HttpResponsePromise.fromPromise(this.__get(request, requestOptions));
-    }
-
-    private async __get(
-        request: Wise.GetAccountDetailsRequest,
-        requestOptions?: AccountDetailsClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Wise.BankAccountDetails[]>> {
-        const { profileId } = request;
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "X-External-Correlation-Id":
-                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)).api,
-                `profiles/${core.url.encodePathParam(profileId)}/account-details`,
-            ),
-            method: "GET",
-            headers: _headers,
-            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Wise.BankAccountDetails[], rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.WiseError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "GET",
-            "/profiles/{profileId}/account-details",
         );
     }
 
@@ -275,10 +190,7 @@ export class AccountDetailsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

@@ -7,12 +7,49 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .access_error import AccessError
+    from .account_details import AccountDetails
+    from .account_details_state import AccountDetailsState
+    from .account_identification import AccountIdentification
+    from .account_identification_be_account_identification import AccountIdentificationBeAccountIdentification
+    from .account_identification_gb_account_identification import AccountIdentificationGbAccountIdentification
+    from .account_identification_us_account_identification import AccountIdentificationUsAccountIdentification
     from .account_info import AccountInfo
+    from .account_intent import AccountIntent
+    from .account_intent2 import AccountIntent2
+    from .account_intent2six import AccountIntent2Six
+    from .account_intent2six_detail import AccountIntent2SixDetail
+    from .account_intent2zero import AccountIntent2Zero
+    from .account_intent2zero_errors_item import AccountIntent2ZeroErrorsItem
+    from .account_intent2zero_errors_item_attributes import AccountIntent2ZeroErrorsItemAttributes
+    from .account_intent2zero_errors_item_code import AccountIntent2ZeroErrorsItemCode
+    from .account_intent2zero_errors_item_ref import AccountIntent2ZeroErrorsItemRef
+    from .account_intent_submission_data import AccountIntentSubmissionData
+    from .account_intent_submission_data_data import AccountIntentSubmissionDataData
+    from .account_owner_details import AccountOwnerDetails
+    from .account_owner_details_dto import AccountOwnerDetailsDto
+    from .account_purpose import AccountPurpose
+    from .account_purpose2 import AccountPurpose2
+    from .account_purpose2six import AccountPurpose2Six
+    from .account_purpose2six_detail import AccountPurpose2SixDetail
+    from .account_purpose2zero import AccountPurpose2Zero
+    from .account_purpose2zero_errors_item import AccountPurpose2ZeroErrorsItem
+    from .account_purpose2zero_errors_item_attributes import AccountPurpose2ZeroErrorsItemAttributes
+    from .account_purpose2zero_errors_item_code import AccountPurpose2ZeroErrorsItemCode
+    from .account_purpose2zero_errors_item_ref import AccountPurpose2ZeroErrorsItemRef
+    from .account_purpose_submission_data import AccountPurposeSubmissionData
+    from .account_purpose_submission_data_data import AccountPurposeSubmissionDataData
+    from .account_purpose_submission_data_data_account_purpose import AccountPurposeSubmissionDataDataAccountPurpose
     from .account_requirements_response import AccountRequirementsResponse
     from .account_requirements_response_item import AccountRequirementsResponseItem
     from .account_requirements_response_item_fields_item import AccountRequirementsResponseItemFieldsItem
     from .account_requirements_response_item_fields_item_group_item import (
         AccountRequirementsResponseItemFieldsItemGroupItem,
+    )
+    from .account_requirements_response_item_fields_item_group_item_validation_async import (
+        AccountRequirementsResponseItemFieldsItemGroupItemValidationAsync,
+    )
+    from .account_requirements_response_item_fields_item_group_item_validation_async_params_item import (
+        AccountRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem,
     )
     from .account_requirements_response_item_fields_item_group_item_values_allowed_item import (
         AccountRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem,
@@ -26,6 +63,7 @@ if typing.TYPE_CHECKING:
     from .address3 import Address3
     from .address4 import Address4
     from .address5 import Address5
+    from .address6 import Address6
     from .address_requirements_response import AddressRequirementsResponse
     from .address_requirements_response_item import AddressRequirementsResponseItem
     from .address_requirements_response_item_fields_item import AddressRequirementsResponseItemFieldsItem
@@ -35,12 +73,27 @@ if typing.TYPE_CHECKING:
     from .address_requirements_response_item_fields_item_group_item_type import (
         AddressRequirementsResponseItemFieldsItemGroupItemType,
     )
+    from .address_requirements_response_item_fields_item_group_item_validation_async import (
+        AddressRequirementsResponseItemFieldsItemGroupItemValidationAsync,
+    )
+    from .address_requirements_response_item_fields_item_group_item_validation_async_params_item import (
+        AddressRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem,
+    )
     from .address_requirements_response_item_fields_item_group_item_values_allowed_item import (
         AddressRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem,
     )
     from .address_response import AddressResponse
+    from .allocation_type import AllocationType
     from .amount import Amount
     from .amounts import Amounts
+    from .annual_volume import AnnualVolume
+    from .annual_volume2 import AnnualVolume2
+    from .annual_volume2five import AnnualVolume2Five
+    from .annual_volume2five_detail import AnnualVolume2FiveDetail
+    from .annual_volume2six import AnnualVolume2Six
+    from .annual_volume2six_detail import AnnualVolume2SixDetail
+    from .annual_volume_submission_data import AnnualVolumeSubmissionData
+    from .annual_volume_submission_data_data import AnnualVolumeSubmissionDataData
     from .authorization_code_grant import AuthorizationCodeGrant
     from .bad_request_error_body import BadRequestErrorBody
     from .bad_request_error_body_errors_item import BadRequestErrorBodyErrorsItem
@@ -50,13 +103,258 @@ if typing.TYPE_CHECKING:
     from .bank_details import BankDetails
     from .bank_details2 import BankDetails2
     from .bank_details_address import BankDetailsAddress
+    from .be_account_identification import BeAccountIdentification
     from .bic import Bic
+    from .business_annual_income import BusinessAnnualIncome
+    from .business_annual_income2 import BusinessAnnualIncome2
+    from .business_annual_income2five import BusinessAnnualIncome2Five
+    from .business_annual_income2five_detail import BusinessAnnualIncome2FiveDetail
+    from .business_annual_income2six import BusinessAnnualIncome2Six
+    from .business_annual_income2six_detail import BusinessAnnualIncome2SixDetail
+    from .business_annual_income_submission_data import BusinessAnnualIncomeSubmissionData
+    from .business_annual_income_submission_data_data import BusinessAnnualIncomeSubmissionDataData
+    from .business_authorisation_id import BusinessAuthorisationId
+    from .business_authorisation_id2 import BusinessAuthorisationId2
+    from .business_authorisation_id2eight import BusinessAuthorisationId2Eight
+    from .business_authorisation_id2eight_detail import BusinessAuthorisationId2EightDetail
+    from .business_authorisation_id2one import BusinessAuthorisationId2One
+    from .business_authorisation_id2one_errors_item import BusinessAuthorisationId2OneErrorsItem
+    from .business_authorisation_id2one_errors_item_code import BusinessAuthorisationId2OneErrorsItemCode
+    from .business_authorisation_id2one_errors_item_ref import BusinessAuthorisationId2OneErrorsItemRef
+    from .business_authorisation_id2two import BusinessAuthorisationId2Two
+    from .business_authorisation_id2two_errors_item import BusinessAuthorisationId2TwoErrorsItem
+    from .business_authorisation_id2two_errors_item_attributes import BusinessAuthorisationId2TwoErrorsItemAttributes
+    from .business_authorisation_id2two_errors_item_code import BusinessAuthorisationId2TwoErrorsItemCode
+    from .business_authorisation_id2two_errors_item_ref import BusinessAuthorisationId2TwoErrorsItemRef
+    from .business_authorisation_id2zero import BusinessAuthorisationId2Zero
+    from .business_authorisation_id2zero_errors_item import BusinessAuthorisationId2ZeroErrorsItem
+    from .business_authorisation_id2zero_errors_item_code import BusinessAuthorisationId2ZeroErrorsItemCode
+    from .business_authorisation_id2zero_errors_item_ref import BusinessAuthorisationId2ZeroErrorsItemRef
+    from .business_authorisation_id_submission_data import BusinessAuthorisationIdSubmissionData
+    from .business_authorisation_id_submission_data_data import BusinessAuthorisationIdSubmissionDataData
+    from .business_authorisation_letter import BusinessAuthorisationLetter
+    from .business_authorisation_letter2 import BusinessAuthorisationLetter2
+    from .business_authorisation_letter2four import BusinessAuthorisationLetter2Four
+    from .business_authorisation_letter2four_detail import BusinessAuthorisationLetter2FourDetail
+    from .business_authorisation_letter_submission_data import BusinessAuthorisationLetterSubmissionData
+    from .business_controlling_person import BusinessControllingPerson
+    from .business_controlling_person2 import BusinessControllingPerson2
+    from .business_controlling_person2five import BusinessControllingPerson2Five
+    from .business_controlling_person2five_detail import BusinessControllingPerson2FiveDetail
+    from .business_controlling_person_submission_data import BusinessControllingPersonSubmissionData
+    from .business_controlling_person_submission_data_data import BusinessControllingPersonSubmissionDataData
+    from .business_controlling_person_submission_data_data_business_title import (
+        BusinessControllingPersonSubmissionDataDataBusinessTitle,
+    )
+    from .business_directors_check import BusinessDirectorsCheck
+    from .business_directors_check2 import BusinessDirectorsCheck2
+    from .business_directors_check2four import BusinessDirectorsCheck2Four
+    from .business_directors_check2four_detail import BusinessDirectorsCheck2FourDetail
+    from .business_directors_check_submission_data import BusinessDirectorsCheckSubmissionData
+    from .business_income_classification import BusinessIncomeClassification
+    from .business_income_classification2 import BusinessIncomeClassification2
+    from .business_income_classification2five import BusinessIncomeClassification2Five
+    from .business_income_classification2five_detail import BusinessIncomeClassification2FiveDetail
+    from .business_income_classification_submission_data import BusinessIncomeClassificationSubmissionData
+    from .business_income_classification_submission_data_data import BusinessIncomeClassificationSubmissionDataData
+    from .business_income_classification_submission_data_data_classification_type import (
+        BusinessIncomeClassificationSubmissionDataDataClassificationType,
+    )
+    from .business_incorporation_date import BusinessIncorporationDate
+    from .business_incorporation_date2 import BusinessIncorporationDate2
+    from .business_incorporation_date2five import BusinessIncorporationDate2Five
+    from .business_incorporation_date2five_detail import BusinessIncorporationDate2FiveDetail
+    from .business_incorporation_date_submission_data import BusinessIncorporationDateSubmissionData
+    from .business_incorporation_date_submission_data_data import BusinessIncorporationDateSubmissionDataData
+    from .business_monthly_volume import BusinessMonthlyVolume
+    from .business_monthly_volume2 import BusinessMonthlyVolume2
+    from .business_monthly_volume2five import BusinessMonthlyVolume2Five
+    from .business_monthly_volume2five_detail import BusinessMonthlyVolume2FiveDetail
+    from .business_monthly_volume2six import BusinessMonthlyVolume2Six
+    from .business_monthly_volume2six_detail import BusinessMonthlyVolume2SixDetail
+    from .business_monthly_volume_submission_data import BusinessMonthlyVolumeSubmissionData
+    from .business_monthly_volume_submission_data_data import BusinessMonthlyVolumeSubmissionDataData
     from .business_originator import BusinessOriginator
+    from .business_ownership_attestation import BusinessOwnershipAttestation
+    from .business_ownership_attestation2 import BusinessOwnershipAttestation2
+    from .business_ownership_attestation2five import BusinessOwnershipAttestation2Five
+    from .business_ownership_attestation2five_detail import BusinessOwnershipAttestation2FiveDetail
+    from .business_ownership_attestation_submission_data import BusinessOwnershipAttestationSubmissionData
+    from .business_ownership_attestation_submission_data_data import BusinessOwnershipAttestationSubmissionDataData
     from .business_profile import BusinessProfile
     from .business_profile_company_role import BusinessProfileCompanyRole
     from .business_profile_contact_details import BusinessProfileContactDetails
     from .business_profile_current_state import BusinessProfileCurrentState
     from .business_profile_type import BusinessProfileType
+    from .business_registration_docs import BusinessRegistrationDocs
+    from .business_registration_docs2 import BusinessRegistrationDocs2
+    from .business_registration_docs2four import BusinessRegistrationDocs2Four
+    from .business_registration_docs2four_detail import BusinessRegistrationDocs2FourDetail
+    from .business_registration_docs_submission_data import BusinessRegistrationDocsSubmissionData
+    from .business_shareholder_contact_details import BusinessShareholderContactDetails
+    from .business_shareholder_contact_details2 import BusinessShareholderContactDetails2
+    from .business_shareholder_contact_details2five import BusinessShareholderContactDetails2Five
+    from .business_shareholder_contact_details2five_detail import BusinessShareholderContactDetails2FiveDetail
+    from .business_shareholder_contact_details_submission_data import BusinessShareholderContactDetailsSubmissionData
+    from .business_shareholder_contact_details_submission_data_data import (
+        BusinessShareholderContactDetailsSubmissionDataData,
+    )
+    from .business_shareholder_contact_details_submission_data_data_business_shareholder_contact_details_item import (
+        BusinessShareholderContactDetailsSubmissionDataDataBusinessShareholderContactDetailsItem,
+    )
+    from .business_shareholders_check import BusinessShareholdersCheck
+    from .business_shareholders_check2 import BusinessShareholdersCheck2
+    from .business_shareholders_check2four import BusinessShareholdersCheck2Four
+    from .business_shareholders_check2four_detail import BusinessShareholdersCheck2FourDetail
+    from .business_shareholders_check_submission_data import BusinessShareholdersCheckSubmissionData
+    from .business_source_of_wealth import BusinessSourceOfWealth
+    from .business_source_of_wealth2 import BusinessSourceOfWealth2
+    from .business_source_of_wealth2six import BusinessSourceOfWealth2Six
+    from .business_source_of_wealth2six_detail import BusinessSourceOfWealth2SixDetail
+    from .business_source_of_wealth2zero import BusinessSourceOfWealth2Zero
+    from .business_source_of_wealth2zero_errors_item import BusinessSourceOfWealth2ZeroErrorsItem
+    from .business_source_of_wealth2zero_errors_item_attributes import BusinessSourceOfWealth2ZeroErrorsItemAttributes
+    from .business_source_of_wealth2zero_errors_item_code import BusinessSourceOfWealth2ZeroErrorsItemCode
+    from .business_source_of_wealth2zero_errors_item_ref import BusinessSourceOfWealth2ZeroErrorsItemRef
+    from .business_source_of_wealth_info import BusinessSourceOfWealthInfo
+    from .business_source_of_wealth_info2 import BusinessSourceOfWealthInfo2
+    from .business_source_of_wealth_info2eight import BusinessSourceOfWealthInfo2Eight
+    from .business_source_of_wealth_info2eight_detail import BusinessSourceOfWealthInfo2EightDetail
+    from .business_source_of_wealth_info2one import BusinessSourceOfWealthInfo2One
+    from .business_source_of_wealth_info2one_errors_item import BusinessSourceOfWealthInfo2OneErrorsItem
+    from .business_source_of_wealth_info2one_errors_item_code import BusinessSourceOfWealthInfo2OneErrorsItemCode
+    from .business_source_of_wealth_info2one_errors_item_ref import BusinessSourceOfWealthInfo2OneErrorsItemRef
+    from .business_source_of_wealth_info2two import BusinessSourceOfWealthInfo2Two
+    from .business_source_of_wealth_info2two_errors_item import BusinessSourceOfWealthInfo2TwoErrorsItem
+    from .business_source_of_wealth_info2two_errors_item_attributes import (
+        BusinessSourceOfWealthInfo2TwoErrorsItemAttributes,
+    )
+    from .business_source_of_wealth_info2two_errors_item_code import BusinessSourceOfWealthInfo2TwoErrorsItemCode
+    from .business_source_of_wealth_info2two_errors_item_ref import BusinessSourceOfWealthInfo2TwoErrorsItemRef
+    from .business_source_of_wealth_info2zero import BusinessSourceOfWealthInfo2Zero
+    from .business_source_of_wealth_info2zero_errors_item import BusinessSourceOfWealthInfo2ZeroErrorsItem
+    from .business_source_of_wealth_info2zero_errors_item_code import BusinessSourceOfWealthInfo2ZeroErrorsItemCode
+    from .business_source_of_wealth_info2zero_errors_item_ref import BusinessSourceOfWealthInfo2ZeroErrorsItemRef
+    from .business_source_of_wealth_info_submission_data import BusinessSourceOfWealthInfoSubmissionData
+    from .business_source_of_wealth_info_submission_data_data import BusinessSourceOfWealthInfoSubmissionDataData
+    from .business_source_of_wealth_info_submission_data_data_source_of_wealth_list_item import (
+        BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItem,
+    )
+    from .business_source_of_wealth_info_submission_data_data_source_of_wealth_list_item_business_source_of_wealth_info import (
+        BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItemBusinessSourceOfWealthInfo,
+    )
+    from .business_source_of_wealth_proof import BusinessSourceOfWealthProof
+    from .business_source_of_wealth_proof2 import BusinessSourceOfWealthProof2
+    from .business_source_of_wealth_proof2eight import BusinessSourceOfWealthProof2Eight
+    from .business_source_of_wealth_proof2eight_detail import BusinessSourceOfWealthProof2EightDetail
+    from .business_source_of_wealth_proof2one import BusinessSourceOfWealthProof2One
+    from .business_source_of_wealth_proof2one_errors_item import BusinessSourceOfWealthProof2OneErrorsItem
+    from .business_source_of_wealth_proof2one_errors_item_attributes import (
+        BusinessSourceOfWealthProof2OneErrorsItemAttributes,
+    )
+    from .business_source_of_wealth_proof2one_errors_item_code import BusinessSourceOfWealthProof2OneErrorsItemCode
+    from .business_source_of_wealth_proof2one_errors_item_ref import BusinessSourceOfWealthProof2OneErrorsItemRef
+    from .business_source_of_wealth_proof2two import BusinessSourceOfWealthProof2Two
+    from .business_source_of_wealth_proof2two_errors_item import BusinessSourceOfWealthProof2TwoErrorsItem
+    from .business_source_of_wealth_proof2two_errors_item_code import BusinessSourceOfWealthProof2TwoErrorsItemCode
+    from .business_source_of_wealth_proof2two_errors_item_ref import BusinessSourceOfWealthProof2TwoErrorsItemRef
+    from .business_source_of_wealth_proof2zero import BusinessSourceOfWealthProof2Zero
+    from .business_source_of_wealth_proof2zero_errors_item import BusinessSourceOfWealthProof2ZeroErrorsItem
+    from .business_source_of_wealth_proof2zero_errors_item_attributes import (
+        BusinessSourceOfWealthProof2ZeroErrorsItemAttributes,
+    )
+    from .business_source_of_wealth_proof2zero_errors_item_code import BusinessSourceOfWealthProof2ZeroErrorsItemCode
+    from .business_source_of_wealth_proof2zero_errors_item_ref import BusinessSourceOfWealthProof2ZeroErrorsItemRef
+    from .business_source_of_wealth_proof_submission_data import BusinessSourceOfWealthProofSubmissionData
+    from .business_source_of_wealth_proof_submission_data_data import BusinessSourceOfWealthProofSubmissionDataData
+    from .business_source_of_wealth_proof_submission_data_data_document_type import (
+        BusinessSourceOfWealthProofSubmissionDataDataDocumentType,
+    )
+    from .business_source_of_wealth_proof_submission_data_data_source_of_wealth_type import (
+        BusinessSourceOfWealthProofSubmissionDataDataSourceOfWealthType,
+    )
+    from .business_source_of_wealth_submission_data import BusinessSourceOfWealthSubmissionData
+    from .business_source_of_wealth_submission_data_data import BusinessSourceOfWealthSubmissionDataData
+    from .business_source_of_wealth_submission_data_data_source_of_wealth_list_item import (
+        BusinessSourceOfWealthSubmissionDataDataSourceOfWealthListItem,
+    )
+    from .business_ultimate_beneficial_owner_id import BusinessUltimateBeneficialOwnerId
+    from .business_ultimate_beneficial_owner_id2 import BusinessUltimateBeneficialOwnerId2
+    from .business_ultimate_beneficial_owner_id2nine import BusinessUltimateBeneficialOwnerId2Nine
+    from .business_ultimate_beneficial_owner_id2nine_detail import BusinessUltimateBeneficialOwnerId2NineDetail
+    from .business_ultimate_beneficial_owner_id2one import BusinessUltimateBeneficialOwnerId2One
+    from .business_ultimate_beneficial_owner_id2one_errors_item import BusinessUltimateBeneficialOwnerId2OneErrorsItem
+    from .business_ultimate_beneficial_owner_id2one_errors_item_code import (
+        BusinessUltimateBeneficialOwnerId2OneErrorsItemCode,
+    )
+    from .business_ultimate_beneficial_owner_id2one_errors_item_ref import (
+        BusinessUltimateBeneficialOwnerId2OneErrorsItemRef,
+    )
+    from .business_ultimate_beneficial_owner_id2three import BusinessUltimateBeneficialOwnerId2Three
+    from .business_ultimate_beneficial_owner_id2three_errors_item import (
+        BusinessUltimateBeneficialOwnerId2ThreeErrorsItem,
+    )
+    from .business_ultimate_beneficial_owner_id2three_errors_item_code import (
+        BusinessUltimateBeneficialOwnerId2ThreeErrorsItemCode,
+    )
+    from .business_ultimate_beneficial_owner_id2three_errors_item_ref import (
+        BusinessUltimateBeneficialOwnerId2ThreeErrorsItemRef,
+    )
+    from .business_ultimate_beneficial_owner_id2two import BusinessUltimateBeneficialOwnerId2Two
+    from .business_ultimate_beneficial_owner_id2two_errors_item import BusinessUltimateBeneficialOwnerId2TwoErrorsItem
+    from .business_ultimate_beneficial_owner_id2two_errors_item_attributes import (
+        BusinessUltimateBeneficialOwnerId2TwoErrorsItemAttributes,
+    )
+    from .business_ultimate_beneficial_owner_id2two_errors_item_code import (
+        BusinessUltimateBeneficialOwnerId2TwoErrorsItemCode,
+    )
+    from .business_ultimate_beneficial_owner_id2two_errors_item_ref import (
+        BusinessUltimateBeneficialOwnerId2TwoErrorsItemRef,
+    )
+    from .business_ultimate_beneficial_owner_id2zero import BusinessUltimateBeneficialOwnerId2Zero
+    from .business_ultimate_beneficial_owner_id2zero_errors_item import BusinessUltimateBeneficialOwnerId2ZeroErrorsItem
+    from .business_ultimate_beneficial_owner_id2zero_errors_item_code import (
+        BusinessUltimateBeneficialOwnerId2ZeroErrorsItemCode,
+    )
+    from .business_ultimate_beneficial_owner_id2zero_errors_item_ref import (
+        BusinessUltimateBeneficialOwnerId2ZeroErrorsItemRef,
+    )
+    from .business_ultimate_beneficial_owner_id_files import BusinessUltimateBeneficialOwnerIdFiles
+    from .business_ultimate_beneficial_owner_id_files_submission_data import (
+        BusinessUltimateBeneficialOwnerIdFilesSubmissionData,
+    )
+    from .business_ultimate_beneficial_owner_id_files_submission_data_data import (
+        BusinessUltimateBeneficialOwnerIdFilesSubmissionDataData,
+    )
+    from .business_ultimate_beneficial_owner_id_files_submission_data_data_document_type import (
+        BusinessUltimateBeneficialOwnerIdFilesSubmissionDataDataDocumentType,
+    )
+    from .business_ultimate_beneficial_owner_id_one import BusinessUltimateBeneficialOwnerIdOne
+    from .business_ultimate_beneficial_owner_id_one_submission_data import (
+        BusinessUltimateBeneficialOwnerIdOneSubmissionData,
+    )
+    from .business_ultimate_beneficial_owner_id_one_submission_data_data import (
+        BusinessUltimateBeneficialOwnerIdOneSubmissionDataData,
+    )
+    from .business_ultimate_beneficial_owner_id_one_submission_data_data_document_type import (
+        BusinessUltimateBeneficialOwnerIdOneSubmissionDataDataDocumentType,
+    )
+    from .business_use_case import BusinessUseCase
+    from .business_use_case2 import BusinessUseCase2
+    from .business_use_case2one import BusinessUseCase2One
+    from .business_use_case2one_errors_item import BusinessUseCase2OneErrorsItem
+    from .business_use_case2one_errors_item_attributes import BusinessUseCase2OneErrorsItemAttributes
+    from .business_use_case2one_errors_item_code import BusinessUseCase2OneErrorsItemCode
+    from .business_use_case2one_errors_item_ref import BusinessUseCase2OneErrorsItemRef
+    from .business_use_case2seven import BusinessUseCase2Seven
+    from .business_use_case2seven_detail import BusinessUseCase2SevenDetail
+    from .business_use_case2zero import BusinessUseCase2Zero
+    from .business_use_case2zero_errors_item import BusinessUseCase2ZeroErrorsItem
+    from .business_use_case2zero_errors_item_code import BusinessUseCase2ZeroErrorsItemCode
+    from .business_use_case2zero_errors_item_ref import BusinessUseCase2ZeroErrorsItemRef
+    from .business_use_case_submission_data import BusinessUseCaseSubmissionData
+    from .business_use_case_submission_data_data import BusinessUseCaseSubmissionDataData
+    from .business_use_case_submission_data_data_use_cases_item import BusinessUseCaseSubmissionDataDataUseCasesItem
     from .card_transaction import CardTransaction
     from .card_transaction_billing_amount import CardTransactionBillingAmount
     from .card_transaction_credits_item import CardTransactionCreditsItem
@@ -153,8 +451,11 @@ if typing.TYPE_CHECKING:
     from .create_third_party_transfer_response_content import CreateThirdPartyTransferResponseContent
     from .credit_transfer_type import CreditTransferType
     from .creditor import Creditor
+    from .currency import Currency
     from .currency_code import CurrencyCode
     from .debtor import Debtor
+    from .delivery_update import DeliveryUpdate
+    from .delivery_update_response import DeliveryUpdateResponse
     from .details import Details
     from .details_response import DetailsResponse
     from .direct_debit_account import DirectDebitAccount
@@ -168,12 +469,20 @@ if typing.TYPE_CHECKING:
     from .dispute_sub_status import DisputeSubStatus
     from .entity_not_found_error_error_payload import EntityNotFoundErrorErrorPayload
     from .error400bad_request import Error400BadRequest
+    from .error400validation import Error400Validation
     from .error401unauthorized import Error401Unauthorized
+    from .error401unauthorized2 import Error401Unauthorized2
     from .error403forbidden import Error403Forbidden
+    from .error403forbidden2 import Error403Forbidden2
     from .error404not_found import Error404NotFound
     from .error409conflict import Error409Conflict
+    from .error429too_many_requests import Error429TooManyRequests
     from .error_response import ErrorResponse
+    from .error_response2 import ErrorResponse2
     from .fees import Fees
+    from .file_purpose import FilePurpose
+    from .file_upload_request import FileUploadRequest
+    from .file_upload_response import FileUploadResponse
     from .financial_institution import FinancialInstitution
     from .forbidden_error_body import ForbiddenErrorBody
     from .funding_error_code import FundingErrorCode
@@ -197,7 +506,11 @@ if typing.TYPE_CHECKING:
     from .funding_response_mixin import FundingResponseMixin
     from .funding_response_trusted_pre_fund import FundingResponseTrustedPreFund
     from .funding_response_trusted_pre_fund_bulk import FundingResponseTrustedPreFundBulk
+    from .funding_source import FundingSource
     from .funding_status import FundingStatus
+    from .gb_account_identification import GbAccountIdentification
+    from .get_payment_intent_response_content import GetPaymentIntentResponseContent
+    from .get_settlement_allocation_response_content import GetSettlementAllocationResponseContent
     from .get_third_party_transfer_response_content import GetThirdPartyTransferResponseContent
     from .gpi_tracking import GpiTracking
     from .gpi_tracking_cancellation_request_status import GpiTrackingCancellationRequestStatus
@@ -209,18 +522,139 @@ if typing.TYPE_CHECKING:
     from .gpi_tracking_money import GpiTrackingMoney
     from .gpi_tracking_settlement_method import GpiTrackingSettlementMethod
     from .gpi_tracking_status_reason import GpiTrackingStatusReason
+    from .id_document import IdDocument
+    from .id_document2 import IdDocument2
+    from .id_document2nine import IdDocument2Nine
+    from .id_document2nine_detail import IdDocument2NineDetail
+    from .id_document2one import IdDocument2One
+    from .id_document2one_errors_item import IdDocument2OneErrorsItem
+    from .id_document2one_errors_item_attributes import IdDocument2OneErrorsItemAttributes
+    from .id_document2one_errors_item_code import IdDocument2OneErrorsItemCode
+    from .id_document2one_errors_item_ref import IdDocument2OneErrorsItemRef
+    from .id_document2three import IdDocument2Three
+    from .id_document2three_errors_item import IdDocument2ThreeErrorsItem
+    from .id_document2three_errors_item_code import IdDocument2ThreeErrorsItemCode
+    from .id_document2three_errors_item_ref import IdDocument2ThreeErrorsItemRef
+    from .id_document2two import IdDocument2Two
+    from .id_document2two_errors_item import IdDocument2TwoErrorsItem
+    from .id_document2two_errors_item_code import IdDocument2TwoErrorsItemCode
+    from .id_document2two_errors_item_ref import IdDocument2TwoErrorsItemRef
+    from .id_document2zero import IdDocument2Zero
+    from .id_document2zero_errors_item import IdDocument2ZeroErrorsItem
+    from .id_document2zero_errors_item_attributes import IdDocument2ZeroErrorsItemAttributes
+    from .id_document2zero_errors_item_code import IdDocument2ZeroErrorsItemCode
+    from .id_document2zero_errors_item_ref import IdDocument2ZeroErrorsItemRef
+    from .id_document_submission_data import IdDocumentSubmissionData
+    from .id_document_submission_data_data import IdDocumentSubmissionDataData
+    from .id_document_submission_data_data_document_type import IdDocumentSubmissionDataDataDocumentType
+    from .income import Income
+    from .income2 import Income2
+    from .income2five import Income2Five
+    from .income2five_detail import Income2FiveDetail
+    from .income2six import Income2Six
+    from .income2six_detail import Income2SixDetail
+    from .income_submission_data import IncomeSubmissionData
+    from .income_submission_data_data import IncomeSubmissionDataData
+    from .income_submission_data_data_income_type import IncomeSubmissionDataDataIncomeType
     from .incoming_transfer import IncomingTransfer
     from .incoming_transfer_scheme import IncomingTransferScheme
     from .incoming_transfer_state import IncomingTransferState
+    from .india_transfer_purpose import IndiaTransferPurpose
+    from .india_transfer_purpose2 import IndiaTransferPurpose2
+    from .india_transfer_purpose2eight import IndiaTransferPurpose2Eight
+    from .india_transfer_purpose2eight_errors_item import IndiaTransferPurpose2EightErrorsItem
+    from .india_transfer_purpose2eight_errors_item_code import IndiaTransferPurpose2EightErrorsItemCode
+    from .india_transfer_purpose2eight_errors_item_ref import IndiaTransferPurpose2EightErrorsItemRef
+    from .india_transfer_purpose2five import IndiaTransferPurpose2Five
+    from .india_transfer_purpose2five_errors_item import IndiaTransferPurpose2FiveErrorsItem
+    from .india_transfer_purpose2five_errors_item_code import IndiaTransferPurpose2FiveErrorsItemCode
+    from .india_transfer_purpose2five_errors_item_ref import IndiaTransferPurpose2FiveErrorsItemRef
+    from .india_transfer_purpose2four import IndiaTransferPurpose2Four
+    from .india_transfer_purpose2four_errors_item import IndiaTransferPurpose2FourErrorsItem
+    from .india_transfer_purpose2four_errors_item_code import IndiaTransferPurpose2FourErrorsItemCode
+    from .india_transfer_purpose2four_errors_item_ref import IndiaTransferPurpose2FourErrorsItemRef
+    from .india_transfer_purpose2fourteen import IndiaTransferPurpose2Fourteen
+    from .india_transfer_purpose2fourteen_detail import IndiaTransferPurpose2FourteenDetail
+    from .india_transfer_purpose2one import IndiaTransferPurpose2One
+    from .india_transfer_purpose2one_errors_item import IndiaTransferPurpose2OneErrorsItem
+    from .india_transfer_purpose2one_errors_item_code import IndiaTransferPurpose2OneErrorsItemCode
+    from .india_transfer_purpose2one_errors_item_ref import IndiaTransferPurpose2OneErrorsItemRef
+    from .india_transfer_purpose2seven import IndiaTransferPurpose2Seven
+    from .india_transfer_purpose2seven_errors_item import IndiaTransferPurpose2SevenErrorsItem
+    from .india_transfer_purpose2seven_errors_item_code import IndiaTransferPurpose2SevenErrorsItemCode
+    from .india_transfer_purpose2seven_errors_item_ref import IndiaTransferPurpose2SevenErrorsItemRef
+    from .india_transfer_purpose2six import IndiaTransferPurpose2Six
+    from .india_transfer_purpose2six_errors_item import IndiaTransferPurpose2SixErrorsItem
+    from .india_transfer_purpose2six_errors_item_code import IndiaTransferPurpose2SixErrorsItemCode
+    from .india_transfer_purpose2six_errors_item_ref import IndiaTransferPurpose2SixErrorsItemRef
+    from .india_transfer_purpose2three import IndiaTransferPurpose2Three
+    from .india_transfer_purpose2three_errors_item import IndiaTransferPurpose2ThreeErrorsItem
+    from .india_transfer_purpose2three_errors_item_code import IndiaTransferPurpose2ThreeErrorsItemCode
+    from .india_transfer_purpose2three_errors_item_ref import IndiaTransferPurpose2ThreeErrorsItemRef
+    from .india_transfer_purpose2two import IndiaTransferPurpose2Two
+    from .india_transfer_purpose2two_errors_item import IndiaTransferPurpose2TwoErrorsItem
+    from .india_transfer_purpose2two_errors_item_code import IndiaTransferPurpose2TwoErrorsItemCode
+    from .india_transfer_purpose2two_errors_item_ref import IndiaTransferPurpose2TwoErrorsItemRef
+    from .india_transfer_purpose2zero import IndiaTransferPurpose2Zero
+    from .india_transfer_purpose2zero_errors_item import IndiaTransferPurpose2ZeroErrorsItem
+    from .india_transfer_purpose2zero_errors_item_code import IndiaTransferPurpose2ZeroErrorsItemCode
+    from .india_transfer_purpose2zero_errors_item_ref import IndiaTransferPurpose2ZeroErrorsItemRef
+    from .india_transfer_purpose_submission_data import IndiaTransferPurposeSubmissionData
+    from .india_transfer_purpose_submission_data_data import IndiaTransferPurposeSubmissionDataData
+    from .india_transfer_purpose_submission_data_data_code import IndiaTransferPurposeSubmissionDataDataCode
     from .internal_server_error_body import InternalServerErrorBody
     from .invalid_request_error_error_payload import InvalidRequestErrorErrorPayload
+    from .invalid_submission_data import InvalidSubmissionData
+    from .invalid_submission_data_errors_item import InvalidSubmissionDataErrorsItem
+    from .invalid_submission_data_errors_item_code import InvalidSubmissionDataErrorsItemCode
+    from .invalid_submission_data_errors_item_ref import InvalidSubmissionDataErrorsItemRef
     from .iso20022address import Iso20022Address
+    from .jpn_business_cert import JpnBusinessCert
+    from .jpn_business_cert2 import JpnBusinessCert2
+    from .jpn_business_cert2four import JpnBusinessCert2Four
+    from .jpn_business_cert2four_detail import JpnBusinessCert2FourDetail
+    from .jpn_business_cert_submission_data import JpnBusinessCertSubmissionData
+    from .jpn_personal_mynumber import JpnPersonalMynumber
+    from .jpn_personal_mynumber2 import JpnPersonalMynumber2
+    from .jpn_personal_mynumber2six import JpnPersonalMynumber2Six
+    from .jpn_personal_mynumber2six_detail import JpnPersonalMynumber2SixDetail
+    from .jpn_personal_mynumber2zero import JpnPersonalMynumber2Zero
+    from .jpn_personal_mynumber2zero_errors_item import JpnPersonalMynumber2ZeroErrorsItem
+    from .jpn_personal_mynumber2zero_errors_item_code import JpnPersonalMynumber2ZeroErrorsItemCode
+    from .jpn_personal_mynumber2zero_errors_item_ref import JpnPersonalMynumber2ZeroErrorsItemRef
+    from .jpn_personal_mynumber_submission_data import JpnPersonalMynumberSubmissionData
+    from .jpn_personal_mynumber_submission_data_data import JpnPersonalMynumberSubmissionDataData
+    from .jpn_personal_mynumber_submission_data_data_document_type import (
+        JpnPersonalMynumberSubmissionDataDataDocumentType,
+    )
+    from .kyc_review_id import KycReviewId
+    from .kyc_review_not_accepting_submissions import KycReviewNotAcceptingSubmissions
+    from .kyc_review_not_accepting_submissions_errors_item import KycReviewNotAcceptingSubmissionsErrorsItem
+    from .kyc_review_not_accepting_submissions_errors_item_code import KycReviewNotAcceptingSubmissionsErrorsItemCode
+    from .kyc_review_not_accepting_submissions_errors_item_ref import KycReviewNotAcceptingSubmissionsErrorsItemRef
+    from .legal_entity_shareholder import LegalEntityShareholder
+    from .legal_entity_shareholder2 import LegalEntityShareholder2
+    from .legal_entity_shareholder2five import LegalEntityShareholder2Five
+    from .legal_entity_shareholder2five_detail import LegalEntityShareholder2FiveDetail
+    from .legal_entity_shareholder_submission_data import LegalEntityShareholderSubmissionData
+    from .legal_entity_shareholder_submission_data_data import LegalEntityShareholderSubmissionDataData
+    from .legal_entity_shareholder_submission_data_data_legal_entity_shareholders_item import (
+        LegalEntityShareholderSubmissionDataDataLegalEntityShareholdersItem,
+    )
     from .legal_entity_type_response import LegalEntityTypeResponse
     from .lookup_gpi_tracking_response_content import LookupGpiTrackingResponseContent
     from .message_submission_response import MessageSubmissionResponse
     from .message_submission_response_author import MessageSubmissionResponseAuthor
     from .message_submission_response_type import MessageSubmissionResponseType
     from .message_submission_type import MessageSubmissionType
+    from .missing_kyc_review_id import MissingKycReviewId
+    from .missing_kyc_review_id_errors_item import MissingKycReviewIdErrorsItem
+    from .missing_kyc_review_id_errors_item_code import MissingKycReviewIdErrorsItemCode
+    from .missing_kyc_review_id_errors_item_ref import MissingKycReviewIdErrorsItemRef
+    from .missing_submission_data import MissingSubmissionData
+    from .missing_submission_data_errors_item import MissingSubmissionDataErrorsItem
+    from .missing_submission_data_errors_item_code import MissingSubmissionDataErrorsItemCode
+    from .missing_submission_data_errors_item_ref import MissingSubmissionDataErrorsItemRef
     from .money import Money
     from .name import Name
     from .name_response import NameResponse
@@ -243,19 +677,45 @@ if typing.TYPE_CHECKING:
     from .pay_in_details_bank_address import PayInDetailsBankAddress
     from .pay_in_details_transfer_wise_address import PayInDetailsTransferWiseAddress
     from .pay_in_details_type import PayInDetailsType
+    from .payin_session_payin_initiation_resource import PayinSessionPayinInitiationResource
+    from .payin_session_payin_initiation_resource_failure_reason import PayinSessionPayinInitiationResourceFailureReason
+    from .payin_session_payin_initiation_resource_status import PayinSessionPayinInitiationResourceStatus
     from .payment import Payment
     from .payment_already_exists_error_error_payload import PaymentAlreadyExistsErrorErrorPayload
-    from .payment_initiation import PaymentInitiation
-    from .payment_initiation_status import PaymentInitiationStatus
-    from .payment_initiation_type import PaymentInitiationType
+    from .payment_initiation import PaymentInitiation, PaymentInitiation_DirectDebit, PaymentInitiation_PayinSession
+    from .payment_initiation_direct_debit import PaymentInitiationDirectDebit
+    from .payment_initiation_direct_debit_request import PaymentInitiationDirectDebitRequest
+    from .payment_initiation_direct_debit_status import PaymentInitiationDirectDebitStatus
+    from .payment_initiation_payin_session import PaymentInitiationPayinSession
+    from .payment_initiation_payin_session_request import PaymentInitiationPayinSessionRequest
+    from .payment_initiation_payin_session_status import PaymentInitiationPayinSessionStatus
+    from .payment_instrument_details_resource import PaymentInstrumentDetailsResource
+    from .payment_instrument_details_resource_disconnect_reason import PaymentInstrumentDetailsResourceDisconnectReason
+    from .payment_instrument_details_resource_status import PaymentInstrumentDetailsResourceStatus
+    from .payment_intent_response import PaymentIntentResponse
+    from .payment_intent_state import PaymentIntentState
     from .personal_profile import PersonalProfile
     from .personal_profile_contact_details import PersonalProfileContactDetails
     from .personal_profile_current_state import PersonalProfileCurrentState
+    from .personal_proof_of_address import PersonalProofOfAddress
+    from .personal_proof_of_address2 import PersonalProofOfAddress2
+    from .personal_proof_of_address2four import PersonalProofOfAddress2Four
+    from .personal_proof_of_address2four_detail import PersonalProofOfAddress2FourDetail
+    from .personal_proof_of_address_submission_data import PersonalProofOfAddressSubmissionData
     from .phone_number import PhoneNumber
     from .private_originator import PrivateOriginator
     from .production_status import ProductionStatus
     from .production_status_status import ProductionStatusStatus
     from .profile_address import ProfileAddress
+    from .proof_of_trading_address import ProofOfTradingAddress
+    from .proof_of_trading_address2 import ProofOfTradingAddress2
+    from .proof_of_trading_address2five import ProofOfTradingAddress2Five
+    from .proof_of_trading_address2five_detail import ProofOfTradingAddress2FiveDetail
+    from .proof_of_trading_address_submission_data import ProofOfTradingAddressSubmissionData
+    from .proof_of_trading_address_submission_data_data import ProofOfTradingAddressSubmissionDataData
+    from .proof_of_trading_address_submission_data_data_document_type import (
+        ProofOfTradingAddressSubmissionDataDataDocumentType,
+    )
     from .recipient_create_request import RecipientCreateRequest
     from .recipient_create_request_details import RecipientCreateRequestDetails
     from .recipient_create_request_details_legal_type import RecipientCreateRequestDetailsLegalType
@@ -265,9 +725,66 @@ if typing.TYPE_CHECKING:
         RecipientCreateRequestUltimateBeneficiaryBankAddress,
     )
     from .recipient_create_request_ultimate_beneficiary_name import RecipientCreateRequestUltimateBeneficiaryName
+    from .recipient_type import RecipientType
     from .refresh_token_grant import RefreshTokenGrant
     from .registration_code_grant import RegistrationCodeGrant
+    from .response_body import ResponseBody
+    from .select_requirement_type import SelectRequirementType
+    from .select_requirement_type2 import SelectRequirementType2
+    from .select_requirement_type2five import SelectRequirementType2Five
+    from .select_requirement_type2five_detail import SelectRequirementType2FiveDetail
     from .server_error import ServerError
+    from .settlement_allocation_request import SettlementAllocationRequest
+    from .settlement_allocation_response import SettlementAllocationResponse
+    from .settlement_allocation_state import SettlementAllocationState
+    from .simulation_error import SimulationError
+    from .simulation_errors import SimulationErrors
+    from .source_of_funds import SourceOfFunds
+    from .source_of_funds2 import SourceOfFunds2
+    from .source_of_funds2five import SourceOfFunds2Five
+    from .source_of_funds2five_detail import SourceOfFunds2FiveDetail
+    from .source_of_funds_submission_data import SourceOfFundsSubmissionData
+    from .source_of_funds_submission_data_data import SourceOfFundsSubmissionDataData
+    from .source_of_wealth import SourceOfWealth
+    from .source_of_wealth2 import SourceOfWealth2
+    from .source_of_wealth2four import SourceOfWealth2Four
+    from .source_of_wealth2four_detail import SourceOfWealth2FourDetail
+    from .source_of_wealth_info import SourceOfWealthInfo
+    from .source_of_wealth_info2 import SourceOfWealthInfo2
+    from .source_of_wealth_info2five import SourceOfWealthInfo2Five
+    from .source_of_wealth_info2five_detail import SourceOfWealthInfo2FiveDetail
+    from .source_of_wealth_info2six import SourceOfWealthInfo2Six
+    from .source_of_wealth_info2six_detail import SourceOfWealthInfo2SixDetail
+    from .source_of_wealth_info_submission_data import SourceOfWealthInfoSubmissionData
+    from .source_of_wealth_info_submission_data_data import SourceOfWealthInfoSubmissionDataData
+    from .source_of_wealth_proof import SourceOfWealthProof
+    from .source_of_wealth_proof2 import SourceOfWealthProof2
+    from .source_of_wealth_proof2five import SourceOfWealthProof2Five
+    from .source_of_wealth_proof2five_detail import SourceOfWealthProof2FiveDetail
+    from .source_of_wealth_proof_submission_data import SourceOfWealthProofSubmissionData
+    from .source_of_wealth_proof_submission_data_data import SourceOfWealthProofSubmissionDataData
+    from .source_of_wealth_submission_data import SourceOfWealthSubmissionData
+    from .ssn_declaration import SsnDeclaration
+    from .ssn_declaration2 import SsnDeclaration2
+    from .ssn_declaration2eight import SsnDeclaration2Eight
+    from .ssn_declaration2eight_detail import SsnDeclaration2EightDetail
+    from .ssn_declaration2one import SsnDeclaration2One
+    from .ssn_declaration2one_errors_item import SsnDeclaration2OneErrorsItem
+    from .ssn_declaration2one_errors_item_code import SsnDeclaration2OneErrorsItemCode
+    from .ssn_declaration2one_errors_item_ref import SsnDeclaration2OneErrorsItemRef
+    from .ssn_declaration2two import SsnDeclaration2Two
+    from .ssn_declaration2two_errors_item import SsnDeclaration2TwoErrorsItem
+    from .ssn_declaration2two_errors_item_attributes import SsnDeclaration2TwoErrorsItemAttributes
+    from .ssn_declaration2two_errors_item_code import SsnDeclaration2TwoErrorsItemCode
+    from .ssn_declaration2two_errors_item_ref import SsnDeclaration2TwoErrorsItemRef
+    from .ssn_declaration_submission_data import SsnDeclarationSubmissionData
+    from .ssn_declaration_submission_data_one import SsnDeclarationSubmissionDataOne
+    from .ssn_declaration_submission_data_one_data import SsnDeclarationSubmissionDataOneData
+    from .ssn_declaration_submission_data_one_data_ssn_unavailable_reason import (
+        SsnDeclarationSubmissionDataOneDataSsnUnavailableReason,
+    )
+    from .ssn_declaration_submission_data_zero import SsnDeclarationSubmissionDataZero
+    from .ssn_declaration_submission_data_zero_data import SsnDeclarationSubmissionDataZeroData
     from .submission_data_file import SubmissionDataFile
     from .submission_data_freeform import SubmissionDataFreeform
     from .submission_data_location_hit import SubmissionDataLocationHit
@@ -282,8 +799,14 @@ if typing.TYPE_CHECKING:
     from .submission_other_other import SubmissionOtherOther
     from .submission_recipient_location import SubmissionRecipientLocation
     from .submission_recipient_location_other import SubmissionRecipientLocationOther
+    from .submission_recipient_location_other_related_to_location import (
+        SubmissionRecipientLocationOtherRelatedToLocation,
+    )
     from .submission_reference_location import SubmissionReferenceLocation
     from .submission_reference_location_other import SubmissionReferenceLocationOther
+    from .submission_reference_location_other_related_to_location import (
+        SubmissionReferenceLocationOtherRelatedToLocation,
+    )
     from .submission_vessel import SubmissionVessel
     from .submission_vessel_vessel import SubmissionVesselVessel
     from .subscription import Subscription
@@ -292,6 +815,43 @@ if typing.TYPE_CHECKING:
     from .subscription_request import SubscriptionRequest
     from .subscription_request_delivery import SubscriptionRequestDelivery
     from .subscription_scope import SubscriptionScope
+    from .tax_residency import TaxResidency
+    from .tax_residency2 import TaxResidency2
+    from .tax_residency2six import TaxResidency2Six
+    from .tax_residency2six_detail import TaxResidency2SixDetail
+    from .tax_residency2zero import TaxResidency2Zero
+    from .tax_residency2zero_errors_item import TaxResidency2ZeroErrorsItem
+    from .tax_residency2zero_errors_item_attributes import TaxResidency2ZeroErrorsItemAttributes
+    from .tax_residency2zero_errors_item_code import TaxResidency2ZeroErrorsItemCode
+    from .tax_residency2zero_errors_item_ref import TaxResidency2ZeroErrorsItemRef
+    from .tax_residency_submission_data import TaxResidencySubmissionData
+    from .tax_residency_submission_data_data import TaxResidencySubmissionDataData
+    from .tax_residency_submission_data_data_data import TaxResidencySubmissionDataDataData
+    from .tax_residency_submission_data_data_data_golden_visa_declaration import (
+        TaxResidencySubmissionDataDataDataGoldenVisaDeclaration,
+    )
+    from .tax_residency_submission_data_data_data_tax_info_list_item import (
+        TaxResidencySubmissionDataDataDataTaxInfoListItem,
+    )
+    from .tax_residency_submission_data_data_data_tax_info_list_item_skip_reason import (
+        TaxResidencySubmissionDataDataDataTaxInfoListItemSkipReason,
+    )
+    from .tax_residency_submission_data_one import TaxResidencySubmissionDataOne
+    from .tax_residency_submission_data_one_data import TaxResidencySubmissionDataOneData
+    from .tax_residency_submission_data_one_data_tax_info_list_item import (
+        TaxResidencySubmissionDataOneDataTaxInfoListItem,
+    )
+    from .tax_residency_submission_data_one_data_tax_info_list_item_skip_reason import (
+        TaxResidencySubmissionDataOneDataTaxInfoListItemSkipReason,
+    )
+    from .tax_residency_submission_data_one_data_tax_info_list_item_tax_id import (
+        TaxResidencySubmissionDataOneDataTaxInfoListItemTaxId,
+    )
+    from .tax_residency_submission_data_zero import TaxResidencySubmissionDataZero
+    from .tax_residency_submission_data_zero_data import TaxResidencySubmissionDataZeroData
+    from .tax_residency_submission_data_zero_data_tax_info_list_item import (
+        TaxResidencySubmissionDataZeroDataTaxInfoListItem,
+    )
     from .test_notification import TestNotification
     from .token_response import TokenResponse
     from .transfer_requirement import TransferRequirement
@@ -306,9 +866,40 @@ if typing.TYPE_CHECKING:
     from .unauthorised_access_error_error_payload import UnauthorisedAccessErrorErrorPayload
     from .unauthorized_error_body import UnauthorizedErrorBody
     from .unexpected_error_error_payload import UnexpectedErrorErrorPayload
+    from .unknown_requirement_type import UnknownRequirementType
+    from .unknown_requirement_type_errors_item import UnknownRequirementTypeErrorsItem
+    from .unknown_requirement_type_errors_item_code import UnknownRequirementTypeErrorsItemCode
+    from .unknown_requirement_type_errors_item_ref import UnknownRequirementTypeErrorsItemRef
     from .unprocessable_entity_error_body import UnprocessableEntityErrorBody
     from .unprocessable_entity_error_body_errors_item import UnprocessableEntityErrorBodyErrorsItem
     from .unsupported_operation_error_error_payload import UnsupportedOperationErrorErrorPayload
+    from .us_account_identification import UsAccountIdentification
+    from .use_case_countries import UseCaseCountries
+    from .use_case_countries2 import UseCaseCountries2
+    from .use_case_countries2one import UseCaseCountries2One
+    from .use_case_countries2one_errors_item import UseCaseCountries2OneErrorsItem
+    from .use_case_countries2one_errors_item_code import UseCaseCountries2OneErrorsItemCode
+    from .use_case_countries2one_errors_item_ref import UseCaseCountries2OneErrorsItemRef
+    from .use_case_countries2seven import UseCaseCountries2Seven
+    from .use_case_countries2seven_detail import UseCaseCountries2SevenDetail
+    from .use_case_countries2zero import UseCaseCountries2Zero
+    from .use_case_countries2zero_errors_item import UseCaseCountries2ZeroErrorsItem
+    from .use_case_countries2zero_errors_item_code import UseCaseCountries2ZeroErrorsItemCode
+    from .use_case_countries2zero_errors_item_ref import UseCaseCountries2ZeroErrorsItemRef
+    from .use_case_countries_submission_data import UseCaseCountriesSubmissionData
+    from .use_case_countries_submission_data_data import UseCaseCountriesSubmissionDataData
+    from .v001 import V001
+    from .v0012 import V0012
+    from .v0012data import V0012Data
+    from .v0012data_from_status import V0012DataFromStatus
+    from .v0012data_resource import V0012DataResource
+    from .v0012data_resource_failure_reason import V0012DataResourceFailureReason
+    from .v0012data_to_status import V0012DataToStatus
+    from .v001data import V001Data
+    from .v001data_from_status import V001DataFromStatus
+    from .v001data_resource import V001DataResource
+    from .v001data_resource_disconnect_reason import V001DataResourceDisconnectReason
+    from .v001data_to_status import V001DataToStatus
     from .v200 import V200
     from .v20010 import V20010
     from .v20010data import V20010Data
@@ -467,122 +1058,132 @@ if typing.TYPE_CHECKING:
     from .v400 import V400
     from .v40010 import V40010
     from .v40010data import V40010Data
-    from .v40010data_order_status import V40010DataOrderStatus
     from .v40010data_resource import V40010DataResource
+    from .v40010data_transaction import V40010DataTransaction
+    from .v40010data_transaction_merchant import V40010DataTransactionMerchant
+    from .v40010data_transaction_money_value import V40010DataTransactionMoneyValue
     from .v40011 import V40011
     from .v40011data import V40011Data
-    from .v40011data_billing_amount import V40011DataBillingAmount
-    from .v40011data_credits_item import V40011DataCreditsItem
-    from .v40011data_credits_item_credited_amount import V40011DataCreditsItemCreditedAmount
-    from .v40011data_debits_item import V40011DataDebitsItem
-    from .v40011data_debits_item_debited_amount import V40011DataDebitsItemDebitedAmount
-    from .v40011data_debits_item_fee import V40011DataDebitsItemFee
-    from .v40011data_debits_item_for_amount import V40011DataDebitsItemForAmount
-    from .v40011data_fees_item import V40011DataFeesItem
-    from .v40011data_merchant import V40011DataMerchant
-    from .v40011data_merchant_category import V40011DataMerchantCategory
-    from .v40011data_merchant_location import V40011DataMerchantLocation
-    from .v40011data_relay_authorisation_data import V40011DataRelayAuthorisationData
+    from .v40011data_order_status import V40011DataOrderStatus
     from .v40011data_resource import V40011DataResource
-    from .v40011data_transaction_amount import V40011DataTransactionAmount
-    from .v40011data_transaction_amount_with_fees import V40011DataTransactionAmountWithFees
     from .v40012 import V40012
     from .v40012data import V40012Data
-    from .v40012data_closing_reason import V40012DataClosingReason
+    from .v40012data_billing_amount import V40012DataBillingAmount
+    from .v40012data_credits_item import V40012DataCreditsItem
+    from .v40012data_credits_item_credited_amount import V40012DataCreditsItemCreditedAmount
+    from .v40012data_debits_item import V40012DataDebitsItem
+    from .v40012data_debits_item_debited_amount import V40012DataDebitsItemDebitedAmount
+    from .v40012data_debits_item_fee import V40012DataDebitsItemFee
+    from .v40012data_debits_item_for_amount import V40012DataDebitsItemForAmount
+    from .v40012data_fees_item import V40012DataFeesItem
+    from .v40012data_merchant import V40012DataMerchant
+    from .v40012data_merchant_category import V40012DataMerchantCategory
+    from .v40012data_merchant_location import V40012DataMerchantLocation
+    from .v40012data_relay_authorisation_data import V40012DataRelayAuthorisationData
     from .v40012data_resource import V40012DataResource
-    from .v40012data_state import V40012DataState
-    from .v40012schema_version import V40012SchemaVersion
+    from .v40012data_transaction_amount import V40012DataTransactionAmount
+    from .v40012data_transaction_amount_with_fees import V40012DataTransactionAmountWithFees
     from .v40013 import V40013
     from .v40013data import V40013Data
+    from .v40013data_closing_reason import V40013DataClosingReason
     from .v40013data_resource import V40013DataResource
+    from .v40013data_state import V40013DataState
+    from .v40013schema_version import V40013SchemaVersion
     from .v40014 import V40014
     from .v40014data import V40014Data
-    from .v40014data_overdraft import V40014DataOverdraft
     from .v40014data_resource import V40014DataResource
     from .v40015 import V40015
     from .v40015data import V40015Data
+    from .v40015data_overdraft import V40015DataOverdraft
     from .v40015data_resource import V40015DataResource
     from .v40016 import V40016
     from .v40016data import V40016Data
-    from .v40016data_current_state import V40016DataCurrentState
     from .v40016data_resource import V40016DataResource
     from .v40017 import V40017
     from .v40017data import V40017Data
+    from .v40017data_current_state import V40017DataCurrentState
     from .v40017data_resource import V40017DataResource
-    from .v40017data_resource_requirements_item_item import V40017DataResourceRequirementsItemItem
-    from .v40017data_resource_requirements_item_item_versions_item import (
-        V40017DataResourceRequirementsItemItemVersionsItem,
-    )
-    from .v40017data_resource_trigger_references_item import V40017DataResourceTriggerReferencesItem
-    from .v40017data_resource_trigger_references_item_type import V40017DataResourceTriggerReferencesItemType
     from .v40018 import V40018
     from .v40018data import V40018Data
-    from .v40018data_current_state import V40018DataCurrentState
-    from .v40018data_deactivation_type import V40018DataDeactivationType
-    from .v40018data_previous_state import V40018DataPreviousState
     from .v40018data_resource import V40018DataResource
+    from .v40018data_resource_requirements_item_item import V40018DataResourceRequirementsItemItem
+    from .v40018data_resource_requirements_item_item_versions_item import (
+        V40018DataResourceRequirementsItemItemVersionsItem,
+    )
+    from .v40018data_resource_trigger_references_item import V40018DataResourceTriggerReferencesItem
+    from .v40018data_resource_trigger_references_item_type import V40018DataResourceTriggerReferencesItemType
     from .v40019 import V40019
     from .v40019data import V40019Data
+    from .v40019data_current_state import V40019DataCurrentState
+    from .v40019data_deactivation_type import V40019DataDeactivationType
+    from .v40019data_previous_state import V40019DataPreviousState
     from .v40019data_resource import V40019DataResource
     from .v4002 import V4002
     from .v40020 import V40020
     from .v40020data import V40020Data
     from .v40020data_resource import V40020DataResource
-    from .v40020data_resource_state import V40020DataResourceState
     from .v40021 import V40021
     from .v40021data import V40021Data
-    from .v40021data_current_status import V40021DataCurrentStatus
-    from .v40021data_previous_status import V40021DataPreviousStatus
     from .v40021data_resource import V40021DataResource
+    from .v40021data_resource_state import V40021DataResourceState
     from .v40022 import V40022
     from .v40022data import V40022Data
+    from .v40022data_current_status import V40022DataCurrentStatus
+    from .v40022data_previous_status import V40022DataPreviousStatus
     from .v40022data_resource import V40022DataResource
-    from .v40022data_resource_details import V40022DataResourceDetails
-    from .v40022data_resource_status import V40022DataResourceStatus
-    from .v40022data_type import V40022DataType
     from .v40023 import V40023
     from .v40023data import V40023Data
-    from .v40023data_action import V40023DataAction
     from .v40023data_resource import V40023DataResource
-    from .v40023data_resource_fee import V40023DataResourceFee
-    from .v40023data_resource_fee_correspondent_item import V40023DataResourceFeeCorrespondentItem
-    from .v40023data_resource_fee_wise_item import V40023DataResourceFeeWiseItem
-    from .v40023data_resource_instructed_amount import V40023DataResourceInstructedAmount
-    from .v40023data_resource_previous_instructing_agents_item import V40023DataResourcePreviousInstructingAgentsItem
-    from .v40023data_resource_previous_instructing_agents_item_address import (
-        V40023DataResourcePreviousInstructingAgentsItemAddress,
-    )
-    from .v40023data_resource_recipient import V40023DataResourceRecipient
-    from .v40023data_resource_recipient_address import V40023DataResourceRecipientAddress
-    from .v40023data_resource_recipient_bank_details import V40023DataResourceRecipientBankDetails
-    from .v40023data_resource_recipient_bank_details_address import V40023DataResourceRecipientBankDetailsAddress
-    from .v40023data_resource_sender import V40023DataResourceSender
-    from .v40023data_resource_sender_address import V40023DataResourceSenderAddress
-    from .v40023data_resource_sender_bank_details import V40023DataResourceSenderBankDetails
-    from .v40023data_resource_sender_bank_details_address import V40023DataResourceSenderBankDetailsAddress
-    from .v40023data_resource_settled_amount import V40023DataResourceSettledAmount
+    from .v40023data_resource_details import V40023DataResourceDetails
+    from .v40023data_resource_status import V40023DataResourceStatus
+    from .v40023data_type import V40023DataType
     from .v40024 import V40024
     from .v40024data import V40024Data
-    from .v40024data_action import V40024DataAction
     from .v40024data_resource import V40024DataResource
+    from .v40024data_resource_data import V40024DataResourceData
     from .v40025 import V40025
     from .v40025data import V40025Data
+    from .v40025data_action import V40025DataAction
     from .v40025data_resource import V40025DataResource
-    from .v40025data_status import V40025DataStatus
+    from .v40025data_resource_fee import V40025DataResourceFee
+    from .v40025data_resource_fee_correspondent_item import V40025DataResourceFeeCorrespondentItem
+    from .v40025data_resource_fee_wise_item import V40025DataResourceFeeWiseItem
+    from .v40025data_resource_instructed_amount import V40025DataResourceInstructedAmount
+    from .v40025data_resource_previous_instructing_agents_item import V40025DataResourcePreviousInstructingAgentsItem
+    from .v40025data_resource_previous_instructing_agents_item_address import (
+        V40025DataResourcePreviousInstructingAgentsItemAddress,
+    )
+    from .v40025data_resource_recipient import V40025DataResourceRecipient
+    from .v40025data_resource_recipient_address import V40025DataResourceRecipientAddress
+    from .v40025data_resource_recipient_bank_details import V40025DataResourceRecipientBankDetails
+    from .v40025data_resource_recipient_bank_details_address import V40025DataResourceRecipientBankDetailsAddress
+    from .v40025data_resource_sender import V40025DataResourceSender
+    from .v40025data_resource_sender_address import V40025DataResourceSenderAddress
+    from .v40025data_resource_sender_bank_details import V40025DataResourceSenderBankDetails
+    from .v40025data_resource_sender_bank_details_address import V40025DataResourceSenderBankDetailsAddress
+    from .v40025data_resource_settled_amount import V40025DataResourceSettledAmount
     from .v40026 import V40026
     from .v40026data import V40026Data
+    from .v40026data_action import V40026DataAction
     from .v40026data_resource import V40026DataResource
     from .v40027 import V40027
     from .v40027data import V40027Data
+    from .v40027data_resource import V40027DataResource
+    from .v40027data_status import V40027DataStatus
     from .v40028 import V40028
     from .v40028data import V40028Data
     from .v40028data_resource import V40028DataResource
-    from .v40028data_resource_data import V40028DataResourceData
-    from .v40028data_resource_data_state import V40028DataResourceDataState
-    from .v40028event_type import V40028EventType
+    from .v40029 import V40029
+    from .v40029data import V40029Data
     from .v4002data import V4002Data
     from .v4002data_resource import V4002DataResource
     from .v4003 import V4003
+    from .v40030 import V40030
+    from .v40030data import V40030Data
+    from .v40030data_resource import V40030DataResource
+    from .v40030data_resource_data import V40030DataResourceData
+    from .v40030data_resource_data_state import V40030DataResourceDataState
+    from .v40030event_type import V40030EventType
     from .v4003data import V4003Data
     from .v4004 import V4004
     from .v4004data import V4004Data
@@ -601,38 +1202,45 @@ if typing.TYPE_CHECKING:
     from .v4007 import V4007
     from .v4007data import V4007Data
     from .v4007data_resource import V4007DataResource
+    from .v4007data_resource_data import V4007DataResourceData
     from .v4008 import V4008
     from .v4008data import V4008Data
     from .v4008data_resource import V4008DataResource
     from .v4009 import V4009
     from .v4009data import V4009Data
     from .v4009data_resource import V4009DataResource
-    from .v4009data_transaction import V4009DataTransaction
-    from .v4009data_transaction_merchant import V4009DataTransactionMerchant
-    from .v4009data_transaction_money_value import V4009DataTransactionMoneyValue
     from .v400data import V400Data
     from .v400data_resource import V400DataResource
     from .v410 import V410
-    from .v410data import V410Data
-    from .v410data_action import V410DataAction
-    from .v410data_resource import V410DataResource
-    from .v410data_resource_fee import V410DataResourceFee
-    from .v410data_resource_fee_correspondent_item import V410DataResourceFeeCorrespondentItem
-    from .v410data_resource_fee_wise_item import V410DataResourceFeeWiseItem
-    from .v410data_resource_instructed_amount import V410DataResourceInstructedAmount
-    from .v410data_resource_previous_instructing_agents_item import V410DataResourcePreviousInstructingAgentsItem
-    from .v410data_resource_previous_instructing_agents_item_address import (
-        V410DataResourcePreviousInstructingAgentsItemAddress,
+    from .v4102 import V4102
+    from .v4102data import V4102Data
+    from .v4102data_appeal_eligibility import V4102DataAppealEligibility
+    from .v4102data_deactivation_category import V4102DataDeactivationCategory
+    from .v4102data_resource import V4102DataResource
+    from .v4103 import V4103
+    from .v4103data import V4103Data
+    from .v4103data_action import V4103DataAction
+    from .v4103data_resource import V4103DataResource
+    from .v4103data_resource_fee import V4103DataResourceFee
+    from .v4103data_resource_fee_correspondent_item import V4103DataResourceFeeCorrespondentItem
+    from .v4103data_resource_fee_wise_item import V4103DataResourceFeeWiseItem
+    from .v4103data_resource_instructed_amount import V4103DataResourceInstructedAmount
+    from .v4103data_resource_previous_instructing_agents_item import V4103DataResourcePreviousInstructingAgentsItem
+    from .v4103data_resource_previous_instructing_agents_item_address import (
+        V4103DataResourcePreviousInstructingAgentsItemAddress,
     )
-    from .v410data_resource_recipient import V410DataResourceRecipient
-    from .v410data_resource_recipient_address import V410DataResourceRecipientAddress
-    from .v410data_resource_recipient_bank_details import V410DataResourceRecipientBankDetails
-    from .v410data_resource_recipient_bank_details_address import V410DataResourceRecipientBankDetailsAddress
-    from .v410data_resource_sender import V410DataResourceSender
-    from .v410data_resource_sender_address import V410DataResourceSenderAddress
-    from .v410data_resource_sender_bank_details import V410DataResourceSenderBankDetails
-    from .v410data_resource_sender_bank_details_address import V410DataResourceSenderBankDetailsAddress
-    from .v410data_resource_settled_amount import V410DataResourceSettledAmount
+    from .v4103data_resource_recipient import V4103DataResourceRecipient
+    from .v4103data_resource_recipient_address import V4103DataResourceRecipientAddress
+    from .v4103data_resource_recipient_bank_details import V4103DataResourceRecipientBankDetails
+    from .v4103data_resource_recipient_bank_details_address import V4103DataResourceRecipientBankDetailsAddress
+    from .v4103data_resource_sender import V4103DataResourceSender
+    from .v4103data_resource_sender_address import V4103DataResourceSenderAddress
+    from .v4103data_resource_sender_bank_details import V4103DataResourceSenderBankDetails
+    from .v4103data_resource_sender_bank_details_address import V4103DataResourceSenderBankDetailsAddress
+    from .v4103data_resource_settled_amount import V4103DataResourceSettledAmount
+    from .v410data import V410Data
+    from .v410data_resource import V410DataResource
+    from .v410data_type import V410DataType
     from .v420 import V420
     from .v420data import V420Data
     from .v420data_action import V420DataAction
@@ -690,16 +1298,52 @@ if typing.TYPE_CHECKING:
     from .v500data_failure_reason_code import V500DataFailureReasonCode
     from .validation_error import ValidationError
     from .validation_error2 import ValidationError2
-    from .validation_error2errors_item import ValidationError2ErrorsItem
+    from .validation_error3 import ValidationError3
+    from .validation_error4 import ValidationError4
+    from .validation_error4errors_item import ValidationError4ErrorsItem
+    from .version import Version
     from .wise_fee import WiseFee
     from .wise_fee_type import WiseFeeType
 _dynamic_imports: typing.Dict[str, str] = {
     "AccessError": ".access_error",
+    "AccountDetails": ".account_details",
+    "AccountDetailsState": ".account_details_state",
+    "AccountIdentification": ".account_identification",
+    "AccountIdentificationBeAccountIdentification": ".account_identification_be_account_identification",
+    "AccountIdentificationGbAccountIdentification": ".account_identification_gb_account_identification",
+    "AccountIdentificationUsAccountIdentification": ".account_identification_us_account_identification",
     "AccountInfo": ".account_info",
+    "AccountIntent": ".account_intent",
+    "AccountIntent2": ".account_intent2",
+    "AccountIntent2Six": ".account_intent2six",
+    "AccountIntent2SixDetail": ".account_intent2six_detail",
+    "AccountIntent2Zero": ".account_intent2zero",
+    "AccountIntent2ZeroErrorsItem": ".account_intent2zero_errors_item",
+    "AccountIntent2ZeroErrorsItemAttributes": ".account_intent2zero_errors_item_attributes",
+    "AccountIntent2ZeroErrorsItemCode": ".account_intent2zero_errors_item_code",
+    "AccountIntent2ZeroErrorsItemRef": ".account_intent2zero_errors_item_ref",
+    "AccountIntentSubmissionData": ".account_intent_submission_data",
+    "AccountIntentSubmissionDataData": ".account_intent_submission_data_data",
+    "AccountOwnerDetails": ".account_owner_details",
+    "AccountOwnerDetailsDto": ".account_owner_details_dto",
+    "AccountPurpose": ".account_purpose",
+    "AccountPurpose2": ".account_purpose2",
+    "AccountPurpose2Six": ".account_purpose2six",
+    "AccountPurpose2SixDetail": ".account_purpose2six_detail",
+    "AccountPurpose2Zero": ".account_purpose2zero",
+    "AccountPurpose2ZeroErrorsItem": ".account_purpose2zero_errors_item",
+    "AccountPurpose2ZeroErrorsItemAttributes": ".account_purpose2zero_errors_item_attributes",
+    "AccountPurpose2ZeroErrorsItemCode": ".account_purpose2zero_errors_item_code",
+    "AccountPurpose2ZeroErrorsItemRef": ".account_purpose2zero_errors_item_ref",
+    "AccountPurposeSubmissionData": ".account_purpose_submission_data",
+    "AccountPurposeSubmissionDataData": ".account_purpose_submission_data_data",
+    "AccountPurposeSubmissionDataDataAccountPurpose": ".account_purpose_submission_data_data_account_purpose",
     "AccountRequirementsResponse": ".account_requirements_response",
     "AccountRequirementsResponseItem": ".account_requirements_response_item",
     "AccountRequirementsResponseItemFieldsItem": ".account_requirements_response_item_fields_item",
     "AccountRequirementsResponseItemFieldsItemGroupItem": ".account_requirements_response_item_fields_item_group_item",
+    "AccountRequirementsResponseItemFieldsItemGroupItemValidationAsync": ".account_requirements_response_item_fields_item_group_item_validation_async",
+    "AccountRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem": ".account_requirements_response_item_fields_item_group_item_validation_async_params_item",
     "AccountRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem": ".account_requirements_response_item_fields_item_group_item_values_allowed_item",
     "Activity": ".activity",
     "ActivityResource": ".activity_resource",
@@ -710,15 +1354,27 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Address3": ".address3",
     "Address4": ".address4",
     "Address5": ".address5",
+    "Address6": ".address6",
     "AddressRequirementsResponse": ".address_requirements_response",
     "AddressRequirementsResponseItem": ".address_requirements_response_item",
     "AddressRequirementsResponseItemFieldsItem": ".address_requirements_response_item_fields_item",
     "AddressRequirementsResponseItemFieldsItemGroupItem": ".address_requirements_response_item_fields_item_group_item",
     "AddressRequirementsResponseItemFieldsItemGroupItemType": ".address_requirements_response_item_fields_item_group_item_type",
+    "AddressRequirementsResponseItemFieldsItemGroupItemValidationAsync": ".address_requirements_response_item_fields_item_group_item_validation_async",
+    "AddressRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem": ".address_requirements_response_item_fields_item_group_item_validation_async_params_item",
     "AddressRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem": ".address_requirements_response_item_fields_item_group_item_values_allowed_item",
     "AddressResponse": ".address_response",
+    "AllocationType": ".allocation_type",
     "Amount": ".amount",
     "Amounts": ".amounts",
+    "AnnualVolume": ".annual_volume",
+    "AnnualVolume2": ".annual_volume2",
+    "AnnualVolume2Five": ".annual_volume2five",
+    "AnnualVolume2FiveDetail": ".annual_volume2five_detail",
+    "AnnualVolume2Six": ".annual_volume2six",
+    "AnnualVolume2SixDetail": ".annual_volume2six_detail",
+    "AnnualVolumeSubmissionData": ".annual_volume_submission_data",
+    "AnnualVolumeSubmissionDataData": ".annual_volume_submission_data_data",
     "AuthorizationCodeGrant": ".authorization_code_grant",
     "BadRequestErrorBody": ".bad_request_error_body",
     "BadRequestErrorBodyErrorsItem": ".bad_request_error_body_errors_item",
@@ -728,13 +1384,202 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BankDetails": ".bank_details",
     "BankDetails2": ".bank_details2",
     "BankDetailsAddress": ".bank_details_address",
+    "BeAccountIdentification": ".be_account_identification",
     "Bic": ".bic",
+    "BusinessAnnualIncome": ".business_annual_income",
+    "BusinessAnnualIncome2": ".business_annual_income2",
+    "BusinessAnnualIncome2Five": ".business_annual_income2five",
+    "BusinessAnnualIncome2FiveDetail": ".business_annual_income2five_detail",
+    "BusinessAnnualIncome2Six": ".business_annual_income2six",
+    "BusinessAnnualIncome2SixDetail": ".business_annual_income2six_detail",
+    "BusinessAnnualIncomeSubmissionData": ".business_annual_income_submission_data",
+    "BusinessAnnualIncomeSubmissionDataData": ".business_annual_income_submission_data_data",
+    "BusinessAuthorisationId": ".business_authorisation_id",
+    "BusinessAuthorisationId2": ".business_authorisation_id2",
+    "BusinessAuthorisationId2Eight": ".business_authorisation_id2eight",
+    "BusinessAuthorisationId2EightDetail": ".business_authorisation_id2eight_detail",
+    "BusinessAuthorisationId2One": ".business_authorisation_id2one",
+    "BusinessAuthorisationId2OneErrorsItem": ".business_authorisation_id2one_errors_item",
+    "BusinessAuthorisationId2OneErrorsItemCode": ".business_authorisation_id2one_errors_item_code",
+    "BusinessAuthorisationId2OneErrorsItemRef": ".business_authorisation_id2one_errors_item_ref",
+    "BusinessAuthorisationId2Two": ".business_authorisation_id2two",
+    "BusinessAuthorisationId2TwoErrorsItem": ".business_authorisation_id2two_errors_item",
+    "BusinessAuthorisationId2TwoErrorsItemAttributes": ".business_authorisation_id2two_errors_item_attributes",
+    "BusinessAuthorisationId2TwoErrorsItemCode": ".business_authorisation_id2two_errors_item_code",
+    "BusinessAuthorisationId2TwoErrorsItemRef": ".business_authorisation_id2two_errors_item_ref",
+    "BusinessAuthorisationId2Zero": ".business_authorisation_id2zero",
+    "BusinessAuthorisationId2ZeroErrorsItem": ".business_authorisation_id2zero_errors_item",
+    "BusinessAuthorisationId2ZeroErrorsItemCode": ".business_authorisation_id2zero_errors_item_code",
+    "BusinessAuthorisationId2ZeroErrorsItemRef": ".business_authorisation_id2zero_errors_item_ref",
+    "BusinessAuthorisationIdSubmissionData": ".business_authorisation_id_submission_data",
+    "BusinessAuthorisationIdSubmissionDataData": ".business_authorisation_id_submission_data_data",
+    "BusinessAuthorisationLetter": ".business_authorisation_letter",
+    "BusinessAuthorisationLetter2": ".business_authorisation_letter2",
+    "BusinessAuthorisationLetter2Four": ".business_authorisation_letter2four",
+    "BusinessAuthorisationLetter2FourDetail": ".business_authorisation_letter2four_detail",
+    "BusinessAuthorisationLetterSubmissionData": ".business_authorisation_letter_submission_data",
+    "BusinessControllingPerson": ".business_controlling_person",
+    "BusinessControllingPerson2": ".business_controlling_person2",
+    "BusinessControllingPerson2Five": ".business_controlling_person2five",
+    "BusinessControllingPerson2FiveDetail": ".business_controlling_person2five_detail",
+    "BusinessControllingPersonSubmissionData": ".business_controlling_person_submission_data",
+    "BusinessControllingPersonSubmissionDataData": ".business_controlling_person_submission_data_data",
+    "BusinessControllingPersonSubmissionDataDataBusinessTitle": ".business_controlling_person_submission_data_data_business_title",
+    "BusinessDirectorsCheck": ".business_directors_check",
+    "BusinessDirectorsCheck2": ".business_directors_check2",
+    "BusinessDirectorsCheck2Four": ".business_directors_check2four",
+    "BusinessDirectorsCheck2FourDetail": ".business_directors_check2four_detail",
+    "BusinessDirectorsCheckSubmissionData": ".business_directors_check_submission_data",
+    "BusinessIncomeClassification": ".business_income_classification",
+    "BusinessIncomeClassification2": ".business_income_classification2",
+    "BusinessIncomeClassification2Five": ".business_income_classification2five",
+    "BusinessIncomeClassification2FiveDetail": ".business_income_classification2five_detail",
+    "BusinessIncomeClassificationSubmissionData": ".business_income_classification_submission_data",
+    "BusinessIncomeClassificationSubmissionDataData": ".business_income_classification_submission_data_data",
+    "BusinessIncomeClassificationSubmissionDataDataClassificationType": ".business_income_classification_submission_data_data_classification_type",
+    "BusinessIncorporationDate": ".business_incorporation_date",
+    "BusinessIncorporationDate2": ".business_incorporation_date2",
+    "BusinessIncorporationDate2Five": ".business_incorporation_date2five",
+    "BusinessIncorporationDate2FiveDetail": ".business_incorporation_date2five_detail",
+    "BusinessIncorporationDateSubmissionData": ".business_incorporation_date_submission_data",
+    "BusinessIncorporationDateSubmissionDataData": ".business_incorporation_date_submission_data_data",
+    "BusinessMonthlyVolume": ".business_monthly_volume",
+    "BusinessMonthlyVolume2": ".business_monthly_volume2",
+    "BusinessMonthlyVolume2Five": ".business_monthly_volume2five",
+    "BusinessMonthlyVolume2FiveDetail": ".business_monthly_volume2five_detail",
+    "BusinessMonthlyVolume2Six": ".business_monthly_volume2six",
+    "BusinessMonthlyVolume2SixDetail": ".business_monthly_volume2six_detail",
+    "BusinessMonthlyVolumeSubmissionData": ".business_monthly_volume_submission_data",
+    "BusinessMonthlyVolumeSubmissionDataData": ".business_monthly_volume_submission_data_data",
     "BusinessOriginator": ".business_originator",
+    "BusinessOwnershipAttestation": ".business_ownership_attestation",
+    "BusinessOwnershipAttestation2": ".business_ownership_attestation2",
+    "BusinessOwnershipAttestation2Five": ".business_ownership_attestation2five",
+    "BusinessOwnershipAttestation2FiveDetail": ".business_ownership_attestation2five_detail",
+    "BusinessOwnershipAttestationSubmissionData": ".business_ownership_attestation_submission_data",
+    "BusinessOwnershipAttestationSubmissionDataData": ".business_ownership_attestation_submission_data_data",
     "BusinessProfile": ".business_profile",
     "BusinessProfileCompanyRole": ".business_profile_company_role",
     "BusinessProfileContactDetails": ".business_profile_contact_details",
     "BusinessProfileCurrentState": ".business_profile_current_state",
     "BusinessProfileType": ".business_profile_type",
+    "BusinessRegistrationDocs": ".business_registration_docs",
+    "BusinessRegistrationDocs2": ".business_registration_docs2",
+    "BusinessRegistrationDocs2Four": ".business_registration_docs2four",
+    "BusinessRegistrationDocs2FourDetail": ".business_registration_docs2four_detail",
+    "BusinessRegistrationDocsSubmissionData": ".business_registration_docs_submission_data",
+    "BusinessShareholderContactDetails": ".business_shareholder_contact_details",
+    "BusinessShareholderContactDetails2": ".business_shareholder_contact_details2",
+    "BusinessShareholderContactDetails2Five": ".business_shareholder_contact_details2five",
+    "BusinessShareholderContactDetails2FiveDetail": ".business_shareholder_contact_details2five_detail",
+    "BusinessShareholderContactDetailsSubmissionData": ".business_shareholder_contact_details_submission_data",
+    "BusinessShareholderContactDetailsSubmissionDataData": ".business_shareholder_contact_details_submission_data_data",
+    "BusinessShareholderContactDetailsSubmissionDataDataBusinessShareholderContactDetailsItem": ".business_shareholder_contact_details_submission_data_data_business_shareholder_contact_details_item",
+    "BusinessShareholdersCheck": ".business_shareholders_check",
+    "BusinessShareholdersCheck2": ".business_shareholders_check2",
+    "BusinessShareholdersCheck2Four": ".business_shareholders_check2four",
+    "BusinessShareholdersCheck2FourDetail": ".business_shareholders_check2four_detail",
+    "BusinessShareholdersCheckSubmissionData": ".business_shareholders_check_submission_data",
+    "BusinessSourceOfWealth": ".business_source_of_wealth",
+    "BusinessSourceOfWealth2": ".business_source_of_wealth2",
+    "BusinessSourceOfWealth2Six": ".business_source_of_wealth2six",
+    "BusinessSourceOfWealth2SixDetail": ".business_source_of_wealth2six_detail",
+    "BusinessSourceOfWealth2Zero": ".business_source_of_wealth2zero",
+    "BusinessSourceOfWealth2ZeroErrorsItem": ".business_source_of_wealth2zero_errors_item",
+    "BusinessSourceOfWealth2ZeroErrorsItemAttributes": ".business_source_of_wealth2zero_errors_item_attributes",
+    "BusinessSourceOfWealth2ZeroErrorsItemCode": ".business_source_of_wealth2zero_errors_item_code",
+    "BusinessSourceOfWealth2ZeroErrorsItemRef": ".business_source_of_wealth2zero_errors_item_ref",
+    "BusinessSourceOfWealthInfo": ".business_source_of_wealth_info",
+    "BusinessSourceOfWealthInfo2": ".business_source_of_wealth_info2",
+    "BusinessSourceOfWealthInfo2Eight": ".business_source_of_wealth_info2eight",
+    "BusinessSourceOfWealthInfo2EightDetail": ".business_source_of_wealth_info2eight_detail",
+    "BusinessSourceOfWealthInfo2One": ".business_source_of_wealth_info2one",
+    "BusinessSourceOfWealthInfo2OneErrorsItem": ".business_source_of_wealth_info2one_errors_item",
+    "BusinessSourceOfWealthInfo2OneErrorsItemCode": ".business_source_of_wealth_info2one_errors_item_code",
+    "BusinessSourceOfWealthInfo2OneErrorsItemRef": ".business_source_of_wealth_info2one_errors_item_ref",
+    "BusinessSourceOfWealthInfo2Two": ".business_source_of_wealth_info2two",
+    "BusinessSourceOfWealthInfo2TwoErrorsItem": ".business_source_of_wealth_info2two_errors_item",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemAttributes": ".business_source_of_wealth_info2two_errors_item_attributes",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemCode": ".business_source_of_wealth_info2two_errors_item_code",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemRef": ".business_source_of_wealth_info2two_errors_item_ref",
+    "BusinessSourceOfWealthInfo2Zero": ".business_source_of_wealth_info2zero",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItem": ".business_source_of_wealth_info2zero_errors_item",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItemCode": ".business_source_of_wealth_info2zero_errors_item_code",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItemRef": ".business_source_of_wealth_info2zero_errors_item_ref",
+    "BusinessSourceOfWealthInfoSubmissionData": ".business_source_of_wealth_info_submission_data",
+    "BusinessSourceOfWealthInfoSubmissionDataData": ".business_source_of_wealth_info_submission_data_data",
+    "BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItem": ".business_source_of_wealth_info_submission_data_data_source_of_wealth_list_item",
+    "BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItemBusinessSourceOfWealthInfo": ".business_source_of_wealth_info_submission_data_data_source_of_wealth_list_item_business_source_of_wealth_info",
+    "BusinessSourceOfWealthProof": ".business_source_of_wealth_proof",
+    "BusinessSourceOfWealthProof2": ".business_source_of_wealth_proof2",
+    "BusinessSourceOfWealthProof2Eight": ".business_source_of_wealth_proof2eight",
+    "BusinessSourceOfWealthProof2EightDetail": ".business_source_of_wealth_proof2eight_detail",
+    "BusinessSourceOfWealthProof2One": ".business_source_of_wealth_proof2one",
+    "BusinessSourceOfWealthProof2OneErrorsItem": ".business_source_of_wealth_proof2one_errors_item",
+    "BusinessSourceOfWealthProof2OneErrorsItemAttributes": ".business_source_of_wealth_proof2one_errors_item_attributes",
+    "BusinessSourceOfWealthProof2OneErrorsItemCode": ".business_source_of_wealth_proof2one_errors_item_code",
+    "BusinessSourceOfWealthProof2OneErrorsItemRef": ".business_source_of_wealth_proof2one_errors_item_ref",
+    "BusinessSourceOfWealthProof2Two": ".business_source_of_wealth_proof2two",
+    "BusinessSourceOfWealthProof2TwoErrorsItem": ".business_source_of_wealth_proof2two_errors_item",
+    "BusinessSourceOfWealthProof2TwoErrorsItemCode": ".business_source_of_wealth_proof2two_errors_item_code",
+    "BusinessSourceOfWealthProof2TwoErrorsItemRef": ".business_source_of_wealth_proof2two_errors_item_ref",
+    "BusinessSourceOfWealthProof2Zero": ".business_source_of_wealth_proof2zero",
+    "BusinessSourceOfWealthProof2ZeroErrorsItem": ".business_source_of_wealth_proof2zero_errors_item",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemAttributes": ".business_source_of_wealth_proof2zero_errors_item_attributes",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemCode": ".business_source_of_wealth_proof2zero_errors_item_code",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemRef": ".business_source_of_wealth_proof2zero_errors_item_ref",
+    "BusinessSourceOfWealthProofSubmissionData": ".business_source_of_wealth_proof_submission_data",
+    "BusinessSourceOfWealthProofSubmissionDataData": ".business_source_of_wealth_proof_submission_data_data",
+    "BusinessSourceOfWealthProofSubmissionDataDataDocumentType": ".business_source_of_wealth_proof_submission_data_data_document_type",
+    "BusinessSourceOfWealthProofSubmissionDataDataSourceOfWealthType": ".business_source_of_wealth_proof_submission_data_data_source_of_wealth_type",
+    "BusinessSourceOfWealthSubmissionData": ".business_source_of_wealth_submission_data",
+    "BusinessSourceOfWealthSubmissionDataData": ".business_source_of_wealth_submission_data_data",
+    "BusinessSourceOfWealthSubmissionDataDataSourceOfWealthListItem": ".business_source_of_wealth_submission_data_data_source_of_wealth_list_item",
+    "BusinessUltimateBeneficialOwnerId": ".business_ultimate_beneficial_owner_id",
+    "BusinessUltimateBeneficialOwnerId2": ".business_ultimate_beneficial_owner_id2",
+    "BusinessUltimateBeneficialOwnerId2Nine": ".business_ultimate_beneficial_owner_id2nine",
+    "BusinessUltimateBeneficialOwnerId2NineDetail": ".business_ultimate_beneficial_owner_id2nine_detail",
+    "BusinessUltimateBeneficialOwnerId2One": ".business_ultimate_beneficial_owner_id2one",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItem": ".business_ultimate_beneficial_owner_id2one_errors_item",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItemCode": ".business_ultimate_beneficial_owner_id2one_errors_item_code",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItemRef": ".business_ultimate_beneficial_owner_id2one_errors_item_ref",
+    "BusinessUltimateBeneficialOwnerId2Three": ".business_ultimate_beneficial_owner_id2three",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItem": ".business_ultimate_beneficial_owner_id2three_errors_item",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItemCode": ".business_ultimate_beneficial_owner_id2three_errors_item_code",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItemRef": ".business_ultimate_beneficial_owner_id2three_errors_item_ref",
+    "BusinessUltimateBeneficialOwnerId2Two": ".business_ultimate_beneficial_owner_id2two",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItem": ".business_ultimate_beneficial_owner_id2two_errors_item",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemAttributes": ".business_ultimate_beneficial_owner_id2two_errors_item_attributes",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemCode": ".business_ultimate_beneficial_owner_id2two_errors_item_code",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemRef": ".business_ultimate_beneficial_owner_id2two_errors_item_ref",
+    "BusinessUltimateBeneficialOwnerId2Zero": ".business_ultimate_beneficial_owner_id2zero",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItem": ".business_ultimate_beneficial_owner_id2zero_errors_item",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItemCode": ".business_ultimate_beneficial_owner_id2zero_errors_item_code",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItemRef": ".business_ultimate_beneficial_owner_id2zero_errors_item_ref",
+    "BusinessUltimateBeneficialOwnerIdFiles": ".business_ultimate_beneficial_owner_id_files",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionData": ".business_ultimate_beneficial_owner_id_files_submission_data",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionDataData": ".business_ultimate_beneficial_owner_id_files_submission_data_data",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionDataDataDocumentType": ".business_ultimate_beneficial_owner_id_files_submission_data_data_document_type",
+    "BusinessUltimateBeneficialOwnerIdOne": ".business_ultimate_beneficial_owner_id_one",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionData": ".business_ultimate_beneficial_owner_id_one_submission_data",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionDataData": ".business_ultimate_beneficial_owner_id_one_submission_data_data",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionDataDataDocumentType": ".business_ultimate_beneficial_owner_id_one_submission_data_data_document_type",
+    "BusinessUseCase": ".business_use_case",
+    "BusinessUseCase2": ".business_use_case2",
+    "BusinessUseCase2One": ".business_use_case2one",
+    "BusinessUseCase2OneErrorsItem": ".business_use_case2one_errors_item",
+    "BusinessUseCase2OneErrorsItemAttributes": ".business_use_case2one_errors_item_attributes",
+    "BusinessUseCase2OneErrorsItemCode": ".business_use_case2one_errors_item_code",
+    "BusinessUseCase2OneErrorsItemRef": ".business_use_case2one_errors_item_ref",
+    "BusinessUseCase2Seven": ".business_use_case2seven",
+    "BusinessUseCase2SevenDetail": ".business_use_case2seven_detail",
+    "BusinessUseCase2Zero": ".business_use_case2zero",
+    "BusinessUseCase2ZeroErrorsItem": ".business_use_case2zero_errors_item",
+    "BusinessUseCase2ZeroErrorsItemCode": ".business_use_case2zero_errors_item_code",
+    "BusinessUseCase2ZeroErrorsItemRef": ".business_use_case2zero_errors_item_ref",
+    "BusinessUseCaseSubmissionData": ".business_use_case_submission_data",
+    "BusinessUseCaseSubmissionDataData": ".business_use_case_submission_data_data",
+    "BusinessUseCaseSubmissionDataDataUseCasesItem": ".business_use_case_submission_data_data_use_cases_item",
     "CardTransaction": ".card_transaction",
     "CardTransactionBillingAmount": ".card_transaction_billing_amount",
     "CardTransactionCreditsItem": ".card_transaction_credits_item",
@@ -815,8 +1660,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateThirdPartyTransferResponseContent": ".create_third_party_transfer_response_content",
     "CreditTransferType": ".credit_transfer_type",
     "Creditor": ".creditor",
+    "Currency": ".currency",
     "CurrencyCode": ".currency_code",
     "Debtor": ".debtor",
+    "DeliveryUpdate": ".delivery_update",
+    "DeliveryUpdateResponse": ".delivery_update_response",
     "Details": ".details",
     "DetailsResponse": ".details_response",
     "DirectDebitAccount": ".direct_debit_account",
@@ -830,12 +1678,20 @@ _dynamic_imports: typing.Dict[str, str] = {
     "DisputeSubStatus": ".dispute_sub_status",
     "EntityNotFoundErrorErrorPayload": ".entity_not_found_error_error_payload",
     "Error400BadRequest": ".error400bad_request",
+    "Error400Validation": ".error400validation",
     "Error401Unauthorized": ".error401unauthorized",
+    "Error401Unauthorized2": ".error401unauthorized2",
     "Error403Forbidden": ".error403forbidden",
+    "Error403Forbidden2": ".error403forbidden2",
     "Error404NotFound": ".error404not_found",
     "Error409Conflict": ".error409conflict",
+    "Error429TooManyRequests": ".error429too_many_requests",
     "ErrorResponse": ".error_response",
+    "ErrorResponse2": ".error_response2",
     "Fees": ".fees",
+    "FilePurpose": ".file_purpose",
+    "FileUploadRequest": ".file_upload_request",
+    "FileUploadResponse": ".file_upload_response",
     "FinancialInstitution": ".financial_institution",
     "ForbiddenErrorBody": ".forbidden_error_body",
     "FundingErrorCode": ".funding_error_code",
@@ -855,7 +1711,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FundingResponse_Balance": ".funding_response",
     "FundingResponse_TrustedPreFundBulk": ".funding_response",
     "FundingResponse_TrustedPreFundTx": ".funding_response",
+    "FundingSource": ".funding_source",
     "FundingStatus": ".funding_status",
+    "GbAccountIdentification": ".gb_account_identification",
+    "GetPaymentIntentResponseContent": ".get_payment_intent_response_content",
+    "GetSettlementAllocationResponseContent": ".get_settlement_allocation_response_content",
     "GetThirdPartyTransferResponseContent": ".get_third_party_transfer_response_content",
     "GpiTracking": ".gpi_tracking",
     "GpiTrackingCancellationRequestStatus": ".gpi_tracking_cancellation_request_status",
@@ -867,18 +1727,135 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GpiTrackingMoney": ".gpi_tracking_money",
     "GpiTrackingSettlementMethod": ".gpi_tracking_settlement_method",
     "GpiTrackingStatusReason": ".gpi_tracking_status_reason",
+    "IdDocument": ".id_document",
+    "IdDocument2": ".id_document2",
+    "IdDocument2Nine": ".id_document2nine",
+    "IdDocument2NineDetail": ".id_document2nine_detail",
+    "IdDocument2One": ".id_document2one",
+    "IdDocument2OneErrorsItem": ".id_document2one_errors_item",
+    "IdDocument2OneErrorsItemAttributes": ".id_document2one_errors_item_attributes",
+    "IdDocument2OneErrorsItemCode": ".id_document2one_errors_item_code",
+    "IdDocument2OneErrorsItemRef": ".id_document2one_errors_item_ref",
+    "IdDocument2Three": ".id_document2three",
+    "IdDocument2ThreeErrorsItem": ".id_document2three_errors_item",
+    "IdDocument2ThreeErrorsItemCode": ".id_document2three_errors_item_code",
+    "IdDocument2ThreeErrorsItemRef": ".id_document2three_errors_item_ref",
+    "IdDocument2Two": ".id_document2two",
+    "IdDocument2TwoErrorsItem": ".id_document2two_errors_item",
+    "IdDocument2TwoErrorsItemCode": ".id_document2two_errors_item_code",
+    "IdDocument2TwoErrorsItemRef": ".id_document2two_errors_item_ref",
+    "IdDocument2Zero": ".id_document2zero",
+    "IdDocument2ZeroErrorsItem": ".id_document2zero_errors_item",
+    "IdDocument2ZeroErrorsItemAttributes": ".id_document2zero_errors_item_attributes",
+    "IdDocument2ZeroErrorsItemCode": ".id_document2zero_errors_item_code",
+    "IdDocument2ZeroErrorsItemRef": ".id_document2zero_errors_item_ref",
+    "IdDocumentSubmissionData": ".id_document_submission_data",
+    "IdDocumentSubmissionDataData": ".id_document_submission_data_data",
+    "IdDocumentSubmissionDataDataDocumentType": ".id_document_submission_data_data_document_type",
+    "Income": ".income",
+    "Income2": ".income2",
+    "Income2Five": ".income2five",
+    "Income2FiveDetail": ".income2five_detail",
+    "Income2Six": ".income2six",
+    "Income2SixDetail": ".income2six_detail",
+    "IncomeSubmissionData": ".income_submission_data",
+    "IncomeSubmissionDataData": ".income_submission_data_data",
+    "IncomeSubmissionDataDataIncomeType": ".income_submission_data_data_income_type",
     "IncomingTransfer": ".incoming_transfer",
     "IncomingTransferScheme": ".incoming_transfer_scheme",
     "IncomingTransferState": ".incoming_transfer_state",
+    "IndiaTransferPurpose": ".india_transfer_purpose",
+    "IndiaTransferPurpose2": ".india_transfer_purpose2",
+    "IndiaTransferPurpose2Eight": ".india_transfer_purpose2eight",
+    "IndiaTransferPurpose2EightErrorsItem": ".india_transfer_purpose2eight_errors_item",
+    "IndiaTransferPurpose2EightErrorsItemCode": ".india_transfer_purpose2eight_errors_item_code",
+    "IndiaTransferPurpose2EightErrorsItemRef": ".india_transfer_purpose2eight_errors_item_ref",
+    "IndiaTransferPurpose2Five": ".india_transfer_purpose2five",
+    "IndiaTransferPurpose2FiveErrorsItem": ".india_transfer_purpose2five_errors_item",
+    "IndiaTransferPurpose2FiveErrorsItemCode": ".india_transfer_purpose2five_errors_item_code",
+    "IndiaTransferPurpose2FiveErrorsItemRef": ".india_transfer_purpose2five_errors_item_ref",
+    "IndiaTransferPurpose2Four": ".india_transfer_purpose2four",
+    "IndiaTransferPurpose2FourErrorsItem": ".india_transfer_purpose2four_errors_item",
+    "IndiaTransferPurpose2FourErrorsItemCode": ".india_transfer_purpose2four_errors_item_code",
+    "IndiaTransferPurpose2FourErrorsItemRef": ".india_transfer_purpose2four_errors_item_ref",
+    "IndiaTransferPurpose2Fourteen": ".india_transfer_purpose2fourteen",
+    "IndiaTransferPurpose2FourteenDetail": ".india_transfer_purpose2fourteen_detail",
+    "IndiaTransferPurpose2One": ".india_transfer_purpose2one",
+    "IndiaTransferPurpose2OneErrorsItem": ".india_transfer_purpose2one_errors_item",
+    "IndiaTransferPurpose2OneErrorsItemCode": ".india_transfer_purpose2one_errors_item_code",
+    "IndiaTransferPurpose2OneErrorsItemRef": ".india_transfer_purpose2one_errors_item_ref",
+    "IndiaTransferPurpose2Seven": ".india_transfer_purpose2seven",
+    "IndiaTransferPurpose2SevenErrorsItem": ".india_transfer_purpose2seven_errors_item",
+    "IndiaTransferPurpose2SevenErrorsItemCode": ".india_transfer_purpose2seven_errors_item_code",
+    "IndiaTransferPurpose2SevenErrorsItemRef": ".india_transfer_purpose2seven_errors_item_ref",
+    "IndiaTransferPurpose2Six": ".india_transfer_purpose2six",
+    "IndiaTransferPurpose2SixErrorsItem": ".india_transfer_purpose2six_errors_item",
+    "IndiaTransferPurpose2SixErrorsItemCode": ".india_transfer_purpose2six_errors_item_code",
+    "IndiaTransferPurpose2SixErrorsItemRef": ".india_transfer_purpose2six_errors_item_ref",
+    "IndiaTransferPurpose2Three": ".india_transfer_purpose2three",
+    "IndiaTransferPurpose2ThreeErrorsItem": ".india_transfer_purpose2three_errors_item",
+    "IndiaTransferPurpose2ThreeErrorsItemCode": ".india_transfer_purpose2three_errors_item_code",
+    "IndiaTransferPurpose2ThreeErrorsItemRef": ".india_transfer_purpose2three_errors_item_ref",
+    "IndiaTransferPurpose2Two": ".india_transfer_purpose2two",
+    "IndiaTransferPurpose2TwoErrorsItem": ".india_transfer_purpose2two_errors_item",
+    "IndiaTransferPurpose2TwoErrorsItemCode": ".india_transfer_purpose2two_errors_item_code",
+    "IndiaTransferPurpose2TwoErrorsItemRef": ".india_transfer_purpose2two_errors_item_ref",
+    "IndiaTransferPurpose2Zero": ".india_transfer_purpose2zero",
+    "IndiaTransferPurpose2ZeroErrorsItem": ".india_transfer_purpose2zero_errors_item",
+    "IndiaTransferPurpose2ZeroErrorsItemCode": ".india_transfer_purpose2zero_errors_item_code",
+    "IndiaTransferPurpose2ZeroErrorsItemRef": ".india_transfer_purpose2zero_errors_item_ref",
+    "IndiaTransferPurposeSubmissionData": ".india_transfer_purpose_submission_data",
+    "IndiaTransferPurposeSubmissionDataData": ".india_transfer_purpose_submission_data_data",
+    "IndiaTransferPurposeSubmissionDataDataCode": ".india_transfer_purpose_submission_data_data_code",
     "InternalServerErrorBody": ".internal_server_error_body",
     "InvalidRequestErrorErrorPayload": ".invalid_request_error_error_payload",
+    "InvalidSubmissionData": ".invalid_submission_data",
+    "InvalidSubmissionDataErrorsItem": ".invalid_submission_data_errors_item",
+    "InvalidSubmissionDataErrorsItemCode": ".invalid_submission_data_errors_item_code",
+    "InvalidSubmissionDataErrorsItemRef": ".invalid_submission_data_errors_item_ref",
     "Iso20022Address": ".iso20022address",
+    "JpnBusinessCert": ".jpn_business_cert",
+    "JpnBusinessCert2": ".jpn_business_cert2",
+    "JpnBusinessCert2Four": ".jpn_business_cert2four",
+    "JpnBusinessCert2FourDetail": ".jpn_business_cert2four_detail",
+    "JpnBusinessCertSubmissionData": ".jpn_business_cert_submission_data",
+    "JpnPersonalMynumber": ".jpn_personal_mynumber",
+    "JpnPersonalMynumber2": ".jpn_personal_mynumber2",
+    "JpnPersonalMynumber2Six": ".jpn_personal_mynumber2six",
+    "JpnPersonalMynumber2SixDetail": ".jpn_personal_mynumber2six_detail",
+    "JpnPersonalMynumber2Zero": ".jpn_personal_mynumber2zero",
+    "JpnPersonalMynumber2ZeroErrorsItem": ".jpn_personal_mynumber2zero_errors_item",
+    "JpnPersonalMynumber2ZeroErrorsItemCode": ".jpn_personal_mynumber2zero_errors_item_code",
+    "JpnPersonalMynumber2ZeroErrorsItemRef": ".jpn_personal_mynumber2zero_errors_item_ref",
+    "JpnPersonalMynumberSubmissionData": ".jpn_personal_mynumber_submission_data",
+    "JpnPersonalMynumberSubmissionDataData": ".jpn_personal_mynumber_submission_data_data",
+    "JpnPersonalMynumberSubmissionDataDataDocumentType": ".jpn_personal_mynumber_submission_data_data_document_type",
+    "KycReviewId": ".kyc_review_id",
+    "KycReviewNotAcceptingSubmissions": ".kyc_review_not_accepting_submissions",
+    "KycReviewNotAcceptingSubmissionsErrorsItem": ".kyc_review_not_accepting_submissions_errors_item",
+    "KycReviewNotAcceptingSubmissionsErrorsItemCode": ".kyc_review_not_accepting_submissions_errors_item_code",
+    "KycReviewNotAcceptingSubmissionsErrorsItemRef": ".kyc_review_not_accepting_submissions_errors_item_ref",
+    "LegalEntityShareholder": ".legal_entity_shareholder",
+    "LegalEntityShareholder2": ".legal_entity_shareholder2",
+    "LegalEntityShareholder2Five": ".legal_entity_shareholder2five",
+    "LegalEntityShareholder2FiveDetail": ".legal_entity_shareholder2five_detail",
+    "LegalEntityShareholderSubmissionData": ".legal_entity_shareholder_submission_data",
+    "LegalEntityShareholderSubmissionDataData": ".legal_entity_shareholder_submission_data_data",
+    "LegalEntityShareholderSubmissionDataDataLegalEntityShareholdersItem": ".legal_entity_shareholder_submission_data_data_legal_entity_shareholders_item",
     "LegalEntityTypeResponse": ".legal_entity_type_response",
     "LookupGpiTrackingResponseContent": ".lookup_gpi_tracking_response_content",
     "MessageSubmissionResponse": ".message_submission_response",
     "MessageSubmissionResponseAuthor": ".message_submission_response_author",
     "MessageSubmissionResponseType": ".message_submission_response_type",
     "MessageSubmissionType": ".message_submission_type",
+    "MissingKycReviewId": ".missing_kyc_review_id",
+    "MissingKycReviewIdErrorsItem": ".missing_kyc_review_id_errors_item",
+    "MissingKycReviewIdErrorsItemCode": ".missing_kyc_review_id_errors_item_code",
+    "MissingKycReviewIdErrorsItemRef": ".missing_kyc_review_id_errors_item_ref",
+    "MissingSubmissionData": ".missing_submission_data",
+    "MissingSubmissionDataErrorsItem": ".missing_submission_data_errors_item",
+    "MissingSubmissionDataErrorsItemCode": ".missing_submission_data_errors_item_code",
+    "MissingSubmissionDataErrorsItemRef": ".missing_submission_data_errors_item_ref",
     "Money": ".money",
     "Name": ".name",
     "NameResponse": ".name_response",
@@ -901,19 +1878,45 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PayInDetailsBankAddress": ".pay_in_details_bank_address",
     "PayInDetailsTransferWiseAddress": ".pay_in_details_transfer_wise_address",
     "PayInDetailsType": ".pay_in_details_type",
+    "PayinSessionPayinInitiationResource": ".payin_session_payin_initiation_resource",
+    "PayinSessionPayinInitiationResourceFailureReason": ".payin_session_payin_initiation_resource_failure_reason",
+    "PayinSessionPayinInitiationResourceStatus": ".payin_session_payin_initiation_resource_status",
     "Payment": ".payment",
     "PaymentAlreadyExistsErrorErrorPayload": ".payment_already_exists_error_error_payload",
     "PaymentInitiation": ".payment_initiation",
-    "PaymentInitiationStatus": ".payment_initiation_status",
-    "PaymentInitiationType": ".payment_initiation_type",
+    "PaymentInitiationDirectDebit": ".payment_initiation_direct_debit",
+    "PaymentInitiationDirectDebitRequest": ".payment_initiation_direct_debit_request",
+    "PaymentInitiationDirectDebitStatus": ".payment_initiation_direct_debit_status",
+    "PaymentInitiationPayinSession": ".payment_initiation_payin_session",
+    "PaymentInitiationPayinSessionRequest": ".payment_initiation_payin_session_request",
+    "PaymentInitiationPayinSessionStatus": ".payment_initiation_payin_session_status",
+    "PaymentInitiation_DirectDebit": ".payment_initiation",
+    "PaymentInitiation_PayinSession": ".payment_initiation",
+    "PaymentInstrumentDetailsResource": ".payment_instrument_details_resource",
+    "PaymentInstrumentDetailsResourceDisconnectReason": ".payment_instrument_details_resource_disconnect_reason",
+    "PaymentInstrumentDetailsResourceStatus": ".payment_instrument_details_resource_status",
+    "PaymentIntentResponse": ".payment_intent_response",
+    "PaymentIntentState": ".payment_intent_state",
     "PersonalProfile": ".personal_profile",
     "PersonalProfileContactDetails": ".personal_profile_contact_details",
     "PersonalProfileCurrentState": ".personal_profile_current_state",
+    "PersonalProofOfAddress": ".personal_proof_of_address",
+    "PersonalProofOfAddress2": ".personal_proof_of_address2",
+    "PersonalProofOfAddress2Four": ".personal_proof_of_address2four",
+    "PersonalProofOfAddress2FourDetail": ".personal_proof_of_address2four_detail",
+    "PersonalProofOfAddressSubmissionData": ".personal_proof_of_address_submission_data",
     "PhoneNumber": ".phone_number",
     "PrivateOriginator": ".private_originator",
     "ProductionStatus": ".production_status",
     "ProductionStatusStatus": ".production_status_status",
     "ProfileAddress": ".profile_address",
+    "ProofOfTradingAddress": ".proof_of_trading_address",
+    "ProofOfTradingAddress2": ".proof_of_trading_address2",
+    "ProofOfTradingAddress2Five": ".proof_of_trading_address2five",
+    "ProofOfTradingAddress2FiveDetail": ".proof_of_trading_address2five_detail",
+    "ProofOfTradingAddressSubmissionData": ".proof_of_trading_address_submission_data",
+    "ProofOfTradingAddressSubmissionDataData": ".proof_of_trading_address_submission_data_data",
+    "ProofOfTradingAddressSubmissionDataDataDocumentType": ".proof_of_trading_address_submission_data_data_document_type",
     "RecipientCreateRequest": ".recipient_create_request",
     "RecipientCreateRequestDetails": ".recipient_create_request_details",
     "RecipientCreateRequestDetailsLegalType": ".recipient_create_request_details_legal_type",
@@ -921,9 +1924,64 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RecipientCreateRequestUltimateBeneficiaryAddress": ".recipient_create_request_ultimate_beneficiary_address",
     "RecipientCreateRequestUltimateBeneficiaryBankAddress": ".recipient_create_request_ultimate_beneficiary_bank_address",
     "RecipientCreateRequestUltimateBeneficiaryName": ".recipient_create_request_ultimate_beneficiary_name",
+    "RecipientType": ".recipient_type",
     "RefreshTokenGrant": ".refresh_token_grant",
     "RegistrationCodeGrant": ".registration_code_grant",
+    "ResponseBody": ".response_body",
+    "SelectRequirementType": ".select_requirement_type",
+    "SelectRequirementType2": ".select_requirement_type2",
+    "SelectRequirementType2Five": ".select_requirement_type2five",
+    "SelectRequirementType2FiveDetail": ".select_requirement_type2five_detail",
     "ServerError": ".server_error",
+    "SettlementAllocationRequest": ".settlement_allocation_request",
+    "SettlementAllocationResponse": ".settlement_allocation_response",
+    "SettlementAllocationState": ".settlement_allocation_state",
+    "SimulationError": ".simulation_error",
+    "SimulationErrors": ".simulation_errors",
+    "SourceOfFunds": ".source_of_funds",
+    "SourceOfFunds2": ".source_of_funds2",
+    "SourceOfFunds2Five": ".source_of_funds2five",
+    "SourceOfFunds2FiveDetail": ".source_of_funds2five_detail",
+    "SourceOfFundsSubmissionData": ".source_of_funds_submission_data",
+    "SourceOfFundsSubmissionDataData": ".source_of_funds_submission_data_data",
+    "SourceOfWealth": ".source_of_wealth",
+    "SourceOfWealth2": ".source_of_wealth2",
+    "SourceOfWealth2Four": ".source_of_wealth2four",
+    "SourceOfWealth2FourDetail": ".source_of_wealth2four_detail",
+    "SourceOfWealthInfo": ".source_of_wealth_info",
+    "SourceOfWealthInfo2": ".source_of_wealth_info2",
+    "SourceOfWealthInfo2Five": ".source_of_wealth_info2five",
+    "SourceOfWealthInfo2FiveDetail": ".source_of_wealth_info2five_detail",
+    "SourceOfWealthInfo2Six": ".source_of_wealth_info2six",
+    "SourceOfWealthInfo2SixDetail": ".source_of_wealth_info2six_detail",
+    "SourceOfWealthInfoSubmissionData": ".source_of_wealth_info_submission_data",
+    "SourceOfWealthInfoSubmissionDataData": ".source_of_wealth_info_submission_data_data",
+    "SourceOfWealthProof": ".source_of_wealth_proof",
+    "SourceOfWealthProof2": ".source_of_wealth_proof2",
+    "SourceOfWealthProof2Five": ".source_of_wealth_proof2five",
+    "SourceOfWealthProof2FiveDetail": ".source_of_wealth_proof2five_detail",
+    "SourceOfWealthProofSubmissionData": ".source_of_wealth_proof_submission_data",
+    "SourceOfWealthProofSubmissionDataData": ".source_of_wealth_proof_submission_data_data",
+    "SourceOfWealthSubmissionData": ".source_of_wealth_submission_data",
+    "SsnDeclaration": ".ssn_declaration",
+    "SsnDeclaration2": ".ssn_declaration2",
+    "SsnDeclaration2Eight": ".ssn_declaration2eight",
+    "SsnDeclaration2EightDetail": ".ssn_declaration2eight_detail",
+    "SsnDeclaration2One": ".ssn_declaration2one",
+    "SsnDeclaration2OneErrorsItem": ".ssn_declaration2one_errors_item",
+    "SsnDeclaration2OneErrorsItemCode": ".ssn_declaration2one_errors_item_code",
+    "SsnDeclaration2OneErrorsItemRef": ".ssn_declaration2one_errors_item_ref",
+    "SsnDeclaration2Two": ".ssn_declaration2two",
+    "SsnDeclaration2TwoErrorsItem": ".ssn_declaration2two_errors_item",
+    "SsnDeclaration2TwoErrorsItemAttributes": ".ssn_declaration2two_errors_item_attributes",
+    "SsnDeclaration2TwoErrorsItemCode": ".ssn_declaration2two_errors_item_code",
+    "SsnDeclaration2TwoErrorsItemRef": ".ssn_declaration2two_errors_item_ref",
+    "SsnDeclarationSubmissionData": ".ssn_declaration_submission_data",
+    "SsnDeclarationSubmissionDataOne": ".ssn_declaration_submission_data_one",
+    "SsnDeclarationSubmissionDataOneData": ".ssn_declaration_submission_data_one_data",
+    "SsnDeclarationSubmissionDataOneDataSsnUnavailableReason": ".ssn_declaration_submission_data_one_data_ssn_unavailable_reason",
+    "SsnDeclarationSubmissionDataZero": ".ssn_declaration_submission_data_zero",
+    "SsnDeclarationSubmissionDataZeroData": ".ssn_declaration_submission_data_zero_data",
     "SubmissionDataFile": ".submission_data_file",
     "SubmissionDataFreeform": ".submission_data_freeform",
     "SubmissionDataLocationHit": ".submission_data_location_hit",
@@ -938,8 +1996,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubmissionOtherOther": ".submission_other_other",
     "SubmissionRecipientLocation": ".submission_recipient_location",
     "SubmissionRecipientLocationOther": ".submission_recipient_location_other",
+    "SubmissionRecipientLocationOtherRelatedToLocation": ".submission_recipient_location_other_related_to_location",
     "SubmissionReferenceLocation": ".submission_reference_location",
     "SubmissionReferenceLocationOther": ".submission_reference_location_other",
+    "SubmissionReferenceLocationOtherRelatedToLocation": ".submission_reference_location_other_related_to_location",
     "SubmissionVessel": ".submission_vessel",
     "SubmissionVesselVessel": ".submission_vessel_vessel",
     "Subscription": ".subscription",
@@ -948,6 +2008,29 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubscriptionRequest": ".subscription_request",
     "SubscriptionRequestDelivery": ".subscription_request_delivery",
     "SubscriptionScope": ".subscription_scope",
+    "TaxResidency": ".tax_residency",
+    "TaxResidency2": ".tax_residency2",
+    "TaxResidency2Six": ".tax_residency2six",
+    "TaxResidency2SixDetail": ".tax_residency2six_detail",
+    "TaxResidency2Zero": ".tax_residency2zero",
+    "TaxResidency2ZeroErrorsItem": ".tax_residency2zero_errors_item",
+    "TaxResidency2ZeroErrorsItemAttributes": ".tax_residency2zero_errors_item_attributes",
+    "TaxResidency2ZeroErrorsItemCode": ".tax_residency2zero_errors_item_code",
+    "TaxResidency2ZeroErrorsItemRef": ".tax_residency2zero_errors_item_ref",
+    "TaxResidencySubmissionData": ".tax_residency_submission_data",
+    "TaxResidencySubmissionDataData": ".tax_residency_submission_data_data",
+    "TaxResidencySubmissionDataDataData": ".tax_residency_submission_data_data_data",
+    "TaxResidencySubmissionDataDataDataGoldenVisaDeclaration": ".tax_residency_submission_data_data_data_golden_visa_declaration",
+    "TaxResidencySubmissionDataDataDataTaxInfoListItem": ".tax_residency_submission_data_data_data_tax_info_list_item",
+    "TaxResidencySubmissionDataDataDataTaxInfoListItemSkipReason": ".tax_residency_submission_data_data_data_tax_info_list_item_skip_reason",
+    "TaxResidencySubmissionDataOne": ".tax_residency_submission_data_one",
+    "TaxResidencySubmissionDataOneData": ".tax_residency_submission_data_one_data",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItem": ".tax_residency_submission_data_one_data_tax_info_list_item",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItemSkipReason": ".tax_residency_submission_data_one_data_tax_info_list_item_skip_reason",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItemTaxId": ".tax_residency_submission_data_one_data_tax_info_list_item_tax_id",
+    "TaxResidencySubmissionDataZero": ".tax_residency_submission_data_zero",
+    "TaxResidencySubmissionDataZeroData": ".tax_residency_submission_data_zero_data",
+    "TaxResidencySubmissionDataZeroDataTaxInfoListItem": ".tax_residency_submission_data_zero_data_tax_info_list_item",
     "TestNotification": ".test_notification",
     "TokenResponse": ".token_response",
     "TransferRequirement": ".transfer_requirement",
@@ -960,9 +2043,40 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UnauthorisedAccessErrorErrorPayload": ".unauthorised_access_error_error_payload",
     "UnauthorizedErrorBody": ".unauthorized_error_body",
     "UnexpectedErrorErrorPayload": ".unexpected_error_error_payload",
+    "UnknownRequirementType": ".unknown_requirement_type",
+    "UnknownRequirementTypeErrorsItem": ".unknown_requirement_type_errors_item",
+    "UnknownRequirementTypeErrorsItemCode": ".unknown_requirement_type_errors_item_code",
+    "UnknownRequirementTypeErrorsItemRef": ".unknown_requirement_type_errors_item_ref",
     "UnprocessableEntityErrorBody": ".unprocessable_entity_error_body",
     "UnprocessableEntityErrorBodyErrorsItem": ".unprocessable_entity_error_body_errors_item",
     "UnsupportedOperationErrorErrorPayload": ".unsupported_operation_error_error_payload",
+    "UsAccountIdentification": ".us_account_identification",
+    "UseCaseCountries": ".use_case_countries",
+    "UseCaseCountries2": ".use_case_countries2",
+    "UseCaseCountries2One": ".use_case_countries2one",
+    "UseCaseCountries2OneErrorsItem": ".use_case_countries2one_errors_item",
+    "UseCaseCountries2OneErrorsItemCode": ".use_case_countries2one_errors_item_code",
+    "UseCaseCountries2OneErrorsItemRef": ".use_case_countries2one_errors_item_ref",
+    "UseCaseCountries2Seven": ".use_case_countries2seven",
+    "UseCaseCountries2SevenDetail": ".use_case_countries2seven_detail",
+    "UseCaseCountries2Zero": ".use_case_countries2zero",
+    "UseCaseCountries2ZeroErrorsItem": ".use_case_countries2zero_errors_item",
+    "UseCaseCountries2ZeroErrorsItemCode": ".use_case_countries2zero_errors_item_code",
+    "UseCaseCountries2ZeroErrorsItemRef": ".use_case_countries2zero_errors_item_ref",
+    "UseCaseCountriesSubmissionData": ".use_case_countries_submission_data",
+    "UseCaseCountriesSubmissionDataData": ".use_case_countries_submission_data_data",
+    "V001": ".v001",
+    "V0012": ".v0012",
+    "V0012Data": ".v0012data",
+    "V0012DataFromStatus": ".v0012data_from_status",
+    "V0012DataResource": ".v0012data_resource",
+    "V0012DataResourceFailureReason": ".v0012data_resource_failure_reason",
+    "V0012DataToStatus": ".v0012data_to_status",
+    "V001Data": ".v001data",
+    "V001DataFromStatus": ".v001data_from_status",
+    "V001DataResource": ".v001data_resource",
+    "V001DataResourceDisconnectReason": ".v001data_resource_disconnect_reason",
+    "V001DataToStatus": ".v001data_to_status",
     "V200": ".v200",
     "V20010": ".v20010",
     "V20010Data": ".v20010data",
@@ -1119,118 +2233,128 @@ _dynamic_imports: typing.Dict[str, str] = {
     "V400": ".v400",
     "V40010": ".v40010",
     "V40010Data": ".v40010data",
-    "V40010DataOrderStatus": ".v40010data_order_status",
     "V40010DataResource": ".v40010data_resource",
+    "V40010DataTransaction": ".v40010data_transaction",
+    "V40010DataTransactionMerchant": ".v40010data_transaction_merchant",
+    "V40010DataTransactionMoneyValue": ".v40010data_transaction_money_value",
     "V40011": ".v40011",
     "V40011Data": ".v40011data",
-    "V40011DataBillingAmount": ".v40011data_billing_amount",
-    "V40011DataCreditsItem": ".v40011data_credits_item",
-    "V40011DataCreditsItemCreditedAmount": ".v40011data_credits_item_credited_amount",
-    "V40011DataDebitsItem": ".v40011data_debits_item",
-    "V40011DataDebitsItemDebitedAmount": ".v40011data_debits_item_debited_amount",
-    "V40011DataDebitsItemFee": ".v40011data_debits_item_fee",
-    "V40011DataDebitsItemForAmount": ".v40011data_debits_item_for_amount",
-    "V40011DataFeesItem": ".v40011data_fees_item",
-    "V40011DataMerchant": ".v40011data_merchant",
-    "V40011DataMerchantCategory": ".v40011data_merchant_category",
-    "V40011DataMerchantLocation": ".v40011data_merchant_location",
-    "V40011DataRelayAuthorisationData": ".v40011data_relay_authorisation_data",
+    "V40011DataOrderStatus": ".v40011data_order_status",
     "V40011DataResource": ".v40011data_resource",
-    "V40011DataTransactionAmount": ".v40011data_transaction_amount",
-    "V40011DataTransactionAmountWithFees": ".v40011data_transaction_amount_with_fees",
     "V40012": ".v40012",
     "V40012Data": ".v40012data",
-    "V40012DataClosingReason": ".v40012data_closing_reason",
+    "V40012DataBillingAmount": ".v40012data_billing_amount",
+    "V40012DataCreditsItem": ".v40012data_credits_item",
+    "V40012DataCreditsItemCreditedAmount": ".v40012data_credits_item_credited_amount",
+    "V40012DataDebitsItem": ".v40012data_debits_item",
+    "V40012DataDebitsItemDebitedAmount": ".v40012data_debits_item_debited_amount",
+    "V40012DataDebitsItemFee": ".v40012data_debits_item_fee",
+    "V40012DataDebitsItemForAmount": ".v40012data_debits_item_for_amount",
+    "V40012DataFeesItem": ".v40012data_fees_item",
+    "V40012DataMerchant": ".v40012data_merchant",
+    "V40012DataMerchantCategory": ".v40012data_merchant_category",
+    "V40012DataMerchantLocation": ".v40012data_merchant_location",
+    "V40012DataRelayAuthorisationData": ".v40012data_relay_authorisation_data",
     "V40012DataResource": ".v40012data_resource",
-    "V40012DataState": ".v40012data_state",
-    "V40012SchemaVersion": ".v40012schema_version",
+    "V40012DataTransactionAmount": ".v40012data_transaction_amount",
+    "V40012DataTransactionAmountWithFees": ".v40012data_transaction_amount_with_fees",
     "V40013": ".v40013",
     "V40013Data": ".v40013data",
+    "V40013DataClosingReason": ".v40013data_closing_reason",
     "V40013DataResource": ".v40013data_resource",
+    "V40013DataState": ".v40013data_state",
+    "V40013SchemaVersion": ".v40013schema_version",
     "V40014": ".v40014",
     "V40014Data": ".v40014data",
-    "V40014DataOverdraft": ".v40014data_overdraft",
     "V40014DataResource": ".v40014data_resource",
     "V40015": ".v40015",
     "V40015Data": ".v40015data",
+    "V40015DataOverdraft": ".v40015data_overdraft",
     "V40015DataResource": ".v40015data_resource",
     "V40016": ".v40016",
     "V40016Data": ".v40016data",
-    "V40016DataCurrentState": ".v40016data_current_state",
     "V40016DataResource": ".v40016data_resource",
     "V40017": ".v40017",
     "V40017Data": ".v40017data",
+    "V40017DataCurrentState": ".v40017data_current_state",
     "V40017DataResource": ".v40017data_resource",
-    "V40017DataResourceRequirementsItemItem": ".v40017data_resource_requirements_item_item",
-    "V40017DataResourceRequirementsItemItemVersionsItem": ".v40017data_resource_requirements_item_item_versions_item",
-    "V40017DataResourceTriggerReferencesItem": ".v40017data_resource_trigger_references_item",
-    "V40017DataResourceTriggerReferencesItemType": ".v40017data_resource_trigger_references_item_type",
     "V40018": ".v40018",
     "V40018Data": ".v40018data",
-    "V40018DataCurrentState": ".v40018data_current_state",
-    "V40018DataDeactivationType": ".v40018data_deactivation_type",
-    "V40018DataPreviousState": ".v40018data_previous_state",
     "V40018DataResource": ".v40018data_resource",
+    "V40018DataResourceRequirementsItemItem": ".v40018data_resource_requirements_item_item",
+    "V40018DataResourceRequirementsItemItemVersionsItem": ".v40018data_resource_requirements_item_item_versions_item",
+    "V40018DataResourceTriggerReferencesItem": ".v40018data_resource_trigger_references_item",
+    "V40018DataResourceTriggerReferencesItemType": ".v40018data_resource_trigger_references_item_type",
     "V40019": ".v40019",
     "V40019Data": ".v40019data",
+    "V40019DataCurrentState": ".v40019data_current_state",
+    "V40019DataDeactivationType": ".v40019data_deactivation_type",
+    "V40019DataPreviousState": ".v40019data_previous_state",
     "V40019DataResource": ".v40019data_resource",
     "V4002": ".v4002",
     "V40020": ".v40020",
     "V40020Data": ".v40020data",
     "V40020DataResource": ".v40020data_resource",
-    "V40020DataResourceState": ".v40020data_resource_state",
     "V40021": ".v40021",
     "V40021Data": ".v40021data",
-    "V40021DataCurrentStatus": ".v40021data_current_status",
-    "V40021DataPreviousStatus": ".v40021data_previous_status",
     "V40021DataResource": ".v40021data_resource",
+    "V40021DataResourceState": ".v40021data_resource_state",
     "V40022": ".v40022",
     "V40022Data": ".v40022data",
+    "V40022DataCurrentStatus": ".v40022data_current_status",
+    "V40022DataPreviousStatus": ".v40022data_previous_status",
     "V40022DataResource": ".v40022data_resource",
-    "V40022DataResourceDetails": ".v40022data_resource_details",
-    "V40022DataResourceStatus": ".v40022data_resource_status",
-    "V40022DataType": ".v40022data_type",
     "V40023": ".v40023",
     "V40023Data": ".v40023data",
-    "V40023DataAction": ".v40023data_action",
     "V40023DataResource": ".v40023data_resource",
-    "V40023DataResourceFee": ".v40023data_resource_fee",
-    "V40023DataResourceFeeCorrespondentItem": ".v40023data_resource_fee_correspondent_item",
-    "V40023DataResourceFeeWiseItem": ".v40023data_resource_fee_wise_item",
-    "V40023DataResourceInstructedAmount": ".v40023data_resource_instructed_amount",
-    "V40023DataResourcePreviousInstructingAgentsItem": ".v40023data_resource_previous_instructing_agents_item",
-    "V40023DataResourcePreviousInstructingAgentsItemAddress": ".v40023data_resource_previous_instructing_agents_item_address",
-    "V40023DataResourceRecipient": ".v40023data_resource_recipient",
-    "V40023DataResourceRecipientAddress": ".v40023data_resource_recipient_address",
-    "V40023DataResourceRecipientBankDetails": ".v40023data_resource_recipient_bank_details",
-    "V40023DataResourceRecipientBankDetailsAddress": ".v40023data_resource_recipient_bank_details_address",
-    "V40023DataResourceSender": ".v40023data_resource_sender",
-    "V40023DataResourceSenderAddress": ".v40023data_resource_sender_address",
-    "V40023DataResourceSenderBankDetails": ".v40023data_resource_sender_bank_details",
-    "V40023DataResourceSenderBankDetailsAddress": ".v40023data_resource_sender_bank_details_address",
-    "V40023DataResourceSettledAmount": ".v40023data_resource_settled_amount",
+    "V40023DataResourceDetails": ".v40023data_resource_details",
+    "V40023DataResourceStatus": ".v40023data_resource_status",
+    "V40023DataType": ".v40023data_type",
     "V40024": ".v40024",
     "V40024Data": ".v40024data",
-    "V40024DataAction": ".v40024data_action",
     "V40024DataResource": ".v40024data_resource",
+    "V40024DataResourceData": ".v40024data_resource_data",
     "V40025": ".v40025",
     "V40025Data": ".v40025data",
+    "V40025DataAction": ".v40025data_action",
     "V40025DataResource": ".v40025data_resource",
-    "V40025DataStatus": ".v40025data_status",
+    "V40025DataResourceFee": ".v40025data_resource_fee",
+    "V40025DataResourceFeeCorrespondentItem": ".v40025data_resource_fee_correspondent_item",
+    "V40025DataResourceFeeWiseItem": ".v40025data_resource_fee_wise_item",
+    "V40025DataResourceInstructedAmount": ".v40025data_resource_instructed_amount",
+    "V40025DataResourcePreviousInstructingAgentsItem": ".v40025data_resource_previous_instructing_agents_item",
+    "V40025DataResourcePreviousInstructingAgentsItemAddress": ".v40025data_resource_previous_instructing_agents_item_address",
+    "V40025DataResourceRecipient": ".v40025data_resource_recipient",
+    "V40025DataResourceRecipientAddress": ".v40025data_resource_recipient_address",
+    "V40025DataResourceRecipientBankDetails": ".v40025data_resource_recipient_bank_details",
+    "V40025DataResourceRecipientBankDetailsAddress": ".v40025data_resource_recipient_bank_details_address",
+    "V40025DataResourceSender": ".v40025data_resource_sender",
+    "V40025DataResourceSenderAddress": ".v40025data_resource_sender_address",
+    "V40025DataResourceSenderBankDetails": ".v40025data_resource_sender_bank_details",
+    "V40025DataResourceSenderBankDetailsAddress": ".v40025data_resource_sender_bank_details_address",
+    "V40025DataResourceSettledAmount": ".v40025data_resource_settled_amount",
     "V40026": ".v40026",
     "V40026Data": ".v40026data",
+    "V40026DataAction": ".v40026data_action",
     "V40026DataResource": ".v40026data_resource",
     "V40027": ".v40027",
     "V40027Data": ".v40027data",
+    "V40027DataResource": ".v40027data_resource",
+    "V40027DataStatus": ".v40027data_status",
     "V40028": ".v40028",
     "V40028Data": ".v40028data",
     "V40028DataResource": ".v40028data_resource",
-    "V40028DataResourceData": ".v40028data_resource_data",
-    "V40028DataResourceDataState": ".v40028data_resource_data_state",
-    "V40028EventType": ".v40028event_type",
+    "V40029": ".v40029",
+    "V40029Data": ".v40029data",
     "V4002Data": ".v4002data",
     "V4002DataResource": ".v4002data_resource",
     "V4003": ".v4003",
+    "V40030": ".v40030",
+    "V40030Data": ".v40030data",
+    "V40030DataResource": ".v40030data_resource",
+    "V40030DataResourceData": ".v40030data_resource_data",
+    "V40030DataResourceDataState": ".v40030data_resource_data_state",
+    "V40030EventType": ".v40030event_type",
     "V4003Data": ".v4003data",
     "V4004": ".v4004",
     "V4004Data": ".v4004data",
@@ -1249,36 +2373,43 @@ _dynamic_imports: typing.Dict[str, str] = {
     "V4007": ".v4007",
     "V4007Data": ".v4007data",
     "V4007DataResource": ".v4007data_resource",
+    "V4007DataResourceData": ".v4007data_resource_data",
     "V4008": ".v4008",
     "V4008Data": ".v4008data",
     "V4008DataResource": ".v4008data_resource",
     "V4009": ".v4009",
     "V4009Data": ".v4009data",
     "V4009DataResource": ".v4009data_resource",
-    "V4009DataTransaction": ".v4009data_transaction",
-    "V4009DataTransactionMerchant": ".v4009data_transaction_merchant",
-    "V4009DataTransactionMoneyValue": ".v4009data_transaction_money_value",
     "V400Data": ".v400data",
     "V400DataResource": ".v400data_resource",
     "V410": ".v410",
+    "V4102": ".v4102",
+    "V4102Data": ".v4102data",
+    "V4102DataAppealEligibility": ".v4102data_appeal_eligibility",
+    "V4102DataDeactivationCategory": ".v4102data_deactivation_category",
+    "V4102DataResource": ".v4102data_resource",
+    "V4103": ".v4103",
+    "V4103Data": ".v4103data",
+    "V4103DataAction": ".v4103data_action",
+    "V4103DataResource": ".v4103data_resource",
+    "V4103DataResourceFee": ".v4103data_resource_fee",
+    "V4103DataResourceFeeCorrespondentItem": ".v4103data_resource_fee_correspondent_item",
+    "V4103DataResourceFeeWiseItem": ".v4103data_resource_fee_wise_item",
+    "V4103DataResourceInstructedAmount": ".v4103data_resource_instructed_amount",
+    "V4103DataResourcePreviousInstructingAgentsItem": ".v4103data_resource_previous_instructing_agents_item",
+    "V4103DataResourcePreviousInstructingAgentsItemAddress": ".v4103data_resource_previous_instructing_agents_item_address",
+    "V4103DataResourceRecipient": ".v4103data_resource_recipient",
+    "V4103DataResourceRecipientAddress": ".v4103data_resource_recipient_address",
+    "V4103DataResourceRecipientBankDetails": ".v4103data_resource_recipient_bank_details",
+    "V4103DataResourceRecipientBankDetailsAddress": ".v4103data_resource_recipient_bank_details_address",
+    "V4103DataResourceSender": ".v4103data_resource_sender",
+    "V4103DataResourceSenderAddress": ".v4103data_resource_sender_address",
+    "V4103DataResourceSenderBankDetails": ".v4103data_resource_sender_bank_details",
+    "V4103DataResourceSenderBankDetailsAddress": ".v4103data_resource_sender_bank_details_address",
+    "V4103DataResourceSettledAmount": ".v4103data_resource_settled_amount",
     "V410Data": ".v410data",
-    "V410DataAction": ".v410data_action",
     "V410DataResource": ".v410data_resource",
-    "V410DataResourceFee": ".v410data_resource_fee",
-    "V410DataResourceFeeCorrespondentItem": ".v410data_resource_fee_correspondent_item",
-    "V410DataResourceFeeWiseItem": ".v410data_resource_fee_wise_item",
-    "V410DataResourceInstructedAmount": ".v410data_resource_instructed_amount",
-    "V410DataResourcePreviousInstructingAgentsItem": ".v410data_resource_previous_instructing_agents_item",
-    "V410DataResourcePreviousInstructingAgentsItemAddress": ".v410data_resource_previous_instructing_agents_item_address",
-    "V410DataResourceRecipient": ".v410data_resource_recipient",
-    "V410DataResourceRecipientAddress": ".v410data_resource_recipient_address",
-    "V410DataResourceRecipientBankDetails": ".v410data_resource_recipient_bank_details",
-    "V410DataResourceRecipientBankDetailsAddress": ".v410data_resource_recipient_bank_details_address",
-    "V410DataResourceSender": ".v410data_resource_sender",
-    "V410DataResourceSenderAddress": ".v410data_resource_sender_address",
-    "V410DataResourceSenderBankDetails": ".v410data_resource_sender_bank_details",
-    "V410DataResourceSenderBankDetailsAddress": ".v410data_resource_sender_bank_details_address",
-    "V410DataResourceSettledAmount": ".v410data_resource_settled_amount",
+    "V410DataType": ".v410data_type",
     "V420": ".v420",
     "V420Data": ".v420data",
     "V420DataAction": ".v420data_action",
@@ -1332,7 +2463,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "V500DataFailureReasonCode": ".v500data_failure_reason_code",
     "ValidationError": ".validation_error",
     "ValidationError2": ".validation_error2",
-    "ValidationError2ErrorsItem": ".validation_error2errors_item",
+    "ValidationError3": ".validation_error3",
+    "ValidationError4": ".validation_error4",
+    "ValidationError4ErrorsItem": ".validation_error4errors_item",
+    "Version": ".version",
     "WiseFee": ".wise_fee",
     "WiseFeeType": ".wise_fee_type",
 }
@@ -1361,11 +2495,44 @@ def __dir__():
 
 __all__ = [
     "AccessError",
+    "AccountDetails",
+    "AccountDetailsState",
+    "AccountIdentification",
+    "AccountIdentificationBeAccountIdentification",
+    "AccountIdentificationGbAccountIdentification",
+    "AccountIdentificationUsAccountIdentification",
     "AccountInfo",
+    "AccountIntent",
+    "AccountIntent2",
+    "AccountIntent2Six",
+    "AccountIntent2SixDetail",
+    "AccountIntent2Zero",
+    "AccountIntent2ZeroErrorsItem",
+    "AccountIntent2ZeroErrorsItemAttributes",
+    "AccountIntent2ZeroErrorsItemCode",
+    "AccountIntent2ZeroErrorsItemRef",
+    "AccountIntentSubmissionData",
+    "AccountIntentSubmissionDataData",
+    "AccountOwnerDetails",
+    "AccountOwnerDetailsDto",
+    "AccountPurpose",
+    "AccountPurpose2",
+    "AccountPurpose2Six",
+    "AccountPurpose2SixDetail",
+    "AccountPurpose2Zero",
+    "AccountPurpose2ZeroErrorsItem",
+    "AccountPurpose2ZeroErrorsItemAttributes",
+    "AccountPurpose2ZeroErrorsItemCode",
+    "AccountPurpose2ZeroErrorsItemRef",
+    "AccountPurposeSubmissionData",
+    "AccountPurposeSubmissionDataData",
+    "AccountPurposeSubmissionDataDataAccountPurpose",
     "AccountRequirementsResponse",
     "AccountRequirementsResponseItem",
     "AccountRequirementsResponseItemFieldsItem",
     "AccountRequirementsResponseItemFieldsItemGroupItem",
+    "AccountRequirementsResponseItemFieldsItemGroupItemValidationAsync",
+    "AccountRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem",
     "AccountRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem",
     "Activity",
     "ActivityResource",
@@ -1376,15 +2543,27 @@ __all__ = [
     "Address3",
     "Address4",
     "Address5",
+    "Address6",
     "AddressRequirementsResponse",
     "AddressRequirementsResponseItem",
     "AddressRequirementsResponseItemFieldsItem",
     "AddressRequirementsResponseItemFieldsItemGroupItem",
     "AddressRequirementsResponseItemFieldsItemGroupItemType",
+    "AddressRequirementsResponseItemFieldsItemGroupItemValidationAsync",
+    "AddressRequirementsResponseItemFieldsItemGroupItemValidationAsyncParamsItem",
     "AddressRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem",
     "AddressResponse",
+    "AllocationType",
     "Amount",
     "Amounts",
+    "AnnualVolume",
+    "AnnualVolume2",
+    "AnnualVolume2Five",
+    "AnnualVolume2FiveDetail",
+    "AnnualVolume2Six",
+    "AnnualVolume2SixDetail",
+    "AnnualVolumeSubmissionData",
+    "AnnualVolumeSubmissionDataData",
     "AuthorizationCodeGrant",
     "BadRequestErrorBody",
     "BadRequestErrorBodyErrorsItem",
@@ -1394,13 +2573,202 @@ __all__ = [
     "BankDetails",
     "BankDetails2",
     "BankDetailsAddress",
+    "BeAccountIdentification",
     "Bic",
+    "BusinessAnnualIncome",
+    "BusinessAnnualIncome2",
+    "BusinessAnnualIncome2Five",
+    "BusinessAnnualIncome2FiveDetail",
+    "BusinessAnnualIncome2Six",
+    "BusinessAnnualIncome2SixDetail",
+    "BusinessAnnualIncomeSubmissionData",
+    "BusinessAnnualIncomeSubmissionDataData",
+    "BusinessAuthorisationId",
+    "BusinessAuthorisationId2",
+    "BusinessAuthorisationId2Eight",
+    "BusinessAuthorisationId2EightDetail",
+    "BusinessAuthorisationId2One",
+    "BusinessAuthorisationId2OneErrorsItem",
+    "BusinessAuthorisationId2OneErrorsItemCode",
+    "BusinessAuthorisationId2OneErrorsItemRef",
+    "BusinessAuthorisationId2Two",
+    "BusinessAuthorisationId2TwoErrorsItem",
+    "BusinessAuthorisationId2TwoErrorsItemAttributes",
+    "BusinessAuthorisationId2TwoErrorsItemCode",
+    "BusinessAuthorisationId2TwoErrorsItemRef",
+    "BusinessAuthorisationId2Zero",
+    "BusinessAuthorisationId2ZeroErrorsItem",
+    "BusinessAuthorisationId2ZeroErrorsItemCode",
+    "BusinessAuthorisationId2ZeroErrorsItemRef",
+    "BusinessAuthorisationIdSubmissionData",
+    "BusinessAuthorisationIdSubmissionDataData",
+    "BusinessAuthorisationLetter",
+    "BusinessAuthorisationLetter2",
+    "BusinessAuthorisationLetter2Four",
+    "BusinessAuthorisationLetter2FourDetail",
+    "BusinessAuthorisationLetterSubmissionData",
+    "BusinessControllingPerson",
+    "BusinessControllingPerson2",
+    "BusinessControllingPerson2Five",
+    "BusinessControllingPerson2FiveDetail",
+    "BusinessControllingPersonSubmissionData",
+    "BusinessControllingPersonSubmissionDataData",
+    "BusinessControllingPersonSubmissionDataDataBusinessTitle",
+    "BusinessDirectorsCheck",
+    "BusinessDirectorsCheck2",
+    "BusinessDirectorsCheck2Four",
+    "BusinessDirectorsCheck2FourDetail",
+    "BusinessDirectorsCheckSubmissionData",
+    "BusinessIncomeClassification",
+    "BusinessIncomeClassification2",
+    "BusinessIncomeClassification2Five",
+    "BusinessIncomeClassification2FiveDetail",
+    "BusinessIncomeClassificationSubmissionData",
+    "BusinessIncomeClassificationSubmissionDataData",
+    "BusinessIncomeClassificationSubmissionDataDataClassificationType",
+    "BusinessIncorporationDate",
+    "BusinessIncorporationDate2",
+    "BusinessIncorporationDate2Five",
+    "BusinessIncorporationDate2FiveDetail",
+    "BusinessIncorporationDateSubmissionData",
+    "BusinessIncorporationDateSubmissionDataData",
+    "BusinessMonthlyVolume",
+    "BusinessMonthlyVolume2",
+    "BusinessMonthlyVolume2Five",
+    "BusinessMonthlyVolume2FiveDetail",
+    "BusinessMonthlyVolume2Six",
+    "BusinessMonthlyVolume2SixDetail",
+    "BusinessMonthlyVolumeSubmissionData",
+    "BusinessMonthlyVolumeSubmissionDataData",
     "BusinessOriginator",
+    "BusinessOwnershipAttestation",
+    "BusinessOwnershipAttestation2",
+    "BusinessOwnershipAttestation2Five",
+    "BusinessOwnershipAttestation2FiveDetail",
+    "BusinessOwnershipAttestationSubmissionData",
+    "BusinessOwnershipAttestationSubmissionDataData",
     "BusinessProfile",
     "BusinessProfileCompanyRole",
     "BusinessProfileContactDetails",
     "BusinessProfileCurrentState",
     "BusinessProfileType",
+    "BusinessRegistrationDocs",
+    "BusinessRegistrationDocs2",
+    "BusinessRegistrationDocs2Four",
+    "BusinessRegistrationDocs2FourDetail",
+    "BusinessRegistrationDocsSubmissionData",
+    "BusinessShareholderContactDetails",
+    "BusinessShareholderContactDetails2",
+    "BusinessShareholderContactDetails2Five",
+    "BusinessShareholderContactDetails2FiveDetail",
+    "BusinessShareholderContactDetailsSubmissionData",
+    "BusinessShareholderContactDetailsSubmissionDataData",
+    "BusinessShareholderContactDetailsSubmissionDataDataBusinessShareholderContactDetailsItem",
+    "BusinessShareholdersCheck",
+    "BusinessShareholdersCheck2",
+    "BusinessShareholdersCheck2Four",
+    "BusinessShareholdersCheck2FourDetail",
+    "BusinessShareholdersCheckSubmissionData",
+    "BusinessSourceOfWealth",
+    "BusinessSourceOfWealth2",
+    "BusinessSourceOfWealth2Six",
+    "BusinessSourceOfWealth2SixDetail",
+    "BusinessSourceOfWealth2Zero",
+    "BusinessSourceOfWealth2ZeroErrorsItem",
+    "BusinessSourceOfWealth2ZeroErrorsItemAttributes",
+    "BusinessSourceOfWealth2ZeroErrorsItemCode",
+    "BusinessSourceOfWealth2ZeroErrorsItemRef",
+    "BusinessSourceOfWealthInfo",
+    "BusinessSourceOfWealthInfo2",
+    "BusinessSourceOfWealthInfo2Eight",
+    "BusinessSourceOfWealthInfo2EightDetail",
+    "BusinessSourceOfWealthInfo2One",
+    "BusinessSourceOfWealthInfo2OneErrorsItem",
+    "BusinessSourceOfWealthInfo2OneErrorsItemCode",
+    "BusinessSourceOfWealthInfo2OneErrorsItemRef",
+    "BusinessSourceOfWealthInfo2Two",
+    "BusinessSourceOfWealthInfo2TwoErrorsItem",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemAttributes",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemCode",
+    "BusinessSourceOfWealthInfo2TwoErrorsItemRef",
+    "BusinessSourceOfWealthInfo2Zero",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItem",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItemCode",
+    "BusinessSourceOfWealthInfo2ZeroErrorsItemRef",
+    "BusinessSourceOfWealthInfoSubmissionData",
+    "BusinessSourceOfWealthInfoSubmissionDataData",
+    "BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItem",
+    "BusinessSourceOfWealthInfoSubmissionDataDataSourceOfWealthListItemBusinessSourceOfWealthInfo",
+    "BusinessSourceOfWealthProof",
+    "BusinessSourceOfWealthProof2",
+    "BusinessSourceOfWealthProof2Eight",
+    "BusinessSourceOfWealthProof2EightDetail",
+    "BusinessSourceOfWealthProof2One",
+    "BusinessSourceOfWealthProof2OneErrorsItem",
+    "BusinessSourceOfWealthProof2OneErrorsItemAttributes",
+    "BusinessSourceOfWealthProof2OneErrorsItemCode",
+    "BusinessSourceOfWealthProof2OneErrorsItemRef",
+    "BusinessSourceOfWealthProof2Two",
+    "BusinessSourceOfWealthProof2TwoErrorsItem",
+    "BusinessSourceOfWealthProof2TwoErrorsItemCode",
+    "BusinessSourceOfWealthProof2TwoErrorsItemRef",
+    "BusinessSourceOfWealthProof2Zero",
+    "BusinessSourceOfWealthProof2ZeroErrorsItem",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemAttributes",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemCode",
+    "BusinessSourceOfWealthProof2ZeroErrorsItemRef",
+    "BusinessSourceOfWealthProofSubmissionData",
+    "BusinessSourceOfWealthProofSubmissionDataData",
+    "BusinessSourceOfWealthProofSubmissionDataDataDocumentType",
+    "BusinessSourceOfWealthProofSubmissionDataDataSourceOfWealthType",
+    "BusinessSourceOfWealthSubmissionData",
+    "BusinessSourceOfWealthSubmissionDataData",
+    "BusinessSourceOfWealthSubmissionDataDataSourceOfWealthListItem",
+    "BusinessUltimateBeneficialOwnerId",
+    "BusinessUltimateBeneficialOwnerId2",
+    "BusinessUltimateBeneficialOwnerId2Nine",
+    "BusinessUltimateBeneficialOwnerId2NineDetail",
+    "BusinessUltimateBeneficialOwnerId2One",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItem",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItemCode",
+    "BusinessUltimateBeneficialOwnerId2OneErrorsItemRef",
+    "BusinessUltimateBeneficialOwnerId2Three",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItem",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItemCode",
+    "BusinessUltimateBeneficialOwnerId2ThreeErrorsItemRef",
+    "BusinessUltimateBeneficialOwnerId2Two",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItem",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemAttributes",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemCode",
+    "BusinessUltimateBeneficialOwnerId2TwoErrorsItemRef",
+    "BusinessUltimateBeneficialOwnerId2Zero",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItem",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItemCode",
+    "BusinessUltimateBeneficialOwnerId2ZeroErrorsItemRef",
+    "BusinessUltimateBeneficialOwnerIdFiles",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionData",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionDataData",
+    "BusinessUltimateBeneficialOwnerIdFilesSubmissionDataDataDocumentType",
+    "BusinessUltimateBeneficialOwnerIdOne",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionData",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionDataData",
+    "BusinessUltimateBeneficialOwnerIdOneSubmissionDataDataDocumentType",
+    "BusinessUseCase",
+    "BusinessUseCase2",
+    "BusinessUseCase2One",
+    "BusinessUseCase2OneErrorsItem",
+    "BusinessUseCase2OneErrorsItemAttributes",
+    "BusinessUseCase2OneErrorsItemCode",
+    "BusinessUseCase2OneErrorsItemRef",
+    "BusinessUseCase2Seven",
+    "BusinessUseCase2SevenDetail",
+    "BusinessUseCase2Zero",
+    "BusinessUseCase2ZeroErrorsItem",
+    "BusinessUseCase2ZeroErrorsItemCode",
+    "BusinessUseCase2ZeroErrorsItemRef",
+    "BusinessUseCaseSubmissionData",
+    "BusinessUseCaseSubmissionDataData",
+    "BusinessUseCaseSubmissionDataDataUseCasesItem",
     "CardTransaction",
     "CardTransactionBillingAmount",
     "CardTransactionCreditsItem",
@@ -1481,8 +2849,11 @@ __all__ = [
     "CreateThirdPartyTransferResponseContent",
     "CreditTransferType",
     "Creditor",
+    "Currency",
     "CurrencyCode",
     "Debtor",
+    "DeliveryUpdate",
+    "DeliveryUpdateResponse",
     "Details",
     "DetailsResponse",
     "DirectDebitAccount",
@@ -1496,12 +2867,20 @@ __all__ = [
     "DisputeSubStatus",
     "EntityNotFoundErrorErrorPayload",
     "Error400BadRequest",
+    "Error400Validation",
     "Error401Unauthorized",
+    "Error401Unauthorized2",
     "Error403Forbidden",
+    "Error403Forbidden2",
     "Error404NotFound",
     "Error409Conflict",
+    "Error429TooManyRequests",
     "ErrorResponse",
+    "ErrorResponse2",
     "Fees",
+    "FilePurpose",
+    "FileUploadRequest",
+    "FileUploadResponse",
     "FinancialInstitution",
     "ForbiddenErrorBody",
     "FundingErrorCode",
@@ -1521,7 +2900,11 @@ __all__ = [
     "FundingResponse_Balance",
     "FundingResponse_TrustedPreFundBulk",
     "FundingResponse_TrustedPreFundTx",
+    "FundingSource",
     "FundingStatus",
+    "GbAccountIdentification",
+    "GetPaymentIntentResponseContent",
+    "GetSettlementAllocationResponseContent",
     "GetThirdPartyTransferResponseContent",
     "GpiTracking",
     "GpiTrackingCancellationRequestStatus",
@@ -1533,18 +2916,135 @@ __all__ = [
     "GpiTrackingMoney",
     "GpiTrackingSettlementMethod",
     "GpiTrackingStatusReason",
+    "IdDocument",
+    "IdDocument2",
+    "IdDocument2Nine",
+    "IdDocument2NineDetail",
+    "IdDocument2One",
+    "IdDocument2OneErrorsItem",
+    "IdDocument2OneErrorsItemAttributes",
+    "IdDocument2OneErrorsItemCode",
+    "IdDocument2OneErrorsItemRef",
+    "IdDocument2Three",
+    "IdDocument2ThreeErrorsItem",
+    "IdDocument2ThreeErrorsItemCode",
+    "IdDocument2ThreeErrorsItemRef",
+    "IdDocument2Two",
+    "IdDocument2TwoErrorsItem",
+    "IdDocument2TwoErrorsItemCode",
+    "IdDocument2TwoErrorsItemRef",
+    "IdDocument2Zero",
+    "IdDocument2ZeroErrorsItem",
+    "IdDocument2ZeroErrorsItemAttributes",
+    "IdDocument2ZeroErrorsItemCode",
+    "IdDocument2ZeroErrorsItemRef",
+    "IdDocumentSubmissionData",
+    "IdDocumentSubmissionDataData",
+    "IdDocumentSubmissionDataDataDocumentType",
+    "Income",
+    "Income2",
+    "Income2Five",
+    "Income2FiveDetail",
+    "Income2Six",
+    "Income2SixDetail",
+    "IncomeSubmissionData",
+    "IncomeSubmissionDataData",
+    "IncomeSubmissionDataDataIncomeType",
     "IncomingTransfer",
     "IncomingTransferScheme",
     "IncomingTransferState",
+    "IndiaTransferPurpose",
+    "IndiaTransferPurpose2",
+    "IndiaTransferPurpose2Eight",
+    "IndiaTransferPurpose2EightErrorsItem",
+    "IndiaTransferPurpose2EightErrorsItemCode",
+    "IndiaTransferPurpose2EightErrorsItemRef",
+    "IndiaTransferPurpose2Five",
+    "IndiaTransferPurpose2FiveErrorsItem",
+    "IndiaTransferPurpose2FiveErrorsItemCode",
+    "IndiaTransferPurpose2FiveErrorsItemRef",
+    "IndiaTransferPurpose2Four",
+    "IndiaTransferPurpose2FourErrorsItem",
+    "IndiaTransferPurpose2FourErrorsItemCode",
+    "IndiaTransferPurpose2FourErrorsItemRef",
+    "IndiaTransferPurpose2Fourteen",
+    "IndiaTransferPurpose2FourteenDetail",
+    "IndiaTransferPurpose2One",
+    "IndiaTransferPurpose2OneErrorsItem",
+    "IndiaTransferPurpose2OneErrorsItemCode",
+    "IndiaTransferPurpose2OneErrorsItemRef",
+    "IndiaTransferPurpose2Seven",
+    "IndiaTransferPurpose2SevenErrorsItem",
+    "IndiaTransferPurpose2SevenErrorsItemCode",
+    "IndiaTransferPurpose2SevenErrorsItemRef",
+    "IndiaTransferPurpose2Six",
+    "IndiaTransferPurpose2SixErrorsItem",
+    "IndiaTransferPurpose2SixErrorsItemCode",
+    "IndiaTransferPurpose2SixErrorsItemRef",
+    "IndiaTransferPurpose2Three",
+    "IndiaTransferPurpose2ThreeErrorsItem",
+    "IndiaTransferPurpose2ThreeErrorsItemCode",
+    "IndiaTransferPurpose2ThreeErrorsItemRef",
+    "IndiaTransferPurpose2Two",
+    "IndiaTransferPurpose2TwoErrorsItem",
+    "IndiaTransferPurpose2TwoErrorsItemCode",
+    "IndiaTransferPurpose2TwoErrorsItemRef",
+    "IndiaTransferPurpose2Zero",
+    "IndiaTransferPurpose2ZeroErrorsItem",
+    "IndiaTransferPurpose2ZeroErrorsItemCode",
+    "IndiaTransferPurpose2ZeroErrorsItemRef",
+    "IndiaTransferPurposeSubmissionData",
+    "IndiaTransferPurposeSubmissionDataData",
+    "IndiaTransferPurposeSubmissionDataDataCode",
     "InternalServerErrorBody",
     "InvalidRequestErrorErrorPayload",
+    "InvalidSubmissionData",
+    "InvalidSubmissionDataErrorsItem",
+    "InvalidSubmissionDataErrorsItemCode",
+    "InvalidSubmissionDataErrorsItemRef",
     "Iso20022Address",
+    "JpnBusinessCert",
+    "JpnBusinessCert2",
+    "JpnBusinessCert2Four",
+    "JpnBusinessCert2FourDetail",
+    "JpnBusinessCertSubmissionData",
+    "JpnPersonalMynumber",
+    "JpnPersonalMynumber2",
+    "JpnPersonalMynumber2Six",
+    "JpnPersonalMynumber2SixDetail",
+    "JpnPersonalMynumber2Zero",
+    "JpnPersonalMynumber2ZeroErrorsItem",
+    "JpnPersonalMynumber2ZeroErrorsItemCode",
+    "JpnPersonalMynumber2ZeroErrorsItemRef",
+    "JpnPersonalMynumberSubmissionData",
+    "JpnPersonalMynumberSubmissionDataData",
+    "JpnPersonalMynumberSubmissionDataDataDocumentType",
+    "KycReviewId",
+    "KycReviewNotAcceptingSubmissions",
+    "KycReviewNotAcceptingSubmissionsErrorsItem",
+    "KycReviewNotAcceptingSubmissionsErrorsItemCode",
+    "KycReviewNotAcceptingSubmissionsErrorsItemRef",
+    "LegalEntityShareholder",
+    "LegalEntityShareholder2",
+    "LegalEntityShareholder2Five",
+    "LegalEntityShareholder2FiveDetail",
+    "LegalEntityShareholderSubmissionData",
+    "LegalEntityShareholderSubmissionDataData",
+    "LegalEntityShareholderSubmissionDataDataLegalEntityShareholdersItem",
     "LegalEntityTypeResponse",
     "LookupGpiTrackingResponseContent",
     "MessageSubmissionResponse",
     "MessageSubmissionResponseAuthor",
     "MessageSubmissionResponseType",
     "MessageSubmissionType",
+    "MissingKycReviewId",
+    "MissingKycReviewIdErrorsItem",
+    "MissingKycReviewIdErrorsItemCode",
+    "MissingKycReviewIdErrorsItemRef",
+    "MissingSubmissionData",
+    "MissingSubmissionDataErrorsItem",
+    "MissingSubmissionDataErrorsItemCode",
+    "MissingSubmissionDataErrorsItemRef",
     "Money",
     "Name",
     "NameResponse",
@@ -1567,19 +3067,45 @@ __all__ = [
     "PayInDetailsBankAddress",
     "PayInDetailsTransferWiseAddress",
     "PayInDetailsType",
+    "PayinSessionPayinInitiationResource",
+    "PayinSessionPayinInitiationResourceFailureReason",
+    "PayinSessionPayinInitiationResourceStatus",
     "Payment",
     "PaymentAlreadyExistsErrorErrorPayload",
     "PaymentInitiation",
-    "PaymentInitiationStatus",
-    "PaymentInitiationType",
+    "PaymentInitiationDirectDebit",
+    "PaymentInitiationDirectDebitRequest",
+    "PaymentInitiationDirectDebitStatus",
+    "PaymentInitiationPayinSession",
+    "PaymentInitiationPayinSessionRequest",
+    "PaymentInitiationPayinSessionStatus",
+    "PaymentInitiation_DirectDebit",
+    "PaymentInitiation_PayinSession",
+    "PaymentInstrumentDetailsResource",
+    "PaymentInstrumentDetailsResourceDisconnectReason",
+    "PaymentInstrumentDetailsResourceStatus",
+    "PaymentIntentResponse",
+    "PaymentIntentState",
     "PersonalProfile",
     "PersonalProfileContactDetails",
     "PersonalProfileCurrentState",
+    "PersonalProofOfAddress",
+    "PersonalProofOfAddress2",
+    "PersonalProofOfAddress2Four",
+    "PersonalProofOfAddress2FourDetail",
+    "PersonalProofOfAddressSubmissionData",
     "PhoneNumber",
     "PrivateOriginator",
     "ProductionStatus",
     "ProductionStatusStatus",
     "ProfileAddress",
+    "ProofOfTradingAddress",
+    "ProofOfTradingAddress2",
+    "ProofOfTradingAddress2Five",
+    "ProofOfTradingAddress2FiveDetail",
+    "ProofOfTradingAddressSubmissionData",
+    "ProofOfTradingAddressSubmissionDataData",
+    "ProofOfTradingAddressSubmissionDataDataDocumentType",
     "RecipientCreateRequest",
     "RecipientCreateRequestDetails",
     "RecipientCreateRequestDetailsLegalType",
@@ -1587,9 +3113,64 @@ __all__ = [
     "RecipientCreateRequestUltimateBeneficiaryAddress",
     "RecipientCreateRequestUltimateBeneficiaryBankAddress",
     "RecipientCreateRequestUltimateBeneficiaryName",
+    "RecipientType",
     "RefreshTokenGrant",
     "RegistrationCodeGrant",
+    "ResponseBody",
+    "SelectRequirementType",
+    "SelectRequirementType2",
+    "SelectRequirementType2Five",
+    "SelectRequirementType2FiveDetail",
     "ServerError",
+    "SettlementAllocationRequest",
+    "SettlementAllocationResponse",
+    "SettlementAllocationState",
+    "SimulationError",
+    "SimulationErrors",
+    "SourceOfFunds",
+    "SourceOfFunds2",
+    "SourceOfFunds2Five",
+    "SourceOfFunds2FiveDetail",
+    "SourceOfFundsSubmissionData",
+    "SourceOfFundsSubmissionDataData",
+    "SourceOfWealth",
+    "SourceOfWealth2",
+    "SourceOfWealth2Four",
+    "SourceOfWealth2FourDetail",
+    "SourceOfWealthInfo",
+    "SourceOfWealthInfo2",
+    "SourceOfWealthInfo2Five",
+    "SourceOfWealthInfo2FiveDetail",
+    "SourceOfWealthInfo2Six",
+    "SourceOfWealthInfo2SixDetail",
+    "SourceOfWealthInfoSubmissionData",
+    "SourceOfWealthInfoSubmissionDataData",
+    "SourceOfWealthProof",
+    "SourceOfWealthProof2",
+    "SourceOfWealthProof2Five",
+    "SourceOfWealthProof2FiveDetail",
+    "SourceOfWealthProofSubmissionData",
+    "SourceOfWealthProofSubmissionDataData",
+    "SourceOfWealthSubmissionData",
+    "SsnDeclaration",
+    "SsnDeclaration2",
+    "SsnDeclaration2Eight",
+    "SsnDeclaration2EightDetail",
+    "SsnDeclaration2One",
+    "SsnDeclaration2OneErrorsItem",
+    "SsnDeclaration2OneErrorsItemCode",
+    "SsnDeclaration2OneErrorsItemRef",
+    "SsnDeclaration2Two",
+    "SsnDeclaration2TwoErrorsItem",
+    "SsnDeclaration2TwoErrorsItemAttributes",
+    "SsnDeclaration2TwoErrorsItemCode",
+    "SsnDeclaration2TwoErrorsItemRef",
+    "SsnDeclarationSubmissionData",
+    "SsnDeclarationSubmissionDataOne",
+    "SsnDeclarationSubmissionDataOneData",
+    "SsnDeclarationSubmissionDataOneDataSsnUnavailableReason",
+    "SsnDeclarationSubmissionDataZero",
+    "SsnDeclarationSubmissionDataZeroData",
     "SubmissionDataFile",
     "SubmissionDataFreeform",
     "SubmissionDataLocationHit",
@@ -1604,8 +3185,10 @@ __all__ = [
     "SubmissionOtherOther",
     "SubmissionRecipientLocation",
     "SubmissionRecipientLocationOther",
+    "SubmissionRecipientLocationOtherRelatedToLocation",
     "SubmissionReferenceLocation",
     "SubmissionReferenceLocationOther",
+    "SubmissionReferenceLocationOtherRelatedToLocation",
     "SubmissionVessel",
     "SubmissionVesselVessel",
     "Subscription",
@@ -1614,6 +3197,29 @@ __all__ = [
     "SubscriptionRequest",
     "SubscriptionRequestDelivery",
     "SubscriptionScope",
+    "TaxResidency",
+    "TaxResidency2",
+    "TaxResidency2Six",
+    "TaxResidency2SixDetail",
+    "TaxResidency2Zero",
+    "TaxResidency2ZeroErrorsItem",
+    "TaxResidency2ZeroErrorsItemAttributes",
+    "TaxResidency2ZeroErrorsItemCode",
+    "TaxResidency2ZeroErrorsItemRef",
+    "TaxResidencySubmissionData",
+    "TaxResidencySubmissionDataData",
+    "TaxResidencySubmissionDataDataData",
+    "TaxResidencySubmissionDataDataDataGoldenVisaDeclaration",
+    "TaxResidencySubmissionDataDataDataTaxInfoListItem",
+    "TaxResidencySubmissionDataDataDataTaxInfoListItemSkipReason",
+    "TaxResidencySubmissionDataOne",
+    "TaxResidencySubmissionDataOneData",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItem",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItemSkipReason",
+    "TaxResidencySubmissionDataOneDataTaxInfoListItemTaxId",
+    "TaxResidencySubmissionDataZero",
+    "TaxResidencySubmissionDataZeroData",
+    "TaxResidencySubmissionDataZeroDataTaxInfoListItem",
     "TestNotification",
     "TokenResponse",
     "TransferRequirement",
@@ -1626,9 +3232,40 @@ __all__ = [
     "UnauthorisedAccessErrorErrorPayload",
     "UnauthorizedErrorBody",
     "UnexpectedErrorErrorPayload",
+    "UnknownRequirementType",
+    "UnknownRequirementTypeErrorsItem",
+    "UnknownRequirementTypeErrorsItemCode",
+    "UnknownRequirementTypeErrorsItemRef",
     "UnprocessableEntityErrorBody",
     "UnprocessableEntityErrorBodyErrorsItem",
     "UnsupportedOperationErrorErrorPayload",
+    "UsAccountIdentification",
+    "UseCaseCountries",
+    "UseCaseCountries2",
+    "UseCaseCountries2One",
+    "UseCaseCountries2OneErrorsItem",
+    "UseCaseCountries2OneErrorsItemCode",
+    "UseCaseCountries2OneErrorsItemRef",
+    "UseCaseCountries2Seven",
+    "UseCaseCountries2SevenDetail",
+    "UseCaseCountries2Zero",
+    "UseCaseCountries2ZeroErrorsItem",
+    "UseCaseCountries2ZeroErrorsItemCode",
+    "UseCaseCountries2ZeroErrorsItemRef",
+    "UseCaseCountriesSubmissionData",
+    "UseCaseCountriesSubmissionDataData",
+    "V001",
+    "V0012",
+    "V0012Data",
+    "V0012DataFromStatus",
+    "V0012DataResource",
+    "V0012DataResourceFailureReason",
+    "V0012DataToStatus",
+    "V001Data",
+    "V001DataFromStatus",
+    "V001DataResource",
+    "V001DataResourceDisconnectReason",
+    "V001DataToStatus",
     "V200",
     "V20010",
     "V20010Data",
@@ -1785,118 +3422,128 @@ __all__ = [
     "V400",
     "V40010",
     "V40010Data",
-    "V40010DataOrderStatus",
     "V40010DataResource",
+    "V40010DataTransaction",
+    "V40010DataTransactionMerchant",
+    "V40010DataTransactionMoneyValue",
     "V40011",
     "V40011Data",
-    "V40011DataBillingAmount",
-    "V40011DataCreditsItem",
-    "V40011DataCreditsItemCreditedAmount",
-    "V40011DataDebitsItem",
-    "V40011DataDebitsItemDebitedAmount",
-    "V40011DataDebitsItemFee",
-    "V40011DataDebitsItemForAmount",
-    "V40011DataFeesItem",
-    "V40011DataMerchant",
-    "V40011DataMerchantCategory",
-    "V40011DataMerchantLocation",
-    "V40011DataRelayAuthorisationData",
+    "V40011DataOrderStatus",
     "V40011DataResource",
-    "V40011DataTransactionAmount",
-    "V40011DataTransactionAmountWithFees",
     "V40012",
     "V40012Data",
-    "V40012DataClosingReason",
+    "V40012DataBillingAmount",
+    "V40012DataCreditsItem",
+    "V40012DataCreditsItemCreditedAmount",
+    "V40012DataDebitsItem",
+    "V40012DataDebitsItemDebitedAmount",
+    "V40012DataDebitsItemFee",
+    "V40012DataDebitsItemForAmount",
+    "V40012DataFeesItem",
+    "V40012DataMerchant",
+    "V40012DataMerchantCategory",
+    "V40012DataMerchantLocation",
+    "V40012DataRelayAuthorisationData",
     "V40012DataResource",
-    "V40012DataState",
-    "V40012SchemaVersion",
+    "V40012DataTransactionAmount",
+    "V40012DataTransactionAmountWithFees",
     "V40013",
     "V40013Data",
+    "V40013DataClosingReason",
     "V40013DataResource",
+    "V40013DataState",
+    "V40013SchemaVersion",
     "V40014",
     "V40014Data",
-    "V40014DataOverdraft",
     "V40014DataResource",
     "V40015",
     "V40015Data",
+    "V40015DataOverdraft",
     "V40015DataResource",
     "V40016",
     "V40016Data",
-    "V40016DataCurrentState",
     "V40016DataResource",
     "V40017",
     "V40017Data",
+    "V40017DataCurrentState",
     "V40017DataResource",
-    "V40017DataResourceRequirementsItemItem",
-    "V40017DataResourceRequirementsItemItemVersionsItem",
-    "V40017DataResourceTriggerReferencesItem",
-    "V40017DataResourceTriggerReferencesItemType",
     "V40018",
     "V40018Data",
-    "V40018DataCurrentState",
-    "V40018DataDeactivationType",
-    "V40018DataPreviousState",
     "V40018DataResource",
+    "V40018DataResourceRequirementsItemItem",
+    "V40018DataResourceRequirementsItemItemVersionsItem",
+    "V40018DataResourceTriggerReferencesItem",
+    "V40018DataResourceTriggerReferencesItemType",
     "V40019",
     "V40019Data",
+    "V40019DataCurrentState",
+    "V40019DataDeactivationType",
+    "V40019DataPreviousState",
     "V40019DataResource",
     "V4002",
     "V40020",
     "V40020Data",
     "V40020DataResource",
-    "V40020DataResourceState",
     "V40021",
     "V40021Data",
-    "V40021DataCurrentStatus",
-    "V40021DataPreviousStatus",
     "V40021DataResource",
+    "V40021DataResourceState",
     "V40022",
     "V40022Data",
+    "V40022DataCurrentStatus",
+    "V40022DataPreviousStatus",
     "V40022DataResource",
-    "V40022DataResourceDetails",
-    "V40022DataResourceStatus",
-    "V40022DataType",
     "V40023",
     "V40023Data",
-    "V40023DataAction",
     "V40023DataResource",
-    "V40023DataResourceFee",
-    "V40023DataResourceFeeCorrespondentItem",
-    "V40023DataResourceFeeWiseItem",
-    "V40023DataResourceInstructedAmount",
-    "V40023DataResourcePreviousInstructingAgentsItem",
-    "V40023DataResourcePreviousInstructingAgentsItemAddress",
-    "V40023DataResourceRecipient",
-    "V40023DataResourceRecipientAddress",
-    "V40023DataResourceRecipientBankDetails",
-    "V40023DataResourceRecipientBankDetailsAddress",
-    "V40023DataResourceSender",
-    "V40023DataResourceSenderAddress",
-    "V40023DataResourceSenderBankDetails",
-    "V40023DataResourceSenderBankDetailsAddress",
-    "V40023DataResourceSettledAmount",
+    "V40023DataResourceDetails",
+    "V40023DataResourceStatus",
+    "V40023DataType",
     "V40024",
     "V40024Data",
-    "V40024DataAction",
     "V40024DataResource",
+    "V40024DataResourceData",
     "V40025",
     "V40025Data",
+    "V40025DataAction",
     "V40025DataResource",
-    "V40025DataStatus",
+    "V40025DataResourceFee",
+    "V40025DataResourceFeeCorrespondentItem",
+    "V40025DataResourceFeeWiseItem",
+    "V40025DataResourceInstructedAmount",
+    "V40025DataResourcePreviousInstructingAgentsItem",
+    "V40025DataResourcePreviousInstructingAgentsItemAddress",
+    "V40025DataResourceRecipient",
+    "V40025DataResourceRecipientAddress",
+    "V40025DataResourceRecipientBankDetails",
+    "V40025DataResourceRecipientBankDetailsAddress",
+    "V40025DataResourceSender",
+    "V40025DataResourceSenderAddress",
+    "V40025DataResourceSenderBankDetails",
+    "V40025DataResourceSenderBankDetailsAddress",
+    "V40025DataResourceSettledAmount",
     "V40026",
     "V40026Data",
+    "V40026DataAction",
     "V40026DataResource",
     "V40027",
     "V40027Data",
+    "V40027DataResource",
+    "V40027DataStatus",
     "V40028",
     "V40028Data",
     "V40028DataResource",
-    "V40028DataResourceData",
-    "V40028DataResourceDataState",
-    "V40028EventType",
+    "V40029",
+    "V40029Data",
     "V4002Data",
     "V4002DataResource",
     "V4003",
+    "V40030",
+    "V40030Data",
+    "V40030DataResource",
+    "V40030DataResourceData",
+    "V40030DataResourceDataState",
+    "V40030EventType",
     "V4003Data",
     "V4004",
     "V4004Data",
@@ -1915,36 +3562,43 @@ __all__ = [
     "V4007",
     "V4007Data",
     "V4007DataResource",
+    "V4007DataResourceData",
     "V4008",
     "V4008Data",
     "V4008DataResource",
     "V4009",
     "V4009Data",
     "V4009DataResource",
-    "V4009DataTransaction",
-    "V4009DataTransactionMerchant",
-    "V4009DataTransactionMoneyValue",
     "V400Data",
     "V400DataResource",
     "V410",
+    "V4102",
+    "V4102Data",
+    "V4102DataAppealEligibility",
+    "V4102DataDeactivationCategory",
+    "V4102DataResource",
+    "V4103",
+    "V4103Data",
+    "V4103DataAction",
+    "V4103DataResource",
+    "V4103DataResourceFee",
+    "V4103DataResourceFeeCorrespondentItem",
+    "V4103DataResourceFeeWiseItem",
+    "V4103DataResourceInstructedAmount",
+    "V4103DataResourcePreviousInstructingAgentsItem",
+    "V4103DataResourcePreviousInstructingAgentsItemAddress",
+    "V4103DataResourceRecipient",
+    "V4103DataResourceRecipientAddress",
+    "V4103DataResourceRecipientBankDetails",
+    "V4103DataResourceRecipientBankDetailsAddress",
+    "V4103DataResourceSender",
+    "V4103DataResourceSenderAddress",
+    "V4103DataResourceSenderBankDetails",
+    "V4103DataResourceSenderBankDetailsAddress",
+    "V4103DataResourceSettledAmount",
     "V410Data",
-    "V410DataAction",
     "V410DataResource",
-    "V410DataResourceFee",
-    "V410DataResourceFeeCorrespondentItem",
-    "V410DataResourceFeeWiseItem",
-    "V410DataResourceInstructedAmount",
-    "V410DataResourcePreviousInstructingAgentsItem",
-    "V410DataResourcePreviousInstructingAgentsItemAddress",
-    "V410DataResourceRecipient",
-    "V410DataResourceRecipientAddress",
-    "V410DataResourceRecipientBankDetails",
-    "V410DataResourceRecipientBankDetailsAddress",
-    "V410DataResourceSender",
-    "V410DataResourceSenderAddress",
-    "V410DataResourceSenderBankDetails",
-    "V410DataResourceSenderBankDetailsAddress",
-    "V410DataResourceSettledAmount",
+    "V410DataType",
     "V420",
     "V420Data",
     "V420DataAction",
@@ -1998,7 +3652,10 @@ __all__ = [
     "V500DataFailureReasonCode",
     "ValidationError",
     "ValidationError2",
-    "ValidationError2ErrorsItem",
+    "ValidationError3",
+    "ValidationError4",
+    "ValidationError4ErrorsItem",
+    "Version",
     "WiseFee",
     "WiseFeeType",
 ]

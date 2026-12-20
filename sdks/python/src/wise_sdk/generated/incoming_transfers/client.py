@@ -27,7 +27,7 @@ class IncomingTransfersClient:
         self, *, incoming_transfer_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> IncomingTransfer:
         """
-        Retrieves an incoming transfer by id. You can pull the incoming-transfer ID from the webhook payload.
+        Retrieves an incoming transfer by its ID. Retrieve the `incoming_transfer_id` value from the [incoming transfer credited webhook](/api-reference/webhook-event/eventincomingtransfercredited) payload.
 
         Parameters
         ----------
@@ -81,7 +81,7 @@ class AsyncIncomingTransfersClient:
         self, *, incoming_transfer_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> IncomingTransfer:
         """
-        Retrieves an incoming transfer by id. You can pull the incoming-transfer ID from the webhook payload.
+        Retrieves an incoming transfer by its ID. Retrieve the `incoming_transfer_id` value from the [incoming transfer credited webhook](/api-reference/webhook-event/eventincomingtransfercredited) payload.
 
         Parameters
         ----------

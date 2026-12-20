@@ -7,6 +7,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
 from .kyc_requirement_additional_requirements_item import KycRequirementAdditionalRequirementsItem
+from .kyc_requirement_attributes import KycRequirementAttributes
 from .kyc_requirement_state import KycRequirementState
 from .kyc_requirement_versions_item import KycRequirementVersionsItem
 
@@ -24,9 +25,9 @@ class KycRequirement(UniversalBaseModel):
     state: typing.Optional[KycRequirementState] = pydantic.Field(default=None)
     """
     The state of the KYC requirement.
-    - `NOT_PROVIDED` — the information is pending. Either the Hosted KYC flow or [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint should be used to fulfil the requirement.
-    - `IN_REVIEW` — the required information has been retrieved and the KYC requirement is being reviewed. No action is needed.
-    - `VERIFIED` — the required information has been received and verified on our side. No action is needed.
+    - `NOT_PROVIDED`: The information is pending. Use either the Hosted KYC flow or [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint to fulfil the requirement.
+    - `IN_REVIEW`: The required information has been retrieved and the KYC requirement is being reviewed. No action is needed.
+    - `VERIFIED`: The required information has been received and verified on our side. No action is needed.
     """
 
     api_collection_supported: typing_extensions.Annotated[
@@ -34,11 +35,11 @@ class KycRequirement(UniversalBaseModel):
         FieldMetadata(alias="apiCollectionSupported"),
         pydantic.Field(
             alias="apiCollectionSupported",
-            description="Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If `false`, the requirement should be provided via the Hosted KYC flow.",
+            description="Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If `false`, provide the requirement via the Hosted KYC flow.",
         ),
     ] = None
     """
-    Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If `false`, the requirement should be provided via the Hosted KYC flow.
+    Indicates if the requirement can be provided via the [KYC Requirement Submit](/api-reference/kyc-review/kycreviewrequirementsubmit) endpoint. If `false`, provide the requirement via the Hosted KYC flow.
     """
 
     additional_requirements: typing_extensions.Annotated[
@@ -46,11 +47,11 @@ class KycRequirement(UniversalBaseModel):
         FieldMetadata(alias="additionalRequirements"),
         pydantic.Field(
             alias="additionalRequirements",
-            description="List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete or otherwise insufficient. Only provided if not empty.",
+            description="List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete, or otherwise insufficient. Only provided if not empty.",
         ),
     ] = None
     """
-    List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete or otherwise insufficient. Only provided if not empty.
+    List of additional submissions that are needed to fulfill this requirement. These can appear when the originally submitted evidence is a wrong document, wrong format, incomplete, or otherwise insufficient. Only provided if not empty.
     """
 
     versions: typing.Optional[typing.List[KycRequirementVersionsItem]] = pydantic.Field(default=None)
@@ -58,9 +59,9 @@ class KycRequirement(UniversalBaseModel):
     **Conditional:** Only present when `apiCollectionSupported` is `true`. Lists the available versions and their validity.
     """
 
-    attributes: typing.Optional[typing.Dict[str, typing.Any]] = pydantic.Field(default=None)
+    attributes: typing.Optional[KycRequirementAttributes] = pydantic.Field(default=None)
     """
-    **Conditional:** Only present for certain requirement types that provide additional contextual information. The keys within this object vary depending on the parent requirement `key`. See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for details on which requirement types support attributes and what keys they contain.
+    **Conditional:** Only present for certain requirement types that provide additional contextual information. The keys within this object depend on the parent requirement `key`.
     """
 
     if IS_PYDANTIC_V2:

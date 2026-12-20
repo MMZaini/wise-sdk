@@ -2,15 +2,45 @@
 
 export interface UpdateBeneficialOwnersRequestBodyItem {
     /** Owner full name. */
-    name?: string | undefined;
+    name: string;
     /** Date of birth. */
-    dateOfBirth?: string | undefined;
+    dateOfBirth: string;
     /** 3 character country code. */
-    countryOfResidenceIso3Code?: string | undefined;
-    /** First line of address. */
+    countryOfResidenceIso3Code: string;
+    /** First line of residential address. Required if the business profile's registered address is in the EU, EEA or US. */
     addressFirstLine?: string | undefined;
-    /** Address post code. */
+    /** Residential address post code. Required if the business profile's registered address is in the EU, EEA or US and the country in `countryOfResidenceIso3Code` uses post codes. */
     postCode?: string | undefined;
+    /** Identification document type. */
+    documentType?: UpdateBeneficialOwnersRequestBodyItem.DocumentType | undefined;
+    /** Document number or identifier. */
+    documentId?: string | undefined;
+    /** Document issuing country as an ISO 3166-1 alpha-3 code. */
+    documentCountryIso3Code?: string | undefined;
+    /** Nationality as an ISO 3166-1 alpha-2 or alpha-3 country code. Required if the business profile's registered address is in Singapore. */
+    nationality?: string | undefined;
+    /** Owner email address. */
+    email?: string | undefined;
+    /** City of birth. Required if the business profile's registered address is in the EU or EEA. Maximum 255 characters. */
+    placeOfBirthCity?: string | undefined;
+    /** Country of birth as an ISO 3166-1 alpha-3 code. Required if the business profile's registered address is in the EU or EEA. */
+    placeOfBirthCountryIso3Code?: string | undefined;
+    /** City of residential address. Required if `countryOfResidenceIso3Code` is `usa`, or if the business profile's registered address is in the EU, EEA or US. Maximum 255 characters. */
+    city?: string | undefined;
+    /** State or region of residential address. Required if `countryOfResidenceIso3Code` is `usa`, or if the business profile's registered address is in the EU, EEA or US and the country in `countryOfResidenceIso3Code` has states. Maximum 32 characters. */
+    state?: string | undefined;
     /** Percentage of ownership. */
     ownershipPercentage?: (number | null) | undefined;
+}
+
+export namespace UpdateBeneficialOwnersRequestBodyItem {
+    /** Identification document type. */
+    export const DocumentType = {
+        Passport: "PASSPORT",
+        NationalId: "NATIONAL_ID",
+        ResidencePermit: "RESIDENCE_PERMIT",
+        DrivingLicense: "DRIVING_LICENSE",
+        Cpf: "CPF",
+    } as const;
+    export type DocumentType = (typeof DocumentType)[keyof typeof DocumentType];
 }

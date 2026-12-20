@@ -12,9 +12,9 @@ from .confirmations_outcomes_item import ConfirmationsOutcomesItem
 
 class Confirmations(UniversalBaseModel):
     """
-    Contains verification results for the recipient's details. Only populated for currencies with recipient verification enabled (CNY, KRW, INR, IDR, EUR).
+    Contains verification results for the recipient's details. Only populated for currencies with recipient verification enabled.
 
-    See the [Recipient verification guides](/guides/product/send-money/recipient-verification) for details about how to handle this verification data by currency.
+    See the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.
     """
 
     accepted_outcomes: typing_extensions.Annotated[

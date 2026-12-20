@@ -3,5 +3,5 @@
 import typing
 
 CreateOrdersResponseRequirementsItemStatus = typing.Union[
-    typing.Literal["PENDING_USER", "PENDING_TW", "DONE"], typing.Any
+    typing.Literal["PENDING_USER", "PENDING_TW", "DONE", "FAILED", "REFUNDED", "WAIVED"], typing.Any
 ]

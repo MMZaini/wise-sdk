@@ -4,22 +4,28 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40021data_resource_state import V40021DataResourceState
 
 
 class V40021DataResource(UniversalBaseModel):
-    id: typing.Optional[int] = pydantic.Field(default=None)
+    type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Payment initiation ID
+    Resource type (always `balance-account`).
     """
 
-    batch_group_id: typing.Optional[str] = pydantic.Field(default=None)
+    id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Batch group ID
+    ID of the account.
     """
 
     profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    The ID of the profile this payment belongs to.
+    ID of the profile that owns the account.
+    """
+
+    state: typing.Optional[V40021DataResourceState] = pydantic.Field(default=None)
+    """
+    State of the account.
     """
 
     if IS_PYDANTIC_V2:

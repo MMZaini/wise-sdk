@@ -20,7 +20,7 @@ class V5002DataResource(UniversalBaseModel):
 
     state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Status of the KYC Review. See [KYC review status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values.
+    Status of the KYC Review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values.
     """
 
     prev_state: typing_extensions.Annotated[
@@ -28,11 +28,11 @@ class V5002DataResource(UniversalBaseModel):
         FieldMetadata(alias="prevState"),
         pydantic.Field(
             alias="prevState",
-            description="Previous status of the KYC review. See [KYC review status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values.",
+            description="Previous status of the KYC review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values.",
         ),
     ] = None
     """
-    Previous status of the KYC review. See [KYC review status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values.
+    Previous status of the KYC review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values.
     """
 
     profile_id: typing_extensions.Annotated[
@@ -49,11 +49,12 @@ class V5002DataResource(UniversalBaseModel):
         FieldMetadata(alias="requiredBy"),
         pydantic.Field(
             alias="requiredBy",
-            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer.\nOnly relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
+            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer.\n\nOnly relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
         ),
     ] = None
     """
     Timestamp by which the underlying requirement set needs to be verified to not block the customer.
+
     Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.
     """
 
@@ -86,7 +87,7 @@ class V5002DataResource(UniversalBaseModel):
 
     requirements: typing.Optional[typing.List[typing.List[KycRequirement]]] = pydantic.Field(default=None)
     """
-    Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in `[[Requirement]]` format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, at least one item from each inner list should be provided.
+    Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in `[[Requirement]]` format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, provide at least one item from each inner list.
 
     For example, if the requirements are `[[a, b], [c, d]]` then it should be read as `(a or b) and (c or d)`.
 

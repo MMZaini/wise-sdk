@@ -20,7 +20,6 @@ from .types.list_disputes_response import ListDisputesResponse
 from .types.submit_disputes_request_disclaimer import SubmitDisputesRequestDisclaimer
 from .types.submit_disputes_request_scheme import SubmitDisputesRequestScheme
 from .types.submit_disputes_request_transaction import SubmitDisputesRequestTransaction
-from .types.submit_step_disputes_request_scheme import SubmitStepDisputesRequestScheme
 from .types.withdraw_disputes_request_status import WithdrawDisputesRequestStatus
 from pydantic import ValidationError
 
@@ -31,108 +30,6 @@ OMIT = typing.cast(typing.Any, ...)
 class RawDisputesClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
-
-    def submit_step(
-        self,
-        *,
-        profile_id: int,
-        scheme: SubmitStepDisputesRequestScheme,
-        reason: str,
-        transaction_id: str,
-        email: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> HttpResponse[typing.Dict[str, typing.Any]]:
-        """
-        Retrieves the JSON for initiating the dispute flow. Use this endpoint with Wise's
-        [Dynamic Flow framework](https://www.npmjs.com/package/@transferwise/dynamic-flows).
-
-        The JSON response must be passed into the Dynamic Flow framework, which handles the multi-step dispute submission including the generation of subsequent pages and the creation of the dispute.
-
-        **Setting up the API**
-
-        You will need to implement a GET API with the following format:
-        `GET https://{{yourApiUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This API should forward the call to:
-        `POST https://{{wiseUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This is required as the dynamic flow returned by Wise will automatically be configured to call your GET API. Use `baseUrl` or `fetcher` as part of the dynamic flow setup to redirect the Dynamic Flow JavaScript library to your domain.
-
-        For a full integration guide, including example backend implementation and styling, see [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow).
-
-        Parameters
-        ----------
-        profile_id : int
-            Your profile ID.
-
-        scheme : SubmitStepDisputesRequestScheme
-            The network of the card that was used to make this transaction.
-
-        reason : str
-            Dispute reason code supplied by the [dispute reasons endpoint](/api-reference/disputes/disputereasonsget).
-
-        transaction_id : str
-            The ID of the transaction being disputed. Can be a comma-separated list of IDs if the reason code has the `supportsMultipleTransactions` flag.
-
-        email : typing.Optional[str]
-            Email used to receive communications regarding the dispute from Wise (e.g. your support team's email).
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        HttpResponse[typing.Dict[str, typing.Any]]
-            Returns information required to populate the form with the correct information. Note how the `action` field contains the URL and method to the next step.
-        """
-        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
-            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
-        )
-        _response = self._client_wrapper.httpx_client.request(
-            f"spend/profiles/{quote_path_param(profile_id)}/dispute-form/flows/step/{quote_path_param(scheme)}/{quote_path_param(reason)}",
-            base_url=self._client_wrapper.get_environment().api,
-            method="POST",
-            params={
-                "transactionId": transaction_id,
-            },
-            json={
-                "email": email,
-            },
-            headers={
-                "content-type": "application/json",
-            },
-            request_options=_request_options_with_retries_disabled,
-            omit=OMIT,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                _data = typing.cast(
-                    typing.Dict[str, typing.Any],
-                    parse_obj_as(
-                        type_=typing.Dict[str, typing.Any],  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-                return HttpResponse(response=_response, data=_data)
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Dict[str, typing.Any],
-                        parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     def get_reasons(
         self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
@@ -175,9 +72,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -280,9 +177,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -353,9 +250,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -433,9 +330,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -491,9 +388,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -569,9 +466,9 @@ class RawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -589,108 +486,6 @@ class RawDisputesClient:
 class AsyncRawDisputesClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
-
-    async def submit_step(
-        self,
-        *,
-        profile_id: int,
-        scheme: SubmitStepDisputesRequestScheme,
-        reason: str,
-        transaction_id: str,
-        email: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> AsyncHttpResponse[typing.Dict[str, typing.Any]]:
-        """
-        Retrieves the JSON for initiating the dispute flow. Use this endpoint with Wise's
-        [Dynamic Flow framework](https://www.npmjs.com/package/@transferwise/dynamic-flows).
-
-        The JSON response must be passed into the Dynamic Flow framework, which handles the multi-step dispute submission including the generation of subsequent pages and the creation of the dispute.
-
-        **Setting up the API**
-
-        You will need to implement a GET API with the following format:
-        `GET https://{{yourApiUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This API should forward the call to:
-        `POST https://{{wiseUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This is required as the dynamic flow returned by Wise will automatically be configured to call your GET API. Use `baseUrl` or `fetcher` as part of the dynamic flow setup to redirect the Dynamic Flow JavaScript library to your domain.
-
-        For a full integration guide, including example backend implementation and styling, see [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow).
-
-        Parameters
-        ----------
-        profile_id : int
-            Your profile ID.
-
-        scheme : SubmitStepDisputesRequestScheme
-            The network of the card that was used to make this transaction.
-
-        reason : str
-            Dispute reason code supplied by the [dispute reasons endpoint](/api-reference/disputes/disputereasonsget).
-
-        transaction_id : str
-            The ID of the transaction being disputed. Can be a comma-separated list of IDs if the reason code has the `supportsMultipleTransactions` flag.
-
-        email : typing.Optional[str]
-            Email used to receive communications regarding the dispute from Wise (e.g. your support team's email).
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        AsyncHttpResponse[typing.Dict[str, typing.Any]]
-            Returns information required to populate the form with the correct information. Note how the `action` field contains the URL and method to the next step.
-        """
-        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
-            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
-        )
-        _response = await self._client_wrapper.httpx_client.request(
-            f"spend/profiles/{quote_path_param(profile_id)}/dispute-form/flows/step/{quote_path_param(scheme)}/{quote_path_param(reason)}",
-            base_url=self._client_wrapper.get_environment().api,
-            method="POST",
-            params={
-                "transactionId": transaction_id,
-            },
-            json={
-                "email": email,
-            },
-            headers={
-                "content-type": "application/json",
-            },
-            request_options=_request_options_with_retries_disabled,
-            omit=OMIT,
-        )
-        try:
-            if 200 <= _response.status_code < 300:
-                _data = typing.cast(
-                    typing.Dict[str, typing.Any],
-                    parse_obj_as(
-                        type_=typing.Dict[str, typing.Any],  # type: ignore
-                        object_=_response.json(),
-                    ),
-                )
-                return AsyncHttpResponse(response=_response, data=_data)
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Dict[str, typing.Any],
-                        parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            _response_json = _response.json()
-        except JSONDecodeError:
-            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
-        except ValidationError as e:
-            raise ParsingError(
-                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
-            )
-        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
 
     async def get_reasons(
         self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
@@ -733,9 +528,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -838,9 +633,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -911,9 +706,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -991,9 +786,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1049,9 +844,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1127,9 +922,9 @@ class AsyncRawDisputesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

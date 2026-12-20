@@ -7,7 +7,7 @@ export type EventBatchPaymentInitiationsStateChangePayload =
     | Wise.EventBatchPaymentInitiationsStateChangePayload._200;
 
 export namespace EventBatchPaymentInitiationsStateChangePayload {
-    export interface _400 extends Wise.V40021 {
+    export interface _400 extends Wise.V40022 {
         schema_version: "4.0.0";
     }
 

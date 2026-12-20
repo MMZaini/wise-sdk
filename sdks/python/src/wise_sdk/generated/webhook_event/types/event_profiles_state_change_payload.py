@@ -8,8 +8,26 @@ import typing
 import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.v4102data import V4102Data
 from ...types.v20015data import V20015Data
-from ...types.v40015data import V40015Data
+from ...types.v40016data import V40016Data
+
+
+class EventProfilesStateChangePayload_410(UniversalBaseModel):
+    schema_version: typing.Literal["4.1.0"] = "4.1.0"
+    subscription_id: typing.Optional[str] = None
+    event_type: typing.Optional[str] = None
+    sent_at: typing.Optional[dt.datetime] = None
+    data: typing.Optional[V4102Data] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
 
 
 class EventProfilesStateChangePayload_400(UniversalBaseModel):
@@ -17,7 +35,7 @@ class EventProfilesStateChangePayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40015Data] = None
+    data: typing.Optional[V40016Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -47,6 +65,8 @@ class EventProfilesStateChangePayload_200(UniversalBaseModel):
 
 
 EventProfilesStateChangePayload = typing_extensions.Annotated[
-    typing.Union[EventProfilesStateChangePayload_400, EventProfilesStateChangePayload_200],
+    typing.Union[
+        EventProfilesStateChangePayload_410, EventProfilesStateChangePayload_400, EventProfilesStateChangePayload_200
+    ],
     pydantic.Field(discriminator="schema_version"),
 ]

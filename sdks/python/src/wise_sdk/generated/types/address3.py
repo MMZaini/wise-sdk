@@ -9,10 +9,10 @@ from ..core.serialization import FieldMetadata
 
 
 class Address3(UniversalBaseModel):
-    address_line: typing_extensions.Annotated[
+    address_first_line: typing_extensions.Annotated[
         typing.Optional[str],
-        FieldMetadata(alias="addressLine"),
-        pydantic.Field(alias="addressLine", description="Address line: street, house, apartment."),
+        FieldMetadata(alias="addressFirstLine"),
+        pydantic.Field(alias="addressFirstLine", description="Address line: street, house, apartment."),
     ] = None
     """
     Address line: street, house, apartment.
@@ -30,6 +30,15 @@ class Address3(UniversalBaseModel):
     ] = None
     """
     Postal code.
+    """
+
+    state_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="stateCode"),
+        pydantic.Field(alias="stateCode", description="State code."),
+    ] = None
+    """
+    State code.
     """
 
     country: typing.Optional[str] = pydantic.Field(default=None)

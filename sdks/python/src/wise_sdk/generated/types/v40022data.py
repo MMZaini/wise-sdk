@@ -5,20 +5,31 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40022data_current_status import V40022DataCurrentStatus
+from .v40022data_previous_status import V40022DataPreviousStatus
 from .v40022data_resource import V40022DataResource
-from .v40022data_type import V40022DataType
 
 
 class V40022Data(UniversalBaseModel):
     resource: typing.Optional[V40022DataResource] = None
-    type: typing.Optional[V40022DataType] = pydantic.Field(default=None)
+    previous_status: typing.Optional[V40022DataPreviousStatus] = pydantic.Field(default=None)
     """
-    The type of the webhook being sent.
+    Previous payment initiation state.
+    """
+
+    current_status: typing.Optional[V40022DataCurrentStatus] = pydantic.Field(default=None)
+    """
+    Current payment initiation state.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the case update occurred.
+    When the payment initiation state change occurred.
+    """
+
+    return_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Return code of the underlying payment system.
     """
 
     if IS_PYDANTIC_V2:

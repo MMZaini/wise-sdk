@@ -4,30 +4,22 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40022data_resource_details import V40022DataResourceDetails
-from .v40022data_resource_status import V40022DataResourceStatus
 
 
 class V40022DataResource(UniversalBaseModel):
-    type: typing.Optional[str] = pydantic.Field(default=None)
+    id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Type of resource for webhook. Will always be `partner-support-case`.
-    """
-
-    case_id: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    ID of the case.
+    Payment initiation ID
     """
 
-    case_type: typing.Optional[str] = pydantic.Field(default=None)
+    batch_group_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Type of the case. Value must be `GENERAL_ENQUIRY`. More case types to be added in the future.
+    Batch group ID
     """
 
-    details: typing.Optional[V40022DataResourceDetails] = None
-    status: typing.Optional[V40022DataResourceStatus] = pydantic.Field(default=None)
+    profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Status of the case.
+    The ID of the profile this payment belongs to.
     """
 
     if IS_PYDANTIC_V2:

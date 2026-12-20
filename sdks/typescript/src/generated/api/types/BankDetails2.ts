@@ -17,5 +17,5 @@ export interface BankDetails2 {
     /** Identifier within the clearing system specified by `clearing_system_code`. */
     clearing_system_member_id?: string | undefined;
     /** Bank or financial institution address. */
-    address?: Wise.Address5 | undefined;
+    address?: Wise.Address6 | undefined;
 }

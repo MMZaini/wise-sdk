@@ -12,7 +12,7 @@ export namespace EventPartnerSupportCaseChangedPayload {
         schema_version: "5.0.0";
     }
 
-    export interface _400 extends Wise.V40022 {
+    export interface _400 extends Wise.V40023 {
         schema_version: "4.0.0";
     }
 

@@ -11,7 +11,7 @@ from .v40018data import V40018Data
 class V40018(UniversalBaseModel):
     subscription_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    ID of the webhook subscription that triggered this event.
+    ID of the webhook subscription that triggered this event
     """
 
     event_type: typing.Optional[str] = pydantic.Field(default=None)
@@ -21,7 +21,7 @@ class V40018(UniversalBaseModel):
 
     sent_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp when the event was sent.
+    Timestamp when the event was sent
     """
 
     data: typing.Optional[V40018Data] = None

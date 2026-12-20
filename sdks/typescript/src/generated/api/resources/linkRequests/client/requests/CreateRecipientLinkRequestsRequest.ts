@@ -12,10 +12,10 @@ export interface CreateRecipientLinkRequestsRequest {
     /** The profile ID. */
     profileId: number | bigint;
     /**
-     * URL where the user will be redirected when the flow resolves.
-     * This will also include query parameters based on flow completion state and created recipient ID.
+     * URL where the user is redirected when the flow resolves.
+     * This also includes query parameters based on flow completion state and created recipient ID.
      *
-     * View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) for more information.
+     * For more information, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
      */
     redirectUrl: string;
     /** Optional target currency used to start recipient requirements for a specific currency. */

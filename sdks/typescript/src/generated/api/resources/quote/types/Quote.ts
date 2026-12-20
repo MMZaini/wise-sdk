@@ -33,6 +33,25 @@ export interface Quote {
     targetAmountAllowed?: boolean | undefined;
     /** Indicates whether the target amount is guaranteed. */
     guaranteedTargetAmount?: boolean | undefined;
+    /**
+     * This field is present only when `guaranteedTargetAmount` is `true`.
+     *
+     * This value represents the amount in `sourceCurrency` that covers a potential drop in
+     * the floating exchange rate so the recipient gets the specified `targetAmount`.
+     *
+     * For floating-rate quotes with a specified `targetAmount`, the buffer applies when that
+     * amount is worth more than GBP 1,000,000 at the current exchange rate and the source
+     * and target currencies differ. Both currencies must be supported for this buffer.
+     *
+     * - Supported source currencies are `AUD`, `CAD`, `CHF`, `CZK`, `DKK`, `EUR`, `GBP`, `HUF`,
+     *   `JPY`, `MXN`, `NOK`, `NZD`, `PLN`, `SEK`, `SGD`, and `USD`.
+     * - Supported target currencies are `CAD`, `EUR`, `GBP`, and `USD`.
+     *
+     * Each payment option's `sourceAmount` already includes this buffer. Use the selected
+     * payment option's `sourceAmount` to fund the transfer. Wise refunds any unused portion
+     * of the buffer in `sourceCurrency` after conversion.
+     */
+    guaranteedTargetRateFluctuationBuffer?: number | undefined;
     /** Indicates whether the quote was created as source or target. */
     providedAmountType?: Quote.ProvidedAmountType | undefined;
     /** Allows partners to override pricing configurations on a transfer level. */

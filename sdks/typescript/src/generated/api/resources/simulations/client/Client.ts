@@ -106,10 +106,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -208,10 +205,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -228,6 +222,131 @@ export class SimulationsClient {
             _response.rawResponse,
             "POST",
             "/simulation/transfers/{transferId}/payout-failure",
+        );
+    }
+
+    /**
+     * Triggers a synthetic `transfers#delivery-update` webhook for a transfer accessible to the caller.
+     * Create an eligible webhook subscription before calling this endpoint. See the
+     * [delivery update guide](/guides/product/send-money/tracking/delivery-statuses) for subscription setup and webhook handling.
+     *
+     * {% admonition type="info" %}
+     * - Available in sandbox only, from API version `2026Q4`.
+     * - Does not change the transfer or payout state and does not require a particular transfer state.
+     * - A `200` response confirms acceptance for webhook processing, not delivery to your callback.
+     *   Webhook delivery is asynchronous and requires a matching subscription.
+     * {% /admonition %}
+     *
+     * Each successful call generates a new observation. Repeating the request creates another
+     * observation rather than replaying the previous one. Correlate the response with the webhook
+     * using `observation_id` and `occurred_at`.
+     *
+     * @param {Wise.DeliveryUpdateRequest} request
+     * @param {SimulationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.BadRequestError}
+     * @throws {@link Wise.UnauthorizedError}
+     * @throws {@link Wise.ForbiddenError}
+     * @throws {@link Wise.NotFoundError}
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link Wise.InternalServerError}
+     * @throws {@link Wise.ServiceUnavailableError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.simulations.updateTransferDelivery({
+     *         transferId: BigInt("1000000"),
+     *         scheme: "sepa_instant_credit_transfer",
+     *         delivery_update_path: ["recipient_provider_accepted", "scheme_settled"],
+     *         delivery_update: "recipient_provider_accepted",
+     *         estimated_delivery_at: "2026-10-01T10:00:05Z"
+     *     })
+     *
+     * @example
+     *     await client.simulations.updateTransferDelivery({
+     *         transferId: BigInt("1000000"),
+     *         delivery_update_path: ["funds_available"],
+     *         delivery_update: "funds_available"
+     *     })
+     */
+    public updateTransferDelivery(
+        request: Wise.DeliveryUpdateRequest,
+        requestOptions?: SimulationsClient.RequestOptions,
+    ): core.HttpResponsePromise<Wise.DeliveryUpdateResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__updateTransferDelivery(request, requestOptions));
+    }
+
+    private async __updateTransferDelivery(
+        request: Wise.DeliveryUpdateRequest,
+        requestOptions?: SimulationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Wise.DeliveryUpdateResponse>> {
+        const { transferId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                `simulation/transfers/${core.url.encodePathParam(transferId)}/delivery-update`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Wise.DeliveryUpdateResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 404:
+                    throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                case 503:
+                    throw new Wise.ServiceUnavailableError(
+                        _response.error.body as Wise.SimulationErrors,
+                        _response.rawResponse,
+                    );
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/simulation/transfers/{transferId}/delivery-update",
         );
     }
 
@@ -294,10 +413,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -370,10 +486,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -451,10 +564,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -465,6 +575,87 @@ export class SimulationsClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/simulation/balance/topup");
+    }
+
+    /**
+     *
+     *     Simulates the receipt of funds for a specific settlement allocation.
+     *     This endpoint allows you to simulate the receipt of funds associated with
+     *     a given allocation, which can be useful for testing and validation purposes.
+     *     Upon successful simulation, a 204 No Content response is returned.
+     *
+     *
+     * @param {Wise.SimulateSettlementAllocationsFundsRequestContent} request
+     * @param {SimulationsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.simulations.receiveSettlementFunds({
+     *         amount: 1000.5,
+     *         currency: "JPY",
+     *         paymentReference: "BYOPSP_test-client_A1B2C3"
+     *     })
+     */
+    public receiveSettlementFunds(
+        request: Wise.SimulateSettlementAllocationsFundsRequestContent,
+        requestOptions?: SimulationsClient.RequestOptions,
+    ): core.HttpResponsePromise<void> {
+        return core.HttpResponsePromise.fromPromise(this.__receiveSettlementFunds(request, requestOptions));
+    }
+
+    private async __receiveSettlementFunds(
+        request: Wise.SimulateSettlementAllocationsFundsRequestContent,
+        requestOptions?: SimulationsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<void>> {
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                "simulation/settlement/funds",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(request, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: undefined, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/simulation/settlement/funds");
     }
 
     /**
@@ -593,10 +784,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -743,10 +931,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -885,10 +1070,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -978,10 +1160,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1068,10 +1247,7 @@ export class SimulationsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1155,10 +1331,7 @@ export class SimulationsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1246,10 +1419,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1338,10 +1508,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1427,10 +1594,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1547,10 +1711,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1569,13 +1730,21 @@ export class SimulationsClient {
     }
 
     /**
-     * Simulates an incoming Swift transfer into a profile's account details. This will create a payment into the user's account details and balance for the specified amount and currency. Using sandbox, you can test the initial tech build for webhook subscriptions, balance statements, and sweeping funds.
+     * Simulates an incoming Swift payment in the sandbox. Use this endpoint to test webhook subscriptions, balance statements, and your receive-money integration.
      *
-     * If the request is successful the transfer is logged in our back office, which triggers a [swift-in#credit](/api-reference/webhook-event/eventswiftincredit) event and results in a balance update.
+     * The profile must have Swift receive enabled and at least one connected test BIC. Use your sandbox profile ID and a user access token.
      *
-     * {% admonition type="info" %}
-     * While most fields are optional, default values will be provided as needed.
-     * {% /admonition %}
+     * The simulator creates a `pacs.008.001.08` payment message. An HTTP `200` response confirms message submission, not completion of payment processing.
+     * Check your subscribed webhooks and the incoming transfer details after processing. See [Test and prepare to go live](/guides/product/receive-money/test-and-go-live#simulate-swift).
+     *
+     * #### Amounts and intermediary fees
+     *
+     * - `amount` and `currencyCode` specify the amount and currency received by Wise after intermediary fees.
+     * - `instructedAmount` specifies the payment amount from debtor (payer) to creditor (payee), before charges.
+     * - `instructedCurrencyCode` specifies the currency ordered by the initiating party.
+     * - `charges` lists the intermediary fees. Each fee has an `amount`, `currency`, and agent BIC.
+     *
+     * For cross-currency inputs and a worked example, see [Choose amounts and intermediary fees](/guides/product/receive-money/test-and-go-live#choose-amounts-and-intermediary-fees).
      *
      * @param {Wise.SwiftInRequest} request
      * @param {SimulationsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -1596,12 +1765,82 @@ export class SimulationsClient {
      * @example
      *     await client.simulations.createSwiftIncomingTransfer({
      *         profileId: BigInt("1000000"),
+     *         currencyCode: "AUD",
+     *         amount: 4900,
+     *         instructedCurrencyCode: "AUD",
+     *         instructedAmount: 5000,
+     *         charges: [{
+     *                 amount: 100,
+     *                 currency: "AUD",
+     *                 agent: "CHASGB2LXXX"
+     *             }]
+     *     })
+     *
+     * @example
+     *     await client.simulations.createSwiftIncomingTransfer({
+     *         profileId: BigInt("1000000"),
+     *         currencyCode: "EUR",
+     *         amount: 4350,
+     *         instructedCurrencyCode: "USD",
+     *         instructedAmount: 5000
+     *     })
+     *
+     * @example
+     *     await client.simulations.createSwiftIncomingTransfer({
+     *         profileId: BigInt("1000000"),
+     *         currencyCode: "EUR",
+     *         amount: 4350,
+     *         instructedCurrencyCode: "USD",
+     *         instructedAmount: 5000,
+     *         charges: [{
+     *                 amount: 50,
+     *                 currency: "EUR",
+     *                 agent: "CHASGB2LXXX"
+     *             }]
+     *     })
+     *
+     * @example
+     *     await client.simulations.createSwiftIncomingTransfer({
+     *         profileId: BigInt("1000000"),
+     *         currencyCode: "EUR",
+     *         amount: 4312,
+     *         instructedCurrencyCode: "USD",
+     *         instructedAmount: 5000,
+     *         charges: [{
+     *                 amount: 100,
+     *                 currency: "USD",
+     *                 agent: "CHASGB2LXXX"
+     *             }]
+     *     })
+     *
+     * @example
+     *     await client.simulations.createSwiftIncomingTransfer({
+     *         profileId: BigInt("1000000"),
+     *         currencyCode: "EUR",
+     *         amount: 4262,
+     *         instructedCurrencyCode: "USD",
+     *         instructedAmount: 5000,
+     *         charges: [{
+     *                 amount: 100,
+     *                 currency: "USD",
+     *                 agent: "CHASGB2LXXX"
+     *             }, {
+     *                 amount: 50,
+     *                 currency: "EUR",
+     *                 agent: "CHASGB2LXXX"
+     *             }]
+     *     })
+     *
+     * @example
+     *     await client.simulations.createSwiftIncomingTransfer({
+     *         profileId: BigInt("1000000"),
      *         currencyCode: "EUR",
      *         amount: 100,
      *         instructedCurrencyCode: "EUR",
      *         instructedAmount: 101,
      *         beneficiaryName: "John Doe",
      *         beneficiaryAccount: "8599680548",
+     *         beneficiaryBic: "BANKDE10XXX",
      *         beneficiaryAddress: {
      *             addressLine: "1234 Elm St, IL",
      *             city: "Springfield",
@@ -1689,10 +1928,7 @@ export class SimulationsClient {
                 case 422:
                     throw new Wise.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1806,10 +2042,7 @@ export class SimulationsClient {
                 case 400:
                     throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

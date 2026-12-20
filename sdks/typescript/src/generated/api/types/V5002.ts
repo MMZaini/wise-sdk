@@ -21,14 +21,15 @@ export namespace V5002 {
         export interface Resource {
             /** ID of the KYC Review. */
             id?: string | undefined;
-            /** Status of the KYC Review. See [KYC review status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values. */
+            /** Status of the KYC Review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values. */
             state?: string | undefined;
-            /** Previous status of the KYC review. See [KYC review status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values. */
+            /** Previous status of the KYC review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values. */
             prevState?: string | undefined;
             /** ID of the profile KYC review belongs to. */
             profileId?: (number | bigint) | undefined;
             /**
              * Timestamp by which the underlying requirement set needs to be verified to not block the customer.
+             *
              * Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.
              */
             requiredBy?: string | undefined;
@@ -39,7 +40,7 @@ export namespace V5002 {
             /** List of trigger references for this KYC review. */
             triggerReferences?: Resource.TriggerReferences.Item[] | undefined;
             /**
-             * Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in `[[Requirement]]` format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, at least one item from each inner list should be provided.
+             * Nested list of [KYC requirement](/api-reference/kyc-review/kyc-requirement) objects in `[[Requirement]]` format, where each inner list represents a combination of possible requirements to be provided. To fulfil the whole KYC review, provide at least one item from each inner list.
              *
              * For example, if the requirements are `[[a, b], [c, d]]` then it should be read as `(a or b) and (c or d)`.
              *
@@ -63,8 +64,9 @@ export namespace V5002 {
                     type?: Item.Type | undefined;
                     /**
                      * Key-value Object containing metadata of the underlying product object that triggered the KYC review.
-                     * For `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.
-                     * For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)
+                     *
+                     * - For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.
+                     * - For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)
                      * the bank details have been created for.
                      *
                      * | `triggerReference.type` | Field       | Type           |
@@ -108,6 +110,7 @@ export namespace V5002 {
                     newState?: string | undefined;
                     /**
                      * *Not provided when requirement is new.*
+                     *
                      * The previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to `newState`.
                      */
                     prevState?: string | undefined;
@@ -126,9 +129,16 @@ export namespace V5002 {
                             newState?: string | undefined;
                             /**
                              * *Not provided when additional requirement is new.*
+                             *
                              * The previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.
                              */
                             prevState?: string | undefined;
+                            /**
+                             * *Only provided when the description of an existing additional requirement has changed, for example when a Wise agent edits the question of an additional requirement with the `CUSTOM_QUESTION` `errorCode`.*
+                             *
+                             * The new [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description) of the additional requirement, appearing as the `description` of the additional requirement's reason.
+                             */
+                            newDescription?: string | undefined;
                         }
                     }
                 }

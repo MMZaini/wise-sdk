@@ -2,4 +2,16 @@
 
 import type * as Wise from "../../../index.js";
 
-export type ListTransfersResponseItem = Wise.Transfer | Wise.OriginatorTransfer;
+export type ListTransfersResponseItem =
+    | Wise.ListTransfersResponseItem.Standard
+    | Wise.ListTransfersResponseItem.ThirdParty;
+
+export namespace ListTransfersResponseItem {
+    export interface Standard extends Wise.Transfer {
+        type: "standard";
+    }
+
+    export interface ThirdParty extends Wise.OriginatorTransfer {
+        type: "third_party";
+    }
+}

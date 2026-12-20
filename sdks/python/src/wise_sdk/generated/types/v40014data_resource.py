@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class V40014DataResource(UniversalBaseModel):
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Profile resource type (always `profile`).
+    Profile resource type (always set to `profile`).
     """
 
     id: typing.Optional[int] = pydantic.Field(default=None)

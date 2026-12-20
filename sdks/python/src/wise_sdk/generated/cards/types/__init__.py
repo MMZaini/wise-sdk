@@ -6,9 +6,11 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .get_permissions_cards_response import GetPermissionsCardsResponse
     from .list_cards_response import ListCardsResponse
     from .update_status_cards_request_status import UpdateStatusCardsRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
+    "GetPermissionsCardsResponse": ".get_permissions_cards_response",
     "ListCardsResponse": ".list_cards_response",
     "UpdateStatusCardsRequestStatus": ".update_status_cards_request_status",
 }
@@ -35,4 +37,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["ListCardsResponse", "UpdateStatusCardsRequestStatus"]
+__all__ = ["GetPermissionsCardsResponse", "ListCardsResponse", "UpdateStatusCardsRequestStatus"]

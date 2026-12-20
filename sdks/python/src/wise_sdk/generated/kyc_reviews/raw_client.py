@@ -3,7 +3,6 @@
 import typing
 from json.decoder import JSONDecodeError
 
-from .. import core
 from ..core.api_error import ApiError
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.http_response import AsyncHttpResponse, HttpResponse
@@ -98,9 +97,9 @@ class RawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -125,6 +124,10 @@ class RawKycReviewsClient:
         """
         Creates a KYC Review for a specific customer action.
 
+        {% admonition type="info" %}
+        A profile can have at most one `PROACTIVE_SEND_MONEY` KYC Review. A quote can have at most one `QUOTE` KYC Review. If a review already exists for the profile or quote, this endpoint returns the existing review instead of creating a new one.
+        {% /admonition %}
+
         Parameters
         ----------
         profile_id : int
@@ -147,7 +150,7 @@ class RawKycReviewsClient:
         Returns
         -------
         HttpResponse[KycReview]
-            KYC Review successfully created.
+            The existing KYC Review is returned because it has already progressed past `NEW`.
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
             {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
@@ -215,9 +218,9 @@ class RawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -295,9 +298,9 @@ class RawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -408,9 +411,9 @@ class RawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -429,17 +432,50 @@ class RawKycReviewsClient:
         *,
         profile_id: int,
         requirement_key: SubmitRequirementKycReviewsRequestRequirementKey,
-        submission_data: str,
-        files: typing.Optional[typing.List[core.File]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[None]:
         """
-        Submit a KYC requirement for a KYC Review.
+        Submit a KYC requirement for a KYC Review. Select the requirement type you're submitting to see its request body, request sample and errors.
 
-        - A KYC requirement can only be submitted if the KYC Review status is `WAITING_CUSTOMER_INPUT` or `PASSED_WITH_REQUIREMENTS`.
-        - A KYC requirement should only be submitted if its `state` is `NOT_PROVIDED` and `apiCollectionSupported` is `true`.
+        {% requirement-type-select options=[
+          "ACCOUNT_INTENT",
+          "ACCOUNT_PURPOSE",
+          "ANNUAL_VOLUME",
+          "BUSINESS_ANNUAL_INCOME",
+          "BUSINESS_AUTHORISATION_ID",
+          "BUSINESS_AUTHORISATION_LETTER",
+          "BUSINESS_CONTROLLING_PERSON",
+          "BUSINESS_DIRECTORS_CHECK",
+          "BUSINESS_INCOME_CLASSIFICATION",
+          "BUSINESS_INCORPORATION_DATE",
+          "BUSINESS_MONTHLY_VOLUME",
+          "BUSINESS_OWNERSHIP_ATTESTATION",
+          "BUSINESS_REGISTRATION_DOCS",
+          "BUSINESS_SHAREHOLDER_CONTACT_DETAILS",
+          "BUSINESS_SHAREHOLDERS_CHECK",
+          "BUSINESS_SOURCE_OF_WEALTH",
+          "BUSINESS_SOURCE_OF_WEALTH_INFO",
+          "BUSINESS_SOURCE_OF_WEALTH_PROOF",
+          "BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID",
+          "BUSINESS_USE_CASE",
+          "ID_DOCUMENT",
+          "INCOME",
+          "INDIA_TRANSFER_PURPOSE",
+          "JPN_BUSINESS_CERT",
+          "JPN_PERSONAL_MYNUMBER",
+          "LEGAL_ENTITY_SHAREHOLDER",
+          "PERSONAL_PROOF_OF_ADDRESS",
+          "PROOF_OF_TRADING_ADDRESS",
+          "SOURCE_OF_FUNDS",
+          "SOURCE_OF_WEALTH",
+          "SOURCE_OF_WEALTH_INFO",
+          "SOURCE_OF_WEALTH_PROOF",
+          "SSN_DECLARATION",
+          "TAX_RESIDENCY",
+          "USE_CASE_COUNTRIES"
+        ] /%}
 
-        See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for the full list of supported requirement types, submission data structures, and accepted values.
+        To find out which requirements you can submit, and for an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.
 
         Parameters
         ----------
@@ -449,31 +485,9 @@ class RawKycReviewsClient:
         requirement_key : SubmitRequirementKycReviewsRequestRequirementKey
             The KYC requirement type to submit.
 
-            See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for details on each type.
+            To see the request body and errors of a requirement type, select it with the **Requirement type** selector. For an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.
 
-        submission_data : str
-            A JSON string containing the following fields:
-
-            - `data` — an object whose fields vary by requirement type. Some requirement types do not require a `data` field.
-            - `version` — the submission version, currently `"V1"`.
-            - `kycReviewId` — the ID of the KYC Review this submission belongs to.
-
-            For example, the JSON payload would look like below, but it should be included as a string value in the multipart form field:
-
-            ```json
-            {
-              "data": {
-                "accountPurpose": "SENDING_MONEY_TO_FRIENDS_OR_FAMILY"
-              },
-              "version": "V1",
-              "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
-            }
-            ```
-
-            See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for the `data` structure and accepted values for each requirement type.
-
-        files : typing.Optional[typing.List[core.File]]
-            See core.File for more documentation
+            An unknown value is rejected with a `400` error: `invalid_value` on `requirementKey`, with the `detail` `Unknown requirement key: {requirementKey}`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -489,12 +503,8 @@ class RawKycReviewsClient:
             f"profiles/{quote_path_param(profile_id)}/kyc-requirements/{quote_path_param(requirement_key)}",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            data={
-                "submissionData": submission_data,
-            },
-            files={
-                **({"files": files} if files is not None else {}),
-            },
+            data={},
+            files={},
             request_options=_request_options_with_retries_disabled,
             omit=OMIT,
             force_multipart=True,
@@ -539,9 +549,9 @@ class RawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -625,9 +635,9 @@ class AsyncRawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -652,6 +662,10 @@ class AsyncRawKycReviewsClient:
         """
         Creates a KYC Review for a specific customer action.
 
+        {% admonition type="info" %}
+        A profile can have at most one `PROACTIVE_SEND_MONEY` KYC Review. A quote can have at most one `QUOTE` KYC Review. If a review already exists for the profile or quote, this endpoint returns the existing review instead of creating a new one.
+        {% /admonition %}
+
         Parameters
         ----------
         profile_id : int
@@ -674,7 +688,7 @@ class AsyncRawKycReviewsClient:
         Returns
         -------
         AsyncHttpResponse[KycReview]
-            KYC Review successfully created.
+            The existing KYC Review is returned because it has already progressed past `NEW`.
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
             {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
@@ -742,9 +756,9 @@ class AsyncRawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -822,9 +836,9 @@ class AsyncRawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -935,9 +949,9 @@ class AsyncRawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -956,17 +970,50 @@ class AsyncRawKycReviewsClient:
         *,
         profile_id: int,
         requirement_key: SubmitRequirementKycReviewsRequestRequirementKey,
-        submission_data: str,
-        files: typing.Optional[typing.List[core.File]] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[None]:
         """
-        Submit a KYC requirement for a KYC Review.
+        Submit a KYC requirement for a KYC Review. Select the requirement type you're submitting to see its request body, request sample and errors.
 
-        - A KYC requirement can only be submitted if the KYC Review status is `WAITING_CUSTOMER_INPUT` or `PASSED_WITH_REQUIREMENTS`.
-        - A KYC requirement should only be submitted if its `state` is `NOT_PROVIDED` and `apiCollectionSupported` is `true`.
+        {% requirement-type-select options=[
+          "ACCOUNT_INTENT",
+          "ACCOUNT_PURPOSE",
+          "ANNUAL_VOLUME",
+          "BUSINESS_ANNUAL_INCOME",
+          "BUSINESS_AUTHORISATION_ID",
+          "BUSINESS_AUTHORISATION_LETTER",
+          "BUSINESS_CONTROLLING_PERSON",
+          "BUSINESS_DIRECTORS_CHECK",
+          "BUSINESS_INCOME_CLASSIFICATION",
+          "BUSINESS_INCORPORATION_DATE",
+          "BUSINESS_MONTHLY_VOLUME",
+          "BUSINESS_OWNERSHIP_ATTESTATION",
+          "BUSINESS_REGISTRATION_DOCS",
+          "BUSINESS_SHAREHOLDER_CONTACT_DETAILS",
+          "BUSINESS_SHAREHOLDERS_CHECK",
+          "BUSINESS_SOURCE_OF_WEALTH",
+          "BUSINESS_SOURCE_OF_WEALTH_INFO",
+          "BUSINESS_SOURCE_OF_WEALTH_PROOF",
+          "BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID",
+          "BUSINESS_USE_CASE",
+          "ID_DOCUMENT",
+          "INCOME",
+          "INDIA_TRANSFER_PURPOSE",
+          "JPN_BUSINESS_CERT",
+          "JPN_PERSONAL_MYNUMBER",
+          "LEGAL_ENTITY_SHAREHOLDER",
+          "PERSONAL_PROOF_OF_ADDRESS",
+          "PROOF_OF_TRADING_ADDRESS",
+          "SOURCE_OF_FUNDS",
+          "SOURCE_OF_WEALTH",
+          "SOURCE_OF_WEALTH_INFO",
+          "SOURCE_OF_WEALTH_PROOF",
+          "SSN_DECLARATION",
+          "TAX_RESIDENCY",
+          "USE_CASE_COUNTRIES"
+        ] /%}
 
-        See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for the full list of supported requirement types, submission data structures, and accepted values.
+        To find out which requirements you can submit, and for an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.
 
         Parameters
         ----------
@@ -976,31 +1023,9 @@ class AsyncRawKycReviewsClient:
         requirement_key : SubmitRequirementKycReviewsRequestRequirementKey
             The KYC requirement type to submit.
 
-            See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for details on each type.
+            To see the request body and errors of a requirement type, select it with the **Requirement type** selector. For an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.
 
-        submission_data : str
-            A JSON string containing the following fields:
-
-            - `data` — an object whose fields vary by requirement type. Some requirement types do not require a `data` field.
-            - `version` — the submission version, currently `"V1"`.
-            - `kycReviewId` — the ID of the KYC Review this submission belongs to.
-
-            For example, the JSON payload would look like below, but it should be included as a string value in the multipart form field:
-
-            ```json
-            {
-              "data": {
-                "accountPurpose": "SENDING_MONEY_TO_FRIENDS_OR_FAMILY"
-              },
-              "version": "V1",
-              "kycReviewId": "93a903ea-636c-4c86-a25c-cf6d2bd00e81"
-            }
-            ```
-
-            See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for the `data` structure and accepted values for each requirement type.
-
-        files : typing.Optional[typing.List[core.File]]
-            See core.File for more documentation
+            An unknown value is rejected with a `400` error: `invalid_value` on `requirementKey`, with the `detail` `Unknown requirement key: {requirementKey}`.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1016,12 +1041,8 @@ class AsyncRawKycReviewsClient:
             f"profiles/{quote_path_param(profile_id)}/kyc-requirements/{quote_path_param(requirement_key)}",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            data={
-                "submissionData": submission_data,
-            },
-            files={
-                **({"files": files} if files is not None else {}),
-            },
+            data={},
+            files={},
             request_options=_request_options_with_retries_disabled,
             omit=OMIT,
             force_multipart=True,
@@ -1066,9 +1087,9 @@ class AsyncRawKycReviewsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

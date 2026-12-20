@@ -16,7 +16,13 @@ from .recipient_ultimate_beneficiary import RecipientUltimateBeneficiary
 class Recipient(UniversalBaseModel):
     id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    ID of the recipient. Use the returned id as `sourceAccount` to specify the refund recipient when creating transfers.
+    Unique identifier of the recipient account resource. Save the recipient ID to use in quote and transfer requests.
+
+    - Use the recipient ID as the `targetAccount` value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.
+    - For refund recipients, use the recipient ID as the `sourceAccount` value when creating a transfer.
+
+    Once the recipient account is created, reuse the recipient ID for future transfers to the same recipient when the currency, account type, and account details are unchanged (note that the same beneficiary with different currency/account type/account details requires a separate recipient account).
+    This approach avoids redundant verification checks and reduces potential requests for information (RFIs).
     """
 
     creator_id: typing_extensions.Annotated[
@@ -73,7 +79,7 @@ class Recipient(UniversalBaseModel):
 
     details: typing.Optional[RecipientDetails] = pydantic.Field(default=None)
     """
-    Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (e.g., sort code, IBAN, SWIFT, email).
+    Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (sort code, IBAN, SWIFT, email, etc.).
     """
 
     common_field_map: typing_extensions.Annotated[
@@ -159,9 +165,9 @@ class Recipient(UniversalBaseModel):
 
     confirmations: typing.Optional[RecipientConfirmations] = pydantic.Field(default=None)
     """
-    Contains verification results for the recipient's details. Only populated for currencies with recipient verification enabled (CNY, KRW, INR, IDR, EUR).
+    Contains verification results for the recipient's details. Only populated for currencies with recipient verification enabled.
 
-    See the [Recipient verification guides](/guides/product/send-money/recipient-verification) for details about how to handle this verification data by currency.
+    See the [Recipient verification guides](/guides/product/send-money/recipients/recipient-verification) for details about how to handle this verification data by currency.
     """
 
     if IS_PYDANTIC_V2:

@@ -6,10 +6,17 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import CreateBeneficialOwnersRequestBodyItem, UpdateBeneficialOwnersRequestBodyItem
+    from .types import (
+        CreateBeneficialOwnersRequestBodyItem,
+        CreateBeneficialOwnersRequestBodyItemDocumentType,
+        UpdateBeneficialOwnersRequestBodyItem,
+        UpdateBeneficialOwnersRequestBodyItemDocumentType,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateBeneficialOwnersRequestBodyItem": ".types",
+    "CreateBeneficialOwnersRequestBodyItemDocumentType": ".types",
     "UpdateBeneficialOwnersRequestBodyItem": ".types",
+    "UpdateBeneficialOwnersRequestBodyItemDocumentType": ".types",
 }
 
 
@@ -34,4 +41,9 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["CreateBeneficialOwnersRequestBodyItem", "UpdateBeneficialOwnersRequestBodyItem"]
+__all__ = [
+    "CreateBeneficialOwnersRequestBodyItem",
+    "CreateBeneficialOwnersRequestBodyItemDocumentType",
+    "UpdateBeneficialOwnersRequestBodyItem",
+    "UpdateBeneficialOwnersRequestBodyItemDocumentType",
+]

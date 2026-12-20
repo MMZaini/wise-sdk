@@ -109,10 +109,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -205,10 +202,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -292,10 +286,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -376,10 +367,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -458,10 +446,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -540,10 +525,7 @@ export class JoseClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -565,6 +547,100 @@ export class JoseClient {
      * Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
      *
      * The flow combines both JWS and JWE:
+     * 1. **Request**: Send request to Wise, setting the correct jose method header and setting a valid Encryption Key ID in the relevant header.
+     * 2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
+     *
+     * {% admonition type="warning" name="" %}
+     * Currently, the Wise API returns a generic 500 Internal Server Error for decryption failures across endpoints using JWE and JWS+JWE. For example, an invalid key can cause a decryption failure.
+     *
+     * Our team is currently planning improvements for these types of error messages to make them more specific and clear. Thank you for your patience.
+     * {% /admonition %}
+     *
+     * @param {Wise.GetTestJwsJweJoseRequest} request
+     * @param {JoseClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link Wise.InternalServerError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.jose.getTestJwsJwe({
+     *         Accept: "application/jose+json",
+     *         "x-tw-jose-method": "jws+jwe",
+     *         "X-TW-JOSE-Encryption-kid": "2333836d-2e1c-4acd-8b52-234d379260aa"
+     *     })
+     */
+    public getTestJwsJwe(
+        request: Wise.GetTestJwsJweJoseRequest,
+        requestOptions?: JoseClient.RequestOptions,
+    ): core.HttpResponsePromise<string> {
+        return core.HttpResponsePromise.fromPromise(this.__getTestJwsJwe(request, requestOptions));
+    }
+
+    private async __getTestJwsJwe(
+        request: Wise.GetTestJwsJweJoseRequest,
+        requestOptions?: JoseClient.RequestOptions,
+    ): Promise<core.WithRawResponse<string>> {
+        const {
+            Accept: accept,
+            "x-tw-jose-method": twJoseMethod,
+            "X-TW-JOSE-Encryption-kid": twJoseEncryptionKid,
+        } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                Accept: accept,
+                "x-tw-jose-method": twJoseMethod,
+                "X-TW-JOSE-Encryption-kid": twJoseEncryptionKid,
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                "auth/jose/playground/jwsjwe",
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as string, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "GET", "/auth/jose/playground/jwsjwe");
+    }
+
+    /**
+     * Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
+     *
+     * The flow combines both JWS and JWE:
      * 1. **Request**: Sign payload (JWS) → Encrypt signed JWT (JWE) → Send to Wise
      * 2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
      *
@@ -577,7 +653,6 @@ export class JoseClient {
      * @param {Wise.TestJwsJweJoseRequest} request
      * @param {JoseClient.RequestOptions} requestOptions - Request-specific configuration.
      *
-     * @throws {@link Wise.BadRequestError}
      * @throws {@link Wise.TooManyRequestsError}
      * @throws {@link Wise.InternalServerError}
      * @throws {@link errors.WiseError}
@@ -647,13 +722,8 @@ export class JoseClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
-                case 400:
-                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:

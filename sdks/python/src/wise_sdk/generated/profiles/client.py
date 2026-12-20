@@ -16,6 +16,7 @@ from .types.create_business_profiles_request_business_representative import (
 )
 from .types.create_business_profiles_request_company_role import CreateBusinessProfilesRequestCompanyRole
 from .types.create_business_profiles_request_company_type import CreateBusinessProfilesRequestCompanyType
+from .types.create_business_profiles_request_contact_details import CreateBusinessProfilesRequestContactDetails
 from .types.create_business_profiles_request_operational_addresses_item import (
     CreateBusinessProfilesRequestOperationalAddressesItem,
 )
@@ -28,6 +29,7 @@ from .types.create_verification_document_profiles_response import CreateVerifica
 from .types.update_business_profiles_request_address import UpdateBusinessProfilesRequestAddress
 from .types.update_business_profiles_request_company_role import UpdateBusinessProfilesRequestCompanyRole
 from .types.update_business_profiles_request_company_type import UpdateBusinessProfilesRequestCompanyType
+from .types.update_business_profiles_request_contact_details import UpdateBusinessProfilesRequestContactDetails
 from .types.update_business_profiles_request_operational_addresses_item import (
     UpdateBusinessProfilesRequestOperationalAddressesItem,
 )
@@ -36,6 +38,9 @@ from .types.update_business_representative_profiles_request_address import (
 )
 from .types.update_business_representative_profiles_request_contact_details import (
     UpdateBusinessRepresentativeProfilesRequestContactDetails,
+)
+from .types.update_business_representative_profiles_request_localized_information_item import (
+    UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem,
 )
 from .types.update_business_representative_profiles_request_update_context import (
     UpdateBusinessRepresentativeProfilesRequestUpdateContext,
@@ -238,6 +243,7 @@ class ProfilesClient:
         company_type: typing.Optional[CreateBusinessProfilesRequestCompanyType] = OMIT,
         company_role: typing.Optional[CreateBusinessProfilesRequestCompanyRole] = OMIT,
         address: typing.Optional[CreateBusinessProfilesRequestAddress] = OMIT,
+        contact_details: typing.Optional[CreateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -257,7 +263,7 @@ class ProfilesClient:
         This request accepts an optional field in the header, `X-idempotence-uuid`. This should be unique for each Profile you create. In the event that the request fails, you should use the same value again when retrying. If the `X-idempotence-uuid` header is not provided and a Profile already exists, then you will receive a response with an HTTP status code `409`.
         {% /admonition %}
 
-        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair - supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
+        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair, supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
 
         Parameters
         ----------
@@ -293,6 +299,9 @@ class ProfilesClient:
             Role of person.
 
         address : typing.Optional[CreateBusinessProfilesRequestAddress]
+
+        contact_details : typing.Optional[CreateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
 
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
@@ -336,6 +345,8 @@ class ProfilesClient:
             CreateBusinessProfilesRequestBusinessRepresentative,
             CreateBusinessProfilesRequestBusinessRepresentativeAddress,
             CreateBusinessProfilesRequestBusinessRepresentativeContactDetails,
+            CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem,
+            CreateBusinessProfilesRequestContactDetails,
             CreateBusinessProfilesRequestOperationalAddressesItem,
         )
 
@@ -358,6 +369,10 @@ class ProfilesClient:
                 country_iso2code="gb",
                 country_iso3code="gbr",
                 post_code="11111",
+            ),
+            contact_details=CreateBusinessProfilesRequestContactDetails(
+                email="contact@innovate-solutions.co.uk",
+                phone_number="+441617891234",
             ),
             external_customer_id="67890-biz-acct",
             actor_email="biz-acct@abcl.com",
@@ -391,6 +406,18 @@ class ProfilesClient:
                     phone_number="+3725064992",
                 ),
                 date_of_birth="1977-07-01",
+                localized_information=[
+                    CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem(
+                        key="firstName",
+                        value="オリバー",
+                        locale_script_code="Kana",
+                    ),
+                    CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem(
+                        key="lastName",
+                        value="ウィルソン",
+                        locale_script_code="Kana",
+                    ),
+                ],
             ),
         )
         """
@@ -406,6 +433,7 @@ class ProfilesClient:
             company_type=company_type,
             company_role=company_role,
             address=address,
+            contact_details=contact_details,
             external_customer_id=external_customer_id,
             actor_email=actor_email,
             industry_categories=industry_categories,
@@ -568,6 +596,7 @@ class ProfilesClient:
         company_type: typing.Optional[UpdateBusinessProfilesRequestCompanyType] = OMIT,
         address: typing.Optional[UpdateBusinessProfilesRequestAddress] = OMIT,
         company_role: typing.Optional[UpdateBusinessProfilesRequestCompanyRole] = OMIT,
+        contact_details: typing.Optional[UpdateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
         first_level_category: typing.Optional[str] = OMIT,
@@ -626,11 +655,14 @@ class ProfilesClient:
         company_role : typing.Optional[UpdateBusinessProfilesRequestCompanyRole]
             Role of person.
 
+        contact_details : typing.Optional[UpdateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
+
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
 
         industry_categories : typing.Optional[typing.Sequence[str]]
-            One or more industry categories classifying the business. See [Business Categories](guides/product/kyc/business-categories) for the full list of valid values.
+            One or more industry categories classifying the business. See [Business Categories](/guides/product/kyc/business-categories) for the full list of valid values.
 
         first_level_category : typing.Optional[str]
             Legacy primary [business category](/guides/product/kyc/business-categories). Use `industryCategories` instead. Cannot be combined with `industryCategories`.
@@ -682,6 +714,7 @@ class ProfilesClient:
             company_type=company_type,
             address=address,
             company_role=company_role,
+            contact_details=contact_details,
             external_customer_id=external_customer_id,
             industry_categories=industry_categories,
             first_level_category=first_level_category,
@@ -741,6 +774,9 @@ class ProfilesClient:
         contact_details: typing.Optional[UpdateBusinessRepresentativeProfilesRequestContactDetails] = OMIT,
         date_of_birth: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
+        localized_information: typing.Optional[
+            typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
@@ -785,6 +821,12 @@ class ProfilesClient:
         actor_email : typing.Optional[str]
             Email of the actor.
 
+        localized_information : typing.Optional[typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]]
+            Optional localized information for the business representative.
+            For Kana names, provide both firstName and lastName entries
+            with localeScriptCode set to Kana.
+            Each combination of key and localeScriptCode must be unique.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -798,6 +840,7 @@ class ProfilesClient:
         from wise_sdk.generated.environment import WiseClientEnvironment
         from wise_sdk.generated.profiles import (
             UpdateBusinessRepresentativeProfilesRequestContactDetails,
+            UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem,
         )
 
         client = WiseClient(
@@ -814,6 +857,18 @@ class ProfilesClient:
                 email="o.wilson@example.com",
                 phone_number="+3725064992",
             ),
+            localized_information=[
+                UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem(
+                    key="firstName",
+                    value="タロウ",
+                    locale_script_code="Kana",
+                ),
+                UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem(
+                    key="lastName",
+                    value="ヤマダ",
+                    locale_script_code="Kana",
+                ),
+            ],
         )
         """
         _response = self._raw_client.update_business_representative(
@@ -826,6 +881,7 @@ class ProfilesClient:
             contact_details=contact_details,
             date_of_birth=date_of_birth,
             actor_email=actor_email,
+            localized_information=localized_information,
             request_options=request_options,
         )
         return _response.data
@@ -1414,6 +1470,7 @@ class AsyncProfilesClient:
         company_type: typing.Optional[CreateBusinessProfilesRequestCompanyType] = OMIT,
         company_role: typing.Optional[CreateBusinessProfilesRequestCompanyRole] = OMIT,
         address: typing.Optional[CreateBusinessProfilesRequestAddress] = OMIT,
+        contact_details: typing.Optional[CreateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -1433,7 +1490,7 @@ class AsyncProfilesClient:
         This request accepts an optional field in the header, `X-idempotence-uuid`. This should be unique for each Profile you create. In the event that the request fails, you should use the same value again when retrying. If the `X-idempotence-uuid` header is not provided and a Profile already exists, then you will receive a response with an HTTP status code `409`.
         {% /admonition %}
 
-        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair - supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
+        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair, supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
 
         Parameters
         ----------
@@ -1469,6 +1526,9 @@ class AsyncProfilesClient:
             Role of person.
 
         address : typing.Optional[CreateBusinessProfilesRequestAddress]
+
+        contact_details : typing.Optional[CreateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
 
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
@@ -1514,6 +1574,8 @@ class AsyncProfilesClient:
             CreateBusinessProfilesRequestBusinessRepresentative,
             CreateBusinessProfilesRequestBusinessRepresentativeAddress,
             CreateBusinessProfilesRequestBusinessRepresentativeContactDetails,
+            CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem,
+            CreateBusinessProfilesRequestContactDetails,
             CreateBusinessProfilesRequestOperationalAddressesItem,
         )
 
@@ -1539,6 +1601,10 @@ class AsyncProfilesClient:
                     country_iso2code="gb",
                     country_iso3code="gbr",
                     post_code="11111",
+                ),
+                contact_details=CreateBusinessProfilesRequestContactDetails(
+                    email="contact@innovate-solutions.co.uk",
+                    phone_number="+441617891234",
                 ),
                 external_customer_id="67890-biz-acct",
                 actor_email="biz-acct@abcl.com",
@@ -1572,6 +1638,18 @@ class AsyncProfilesClient:
                         phone_number="+3725064992",
                     ),
                     date_of_birth="1977-07-01",
+                    localized_information=[
+                        CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem(
+                            key="firstName",
+                            value="オリバー",
+                            locale_script_code="Kana",
+                        ),
+                        CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem(
+                            key="lastName",
+                            value="ウィルソン",
+                            locale_script_code="Kana",
+                        ),
+                    ],
                 ),
             )
 
@@ -1590,6 +1668,7 @@ class AsyncProfilesClient:
             company_type=company_type,
             company_role=company_role,
             address=address,
+            contact_details=contact_details,
             external_customer_id=external_customer_id,
             actor_email=actor_email,
             industry_categories=industry_categories,
@@ -1768,6 +1847,7 @@ class AsyncProfilesClient:
         company_type: typing.Optional[UpdateBusinessProfilesRequestCompanyType] = OMIT,
         address: typing.Optional[UpdateBusinessProfilesRequestAddress] = OMIT,
         company_role: typing.Optional[UpdateBusinessProfilesRequestCompanyRole] = OMIT,
+        contact_details: typing.Optional[UpdateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
         first_level_category: typing.Optional[str] = OMIT,
@@ -1826,11 +1906,14 @@ class AsyncProfilesClient:
         company_role : typing.Optional[UpdateBusinessProfilesRequestCompanyRole]
             Role of person.
 
+        contact_details : typing.Optional[UpdateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
+
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
 
         industry_categories : typing.Optional[typing.Sequence[str]]
-            One or more industry categories classifying the business. See [Business Categories](guides/product/kyc/business-categories) for the full list of valid values.
+            One or more industry categories classifying the business. See [Business Categories](/guides/product/kyc/business-categories) for the full list of valid values.
 
         first_level_category : typing.Optional[str]
             Legacy primary [business category](/guides/product/kyc/business-categories). Use `industryCategories` instead. Cannot be combined with `industryCategories`.
@@ -1890,6 +1973,7 @@ class AsyncProfilesClient:
             company_type=company_type,
             address=address,
             company_role=company_role,
+            contact_details=contact_details,
             external_customer_id=external_customer_id,
             industry_categories=industry_categories,
             first_level_category=first_level_category,
@@ -1959,6 +2043,9 @@ class AsyncProfilesClient:
         contact_details: typing.Optional[UpdateBusinessRepresentativeProfilesRequestContactDetails] = OMIT,
         date_of_birth: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
+        localized_information: typing.Optional[
+            typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> None:
         """
@@ -2003,6 +2090,12 @@ class AsyncProfilesClient:
         actor_email : typing.Optional[str]
             Email of the actor.
 
+        localized_information : typing.Optional[typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]]
+            Optional localized information for the business representative.
+            For Kana names, provide both firstName and lastName entries
+            with localeScriptCode set to Kana.
+            Each combination of key and localeScriptCode must be unique.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2018,6 +2111,7 @@ class AsyncProfilesClient:
         from wise_sdk.generated.environment import WiseClientEnvironment
         from wise_sdk.generated.profiles import (
             UpdateBusinessRepresentativeProfilesRequestContactDetails,
+            UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem,
         )
 
         client = AsyncWiseClient(
@@ -2037,6 +2131,18 @@ class AsyncProfilesClient:
                     email="o.wilson@example.com",
                     phone_number="+3725064992",
                 ),
+                localized_information=[
+                    UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem(
+                        key="firstName",
+                        value="タロウ",
+                        locale_script_code="Kana",
+                    ),
+                    UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem(
+                        key="lastName",
+                        value="ヤマダ",
+                        locale_script_code="Kana",
+                    ),
+                ],
             )
 
 
@@ -2052,6 +2158,7 @@ class AsyncProfilesClient:
             contact_details=contact_details,
             date_of_birth=date_of_birth,
             actor_email=actor_email,
+            localized_information=localized_information,
             request_options=request_options,
         )
         return _response.data

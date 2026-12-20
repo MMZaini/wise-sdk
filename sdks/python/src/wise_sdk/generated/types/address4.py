@@ -9,48 +9,32 @@ from ..core.serialization import FieldMetadata
 
 
 class Address4(UniversalBaseModel):
-    first_line: typing_extensions.Annotated[
-        str,
-        FieldMetadata(alias="firstLine"),
-        pydantic.Field(alias="firstLine", description="Payment originator address first line"),
-    ]
+    address_line: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="addressLine"),
+        pydantic.Field(alias="addressLine", description="Address line: street, house, apartment."),
+    ] = None
     """
-    Payment originator address first line
+    Address line: street, house, apartment.
     """
 
     city: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Payment originator address city
+    City name.
     """
 
-    state_code: typing_extensions.Annotated[
+    postal_code: typing_extensions.Annotated[
         typing.Optional[str],
-        FieldMetadata(alias="stateCode"),
-        pydantic.Field(
-            alias="stateCode",
-            description="Payment originator address state code. Required if address country code in (US, CA, BR, AU)",
-        ),
+        FieldMetadata(alias="postalCode"),
+        pydantic.Field(alias="postalCode", description="Postal code."),
     ] = None
     """
-    Payment originator address state code. Required if address country code in (US, CA, BR, AU)
+    Postal code.
     """
 
-    country_code: typing_extensions.Annotated[
-        str,
-        FieldMetadata(alias="countryCode"),
-        pydantic.Field(alias="countryCode", description="Payment originator address country code ISO 3166-1 alpha-2"),
-    ]
+    country: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Payment originator address country code ISO 3166-1 alpha-2
-    """
-
-    post_code: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="postCode"),
-        pydantic.Field(alias="postCode", description="Originator address zip code"),
-    ] = None
-    """
-    Originator address zip code
+    Country code (ISO 3166-1 alpha-2).
     """
 
     if IS_PYDANTIC_V2:

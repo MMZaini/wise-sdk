@@ -12,10 +12,10 @@ export interface CreatePaymentInstrumentLinkRequestsRequest {
     /** The profile ID. */
     profileId: number | bigint;
     /**
-     * URL where the user will be redirected when the flow resolves.
-     * This will also include query parameters based on flow completion state and created payment instrument ID.
+     * URL where the user is redirected when the flow resolves.
+     * This also includes query parameters based on flow completion state and created payment instrument ID.
      *
-     * View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) for more information.
+     * For more information, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
      */
     redirectUrl: string;
     /** The method the payment instrument is created for. */

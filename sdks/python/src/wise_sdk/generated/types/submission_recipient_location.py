@@ -15,7 +15,8 @@ class SubmissionRecipientLocation(UniversalBaseModel):
     **Validation Rules:**
     - `relatedToLocation`, `paymentExplanation`, and `location` are REQUIRED
     - `businessWebsite` is optional
-    - All required fields must be non-blank strings
+    - `relatedToLocation` must be one of `YES`, `NO`, or `NOT_SURE`
+    - All other required fields must be non-blank strings
     """
 
     other: SubmissionRecipientLocationOther

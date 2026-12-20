@@ -56,13 +56,37 @@ export namespace AccountRequirementsResponseItem {
                     maxLength?: number | undefined;
                     /** Regex pattern for validation, when applicable. */
                     validationRegexp?: string | undefined;
-                    /** Deprecated. This validation will instead be performed when submitting the request. */
-                    validationAsync?: string | undefined;
+                    /** Deprecated. This validation is performed when submitting the request. */
+                    validationAsync?: (Item.ValidationAsync | null) | undefined;
                     /** Allowed values for select/radio inputs; null for free-text/date inputs. */
                     valuesAllowed?: (Item.ValuesAllowed.Item[] | null) | undefined;
                 }
 
                 export namespace Item {
+                    /**
+                     * Deprecated. This validation is performed when submitting the request.
+                     */
+                    export interface ValidationAsync {
+                        /** URL to perform async validation. */
+                        url?: string | undefined;
+                        params?: ValidationAsync.Params.Item[] | undefined;
+                    }
+
+                    export namespace ValidationAsync {
+                        export type Params = Params.Item[];
+
+                        export namespace Params {
+                            export interface Item {
+                                /** Parameter key */
+                                key?: string | undefined;
+                                /** Parameter name */
+                                parameterName?: string | undefined;
+                                /** Indicates whether the parameter is required. */
+                                required?: boolean | undefined;
+                            }
+                        }
+                    }
+
                     export type ValuesAllowed = ValuesAllowed.Item[];
 
                     export namespace ValuesAllowed {

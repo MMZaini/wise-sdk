@@ -13,54 +13,28 @@ export interface V4009 {
 export namespace V4009 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** The number of seconds before the challenge expires. */
-        challenge_expires_after?: (number | bigint) | undefined;
-        /** When the challenge is triggered. */
+        /** Current production status. See possible values in the [production status flow diagram](/api-reference/card-kiosk-collection#production-status-flow). */
+        status?: string | undefined;
+        /** Identifier that specifies which kiosk machine is producing the card. */
+        kiosk_id?: (string | null) | undefined;
+        /** Time when the card production request was sent to the kiosk machine. */
         occurred_at?: string | undefined;
-        /** The challenge method chosen by customer (always `PUSH`). */
-        challenge_method?: string | undefined;
-        transaction?: Data.Transaction | undefined;
+        /** Code returned when card production is not successful. See possible values in [production errors](/api-reference/card-kiosk-collection/cardkioskcollectionproduce). */
+        error_code?: (string | null) | undefined;
+        /** Detailed description of the error code. */
+        description?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Your `api_client_id` */
-            client_id?: string | undefined;
-            /** Card token */
-            card_token?: string | undefined;
-            /** Profile ID */
+            /** ID of the profile that owns the card. */
             profile_id?: (number | bigint) | undefined;
-            /** Resource type (always `card`). */
+            /** Webhook notification of type 'card'. */
             type?: string | undefined;
-        }
-
-        export interface Transaction {
-            /** Transaction reference. You should use this field when notifying us of the challenge result. */
-            reference?: string | undefined;
-            /** User agent (usually `browser` or `app`). */
-            channel?: string | undefined;
-            merchant?: Transaction.Merchant | undefined;
-            money_value?: Transaction.MoneyValue | undefined;
-        }
-
-        export namespace Transaction {
-            export interface Merchant {
-                /** Merchant category code */
-                category?: (string | null) | undefined;
-                /** Merchant country. Follows ISO 3166-1 alpha-2 standard. */
-                country?: string | undefined;
-                /** Merchant name */
-                name?: string | undefined;
-                /** Merchant url */
-                url?: (string | null) | undefined;
-            }
-
-            export interface MoneyValue {
-                /** Transaction amount */
-                value?: number | undefined;
-                /** Currency code */
-                currency?: string | undefined;
-            }
+            /** API `client_id` */
+            client_id?: string | undefined;
+            /** Unique identifier of the card. */
+            card_token?: (string | null) | undefined;
         }
     }
 }

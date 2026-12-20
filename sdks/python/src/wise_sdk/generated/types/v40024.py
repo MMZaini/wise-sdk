@@ -9,12 +9,12 @@ from .v40024data import V40024Data
 
 
 class V40024(UniversalBaseModel):
-    subscription_id: typing.Optional[str] = pydantic.Field(default=None)
+    subscription_id: str = pydantic.Field()
     """
     ID of the webhook subscription that triggered this event.
     """
 
-    event_type: typing.Optional[str] = pydantic.Field(default=None)
+    event_type: str = pydantic.Field()
     """
     Event type identifier
     """
@@ -24,7 +24,7 @@ class V40024(UniversalBaseModel):
     Timestamp when the event was sent.
     """
 
-    data: typing.Optional[V40024Data] = None
+    data: V40024Data
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

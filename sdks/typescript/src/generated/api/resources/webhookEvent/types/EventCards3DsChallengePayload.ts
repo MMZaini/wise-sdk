@@ -7,7 +7,7 @@ export type EventCards3DsChallengePayload =
     | Wise.EventCards3DsChallengePayload._200;
 
 export namespace EventCards3DsChallengePayload {
-    export interface _400 extends Wise.V4009 {
+    export interface _400 extends Wise.V40010 {
         schema_version: "4.0.0";
     }
 

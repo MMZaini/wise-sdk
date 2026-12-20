@@ -5,18 +5,32 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v410data_action import V410DataAction
 from .v410data_resource import V410DataResource
+from .v410data_type import V410DataType
 
 
 class V410Data(UniversalBaseModel):
-    action: V410DataAction
-    resource: V410DataResource
-    occurred_at: dt.datetime = pydantic.Field()
+    resource: typing.Optional[V410DataResource] = None
+    current_state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Date and time at which the amount was credited to the balance account. Time in UTC.
+    Current transfer status. See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for possible values.
+    """
 
-    Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z
+    previous_state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Previous transfer status. Note that this will be null for newly created transfers.
+    """
+
+    occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Timestamp when the state change occurred.
+    """
+
+    type: typing.Optional[V410DataType] = pydantic.Field(default=None)
+    """
+    - `standard`: A [standard transfer](/guides/product/send-money/transfers/standard-api-transfers).
+    - `third_party`: A [third party transfer](/guides/product/send-money/transfers/correspondent-create-transfer), also called an originator transfer.
+    - `charge`: A Charge, which moves funds from your customer's balance to your Enterprise Account for fees such as subscriptions.
     """
 
     if IS_PYDANTIC_V2:

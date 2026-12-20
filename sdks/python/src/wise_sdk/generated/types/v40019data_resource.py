@@ -7,19 +7,14 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V40019DataResource(UniversalBaseModel):
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Resource type (always `balance-account`).
-    """
-
     id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    ID of the account.
+    ID of the user.
     """
 
-    profile_id: typing.Optional[int] = pydantic.Field(default=None)
+    type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    ID of the profile that owns the account.
+    Resource type (always `user`).
     """
 
     if IS_PYDANTIC_V2:

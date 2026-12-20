@@ -18,11 +18,11 @@ export namespace EventSwiftInCreditPayload {
         schema_version: "4.2.0";
     }
 
-    export interface _410 extends Wise.V410 {
+    export interface _410 extends Wise.V4103 {
         schema_version: "4.1.0";
     }
 
-    export interface _400 extends Wise.V40023 {
+    export interface _400 extends Wise.V40025 {
         schema_version: "4.0.0";
     }
 

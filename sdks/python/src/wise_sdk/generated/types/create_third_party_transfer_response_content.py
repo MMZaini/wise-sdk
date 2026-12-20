@@ -51,7 +51,7 @@ class CreateThirdPartyTransferResponseContent(UniversalBaseModel):
 
     status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Transfer current status. See [Tracking Transfers](https://docs.wise.com/guides/product/send-money/tracking-transfers) for all possible statuses.
+    Transfer current status. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for all possible statuses.
     """
 
     rate: typing.Optional[float] = pydantic.Field(default=None)
@@ -131,6 +131,18 @@ class CreateThirdPartyTransferResponseContent(UniversalBaseModel):
     created: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Timestamp when transfer was created.
+    """
+
+    payin_session_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="payinSessionId"),
+        pydantic.Field(
+            alias="payinSessionId",
+            description="Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one.",
+        ),
+    ] = None
+    """
+    Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one.
     """
 
     if IS_PYDANTIC_V2:

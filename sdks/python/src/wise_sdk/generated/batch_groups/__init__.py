@@ -7,7 +7,9 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
-        CreatePaymentInitiationBatchGroupsRequestType,
+        CreatePaymentInitiationBatchGroupsRequestBody,
+        CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit,
+        CreatePaymentInitiationBatchGroupsRequestBody_PayinSession,
         CreateTransferBatchGroupsRequestDetails,
         FundBatchGroupsRequestType,
         FundBatchGroupsResponse,
@@ -16,7 +18,9 @@ if typing.TYPE_CHECKING:
         UpdateBatchGroupsRequestStatus,
     )
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreatePaymentInitiationBatchGroupsRequestType": ".types",
+    "CreatePaymentInitiationBatchGroupsRequestBody": ".types",
+    "CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit": ".types",
+    "CreatePaymentInitiationBatchGroupsRequestBody_PayinSession": ".types",
     "CreateTransferBatchGroupsRequestDetails": ".types",
     "FundBatchGroupsRequestType": ".types",
     "FundBatchGroupsResponse": ".types",
@@ -48,7 +52,9 @@ def __dir__():
 
 
 __all__ = [
-    "CreatePaymentInitiationBatchGroupsRequestType",
+    "CreatePaymentInitiationBatchGroupsRequestBody",
+    "CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit",
+    "CreatePaymentInitiationBatchGroupsRequestBody_PayinSession",
     "CreateTransferBatchGroupsRequestDetails",
     "FundBatchGroupsRequestType",
     "FundBatchGroupsResponse",

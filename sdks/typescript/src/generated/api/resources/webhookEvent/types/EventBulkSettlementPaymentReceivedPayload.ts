@@ -8,7 +8,7 @@ export type EventBulkSettlementPaymentReceivedPayload =
     | Wise.EventBulkSettlementPaymentReceivedPayload._200;
 
 export namespace EventBulkSettlementPaymentReceivedPayload {
-    export interface _400 extends Wise.V40026 {
+    export interface _400 extends Wise.V40028 {
         schema_version: "4.0.0";
     }
 

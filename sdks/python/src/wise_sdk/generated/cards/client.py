@@ -9,6 +9,7 @@ from ..card.types.permission import Permission
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawCardsClient, RawCardsClient
+from .types.get_permissions_cards_response import GetPermissionsCardsResponse
 from .types.list_cards_response import ListCardsResponse
 from .types.update_status_cards_request_status import UpdateStatusCardsRequestStatus
 
@@ -235,6 +236,50 @@ class CardsClient:
         )
         """
         _response = self._raw_client.reset_pin_attempts(
+            profile_id=profile_id, card_token=card_token, request_options=request_options
+        )
+        return _response.data
+
+    def get_permissions(
+        self, *, profile_id: int, card_token: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetPermissionsCardsResponse:
+        """
+        Retrieves the current spending permissions configured for a card.
+
+        Parameters
+        ----------
+        profile_id : int
+            The ID of the profile that owns the card.
+
+        card_token : str
+            The unique token identifying the card.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetPermissionsCardsResponse
+            Card permissions retrieved successfully.
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.cards.get_permissions(
+            profile_id=1000000,
+            card_token="ca0c8154-1e14-4464-a1ce-dcea7dc3de52",
+        )
+        """
+        _response = self._raw_client.get_permissions(
             profile_id=profile_id, card_token=card_token, request_options=request_options
         )
         return _response.data
@@ -586,6 +631,58 @@ class AsyncCardsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.reset_pin_attempts(
+            profile_id=profile_id, card_token=card_token, request_options=request_options
+        )
+        return _response.data
+
+    async def get_permissions(
+        self, *, profile_id: int, card_token: str, request_options: typing.Optional[RequestOptions] = None
+    ) -> GetPermissionsCardsResponse:
+        """
+        Retrieves the current spending permissions configured for a card.
+
+        Parameters
+        ----------
+        profile_id : int
+            The ID of the profile that owns the card.
+
+        card_token : str
+            The unique token identifying the card.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetPermissionsCardsResponse
+            Card permissions retrieved successfully.
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.cards.get_permissions(
+                profile_id=1000000,
+                card_token="ca0c8154-1e14-4464-a1ce-dcea7dc3de52",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_permissions(
             profile_id=profile_id, card_token=card_token, request_options=request_options
         )
         return _response.data

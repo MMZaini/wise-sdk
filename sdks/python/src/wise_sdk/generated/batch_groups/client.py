@@ -7,7 +7,7 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.payment_initiation import PaymentInitiation
 from .raw_client import AsyncRawBatchGroupsClient, RawBatchGroupsClient
-from .types.create_payment_initiation_batch_groups_request_type import CreatePaymentInitiationBatchGroupsRequestType
+from .types.create_payment_initiation_batch_groups_request_body import CreatePaymentInitiationBatchGroupsRequestBody
 from .types.create_transfer_batch_groups_request_details import CreateTransferBatchGroupsRequestDetails
 from .types.fund_batch_groups_request_type import FundBatchGroupsRequestType
 from .types.fund_batch_groups_response import FundBatchGroupsResponse
@@ -348,15 +348,15 @@ class BatchGroupsClient:
         *,
         profile_id: int,
         batch_group_id: str,
-        type: CreatePaymentInitiationBatchGroupsRequestType,
-        account_id: int,
-        reference: typing.Optional[str] = OMIT,
+        request: CreatePaymentInitiationBatchGroupsRequestBody,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PaymentInitiation:
         """
-        Funds all transfers in a batch group via direct debit. The batch group must be in the `COMPLETED` state.
+        Funds all transfers in a batch group. The batch group must be in the `COMPLETED` state.
 
-        To use this funding method, you must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        The `type` field determines the funding method and which fields are required:
+        - `DIRECT_DEBIT` — Funds the batch group via direct debit. You must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        - `PAYIN_SESSION` — Funds the batch group using the payin session associated with the batch group.
 
         {% admonition type="warning" name="SCA protected endpoint" %}
         This endpoint is SCA protected. SCA requirements apply to profiles registered outside of the following regions: US, AU, NZ, SG, CA, MY.
@@ -372,14 +372,7 @@ class BatchGroupsClient:
         batch_group_id : str
             The batch group ID.
 
-        type : CreatePaymentInitiationBatchGroupsRequestType
-            The method of payment to use.
-
-        account_id : int
-            Direct debit account ID. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate).
-
-        reference : typing.Optional[str]
-            Optional payment initiation reference. Maximum 10 characters. If not provided, a reference will be generated automatically.
+        request : CreatePaymentInitiationBatchGroupsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -392,6 +385,9 @@ class BatchGroupsClient:
         Examples
         --------
         from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.batch_groups import (
+            CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit,
+        )
         from wise_sdk.generated.environment import WiseClientEnvironment
 
         client = WiseClient(
@@ -404,17 +400,13 @@ class BatchGroupsClient:
         client.batch_groups.create_payment_initiation(
             profile_id=12345678,
             batch_group_id="54a6bc09-cef9-49a8-9041-f1f0c654cd88",
-            type="DIRECT_DEBIT",
-            account_id=1,
+            request=CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit(
+                account_id=1,
+            ),
         )
         """
         _response = self._raw_client.create_payment_initiation(
-            profile_id=profile_id,
-            batch_group_id=batch_group_id,
-            type=type,
-            account_id=account_id,
-            reference=reference,
-            request_options=request_options,
+            profile_id=profile_id, batch_group_id=batch_group_id, request=request, request_options=request_options
         )
         return _response.data
 
@@ -846,15 +838,15 @@ class AsyncBatchGroupsClient:
         *,
         profile_id: int,
         batch_group_id: str,
-        type: CreatePaymentInitiationBatchGroupsRequestType,
-        account_id: int,
-        reference: typing.Optional[str] = OMIT,
+        request: CreatePaymentInitiationBatchGroupsRequestBody,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> PaymentInitiation:
         """
-        Funds all transfers in a batch group via direct debit. The batch group must be in the `COMPLETED` state.
+        Funds all transfers in a batch group. The batch group must be in the `COMPLETED` state.
 
-        To use this funding method, you must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        The `type` field determines the funding method and which fields are required:
+        - `DIRECT_DEBIT` — Funds the batch group via direct debit. You must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        - `PAYIN_SESSION` — Funds the batch group using the payin session associated with the batch group.
 
         {% admonition type="warning" name="SCA protected endpoint" %}
         This endpoint is SCA protected. SCA requirements apply to profiles registered outside of the following regions: US, AU, NZ, SG, CA, MY.
@@ -870,14 +862,7 @@ class AsyncBatchGroupsClient:
         batch_group_id : str
             The batch group ID.
 
-        type : CreatePaymentInitiationBatchGroupsRequestType
-            The method of payment to use.
-
-        account_id : int
-            Direct debit account ID. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate).
-
-        reference : typing.Optional[str]
-            Optional payment initiation reference. Maximum 10 characters. If not provided, a reference will be generated automatically.
+        request : CreatePaymentInitiationBatchGroupsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -892,6 +877,9 @@ class AsyncBatchGroupsClient:
         import asyncio
 
         from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.batch_groups import (
+            CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit,
+        )
         from wise_sdk.generated.environment import WiseClientEnvironment
 
         client = AsyncWiseClient(
@@ -907,20 +895,16 @@ class AsyncBatchGroupsClient:
             await client.batch_groups.create_payment_initiation(
                 profile_id=12345678,
                 batch_group_id="54a6bc09-cef9-49a8-9041-f1f0c654cd88",
-                type="DIRECT_DEBIT",
-                account_id=1,
+                request=CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit(
+                    account_id=1,
+                ),
             )
 
 
         asyncio.run(main())
         """
         _response = await self._raw_client.create_payment_initiation(
-            profile_id=profile_id,
-            batch_group_id=batch_group_id,
-            type=type,
-            account_id=account_id,
-            reference=reference,
-            request_options=request_options,
+            profile_id=profile_id, batch_group_id=batch_group_id, request=request, request_options=request_options
         )
         return _response.data
 

@@ -7,10 +7,18 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .create_beneficial_owners_request_body_item import CreateBeneficialOwnersRequestBodyItem
+    from .create_beneficial_owners_request_body_item_document_type import (
+        CreateBeneficialOwnersRequestBodyItemDocumentType,
+    )
     from .update_beneficial_owners_request_body_item import UpdateBeneficialOwnersRequestBodyItem
+    from .update_beneficial_owners_request_body_item_document_type import (
+        UpdateBeneficialOwnersRequestBodyItemDocumentType,
+    )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateBeneficialOwnersRequestBodyItem": ".create_beneficial_owners_request_body_item",
+    "CreateBeneficialOwnersRequestBodyItemDocumentType": ".create_beneficial_owners_request_body_item_document_type",
     "UpdateBeneficialOwnersRequestBodyItem": ".update_beneficial_owners_request_body_item",
+    "UpdateBeneficialOwnersRequestBodyItemDocumentType": ".update_beneficial_owners_request_body_item_document_type",
 }
 
 
@@ -35,4 +43,9 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["CreateBeneficialOwnersRequestBodyItem", "UpdateBeneficialOwnersRequestBodyItem"]
+__all__ = [
+    "CreateBeneficialOwnersRequestBodyItem",
+    "CreateBeneficialOwnersRequestBodyItemDocumentType",
+    "UpdateBeneficialOwnersRequestBodyItem",
+    "UpdateBeneficialOwnersRequestBodyItemDocumentType",
+]

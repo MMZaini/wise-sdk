@@ -7,7 +7,10 @@
 export interface ListTransfersRequest {
     /** User profile ID. If parameter is omitted, defaults to user's personal profile */
     profile?: number | bigint;
-    /** Comma separated list of one or more status codes to filter transfers. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for complete list of statuses */
+    /**
+     * Comma separated list of one or more status codes to filter transfers.
+     * See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for complete list of statuses.
+     */
     status?: string;
     /** Source currency code */
     sourceCurrency?: string;

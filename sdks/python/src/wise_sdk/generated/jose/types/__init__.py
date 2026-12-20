@@ -28,6 +28,8 @@ if typing.TYPE_CHECKING:
     from .get_response_public_keys_jose_response_scope import GetResponsePublicKeysJoseResponseScope
     from .get_test_jwe_jose_request_accept import GetTestJweJoseRequestAccept
     from .get_test_jwe_jose_request_x_tw_jose_method import GetTestJweJoseRequestXTwJoseMethod
+    from .get_test_jws_jwe_jose_request_accept import GetTestJwsJweJoseRequestAccept
+    from .get_test_jws_jwe_jose_request_x_tw_jose_method import GetTestJwsJweJoseRequestXTwJoseMethod
     from .post_test_jwe_jose_request_accept import PostTestJweJoseRequestAccept
     from .post_test_jwe_jose_request_x_tw_jose_method import PostTestJweJoseRequestXTwJoseMethod
     from .test_direct_encryption_jose_request_accept import TestDirectEncryptionJoseRequestAccept
@@ -52,6 +54,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetResponsePublicKeysJoseResponseScope": ".get_response_public_keys_jose_response_scope",
     "GetTestJweJoseRequestAccept": ".get_test_jwe_jose_request_accept",
     "GetTestJweJoseRequestXTwJoseMethod": ".get_test_jwe_jose_request_x_tw_jose_method",
+    "GetTestJwsJweJoseRequestAccept": ".get_test_jws_jwe_jose_request_accept",
+    "GetTestJwsJweJoseRequestXTwJoseMethod": ".get_test_jws_jwe_jose_request_x_tw_jose_method",
     "PostTestJweJoseRequestAccept": ".post_test_jwe_jose_request_accept",
     "PostTestJweJoseRequestXTwJoseMethod": ".post_test_jwe_jose_request_x_tw_jose_method",
     "TestDirectEncryptionJoseRequestAccept": ".test_direct_encryption_jose_request_accept",
@@ -100,6 +104,8 @@ __all__ = [
     "GetResponsePublicKeysJoseResponseScope",
     "GetTestJweJoseRequestAccept",
     "GetTestJweJoseRequestXTwJoseMethod",
+    "GetTestJwsJweJoseRequestAccept",
+    "GetTestJwsJweJoseRequestXTwJoseMethod",
     "PostTestJweJoseRequestAccept",
     "PostTestJweJoseRequestXTwJoseMethod",
     "TestDirectEncryptionJoseRequestAccept",

@@ -7,7 +7,8 @@
  * **Validation Rules:**
  * - `relatedToLocation`, `paymentExplanation`, and `location` are REQUIRED
  * - `businessWebsite` is optional
- * - All required fields must be non-blank strings
+ * - `relatedToLocation` must be one of `YES`, `NO`, or `NOT_SURE`
+ * - All other required fields must be non-blank strings
  */
 export interface SubmissionRecipientLocation {
     other: SubmissionRecipientLocation.Other;
@@ -15,13 +16,23 @@ export interface SubmissionRecipientLocation {
 
 export namespace SubmissionRecipientLocation {
     export interface Other {
-        /** Explanation of how the recipient is related to the flagged location. */
-        relatedToLocation: string;
+        /** Whether the recipient is related to the flagged location. */
+        relatedToLocation: Other.RelatedToLocation;
         /** Explanation of the purpose of the payment. */
         paymentExplanation: string;
         /** The specific location being addressed. */
         location: string;
         /** Website of the recipient's business (optional). */
         businessWebsite?: string | undefined;
+    }
+
+    export namespace Other {
+        /** Whether the recipient is related to the flagged location. */
+        export const RelatedToLocation = {
+            Yes: "YES",
+            No: "NO",
+            NotSure: "NOT_SURE",
+        } as const;
+        export type RelatedToLocation = (typeof RelatedToLocation)[keyof typeof RelatedToLocation];
     }
 }

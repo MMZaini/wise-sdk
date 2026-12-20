@@ -10,9 +10,49 @@ from .v40020data_resource import V40020DataResource
 
 class V40020Data(UniversalBaseModel):
     resource: typing.Optional[V40020DataResource] = None
+    amount: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Transaction amount
+    """
+
+    balance_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    ID of the balance credited or debited.
+    """
+
+    channel_name: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Transfer category
+    """
+
+    currency: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Currency code
+    """
+
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp when the event occurred.
+    When the transaction occurred.
+    """
+
+    post_transaction_balance_amount: typing.Optional[float] = pydantic.Field(default=None)
+    """
+    Available balance after current transaction.
+    """
+
+    step_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Unique identifier for tracking sequence of transaction events.
+    """
+
+    transaction_type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Either credit or debit
+    """
+
+    transfer_reference: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    ID of the transfer.
     """
 
     if IS_PYDANTIC_V2:

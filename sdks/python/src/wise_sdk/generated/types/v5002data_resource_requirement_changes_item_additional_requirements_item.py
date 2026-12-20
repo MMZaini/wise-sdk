@@ -38,12 +38,27 @@ class V5002DataResourceRequirementChangesItemAdditionalRequirementsItem(Universa
         FieldMetadata(alias="prevState"),
         pydantic.Field(
             alias="prevState",
-            description="*Not provided when additional requirement is new.*\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.",
+            description="*Not provided when additional requirement is new.*\n\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.",
         ),
     ] = None
     """
     *Not provided when additional requirement is new.*
+
     The previous [state](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/state) of the additional requirement that has changed.
+    """
+
+    new_description: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="newDescription"),
+        pydantic.Field(
+            alias="newDescription",
+            description="*Only provided when the description of an existing additional requirement has changed, for example when a Wise agent edits the question of an additional requirement with the `CUSTOM_QUESTION` `errorCode`.*\n\nThe new [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description) of the additional requirement, appearing as the `description` of the additional requirement's reason.",
+        ),
+    ] = None
+    """
+    *Only provided when the description of an existing additional requirement has changed, for example when a Wise agent edits the question of an additional requirement with the `CUSTOM_QUESTION` `errorCode`.*
+
+    The new [description](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements/reasons/description) of the additional requirement, appearing as the `description` of the additional requirement's reason.
     """
 
     if IS_PYDANTIC_V2:

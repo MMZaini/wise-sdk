@@ -6,19 +6,19 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .submission_recipient_location_other_related_to_location import SubmissionRecipientLocationOtherRelatedToLocation
 
 
 class SubmissionRecipientLocationOther(UniversalBaseModel):
     related_to_location: typing_extensions.Annotated[
-        str,
+        SubmissionRecipientLocationOtherRelatedToLocation,
         FieldMetadata(alias="relatedToLocation"),
         pydantic.Field(
-            alias="relatedToLocation",
-            description="Explanation of how the recipient is related to the flagged location.",
+            alias="relatedToLocation", description="Whether the recipient is related to the flagged location."
         ),
     ]
     """
-    Explanation of how the recipient is related to the flagged location.
+    Whether the recipient is related to the flagged location.
     """
 
     payment_explanation: typing_extensions.Annotated[

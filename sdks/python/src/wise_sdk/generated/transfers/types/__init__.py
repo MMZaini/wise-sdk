@@ -6,21 +6,39 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .cancel_transfers_response import CancelTransfersResponse
+    from .cancel_transfers_response import (
+        CancelTransfersResponse,
+        CancelTransfersResponse_Standard,
+        CancelTransfersResponse_ThirdParty,
+    )
     from .create_transfers_request_details import CreateTransfersRequestDetails
     from .get_payout_info_transfers_response import GetPayoutInfoTransfersResponse
-    from .get_transfers_response import GetTransfersResponse
-    from .list_transfers_response_item import ListTransfersResponseItem
+    from .get_transfers_response import (
+        GetTransfersResponse,
+        GetTransfersResponse_Standard,
+        GetTransfersResponse_ThirdParty,
+    )
+    from .list_transfers_response_item import (
+        ListTransfersResponseItem,
+        ListTransfersResponseItem_Standard,
+        ListTransfersResponseItem_ThirdParty,
+    )
     from .validate_requirements_transfers_request_details import ValidateRequirementsTransfersRequestDetails
     from .validate_requirements_transfers_request_originator_legal_entity_type import (
         ValidateRequirementsTransfersRequestOriginatorLegalEntityType,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CancelTransfersResponse": ".cancel_transfers_response",
+    "CancelTransfersResponse_Standard": ".cancel_transfers_response",
+    "CancelTransfersResponse_ThirdParty": ".cancel_transfers_response",
     "CreateTransfersRequestDetails": ".create_transfers_request_details",
     "GetPayoutInfoTransfersResponse": ".get_payout_info_transfers_response",
     "GetTransfersResponse": ".get_transfers_response",
+    "GetTransfersResponse_Standard": ".get_transfers_response",
+    "GetTransfersResponse_ThirdParty": ".get_transfers_response",
     "ListTransfersResponseItem": ".list_transfers_response_item",
+    "ListTransfersResponseItem_Standard": ".list_transfers_response_item",
+    "ListTransfersResponseItem_ThirdParty": ".list_transfers_response_item",
     "ValidateRequirementsTransfersRequestDetails": ".validate_requirements_transfers_request_details",
     "ValidateRequirementsTransfersRequestOriginatorLegalEntityType": ".validate_requirements_transfers_request_originator_legal_entity_type",
 }
@@ -49,10 +67,16 @@ def __dir__():
 
 __all__ = [
     "CancelTransfersResponse",
+    "CancelTransfersResponse_Standard",
+    "CancelTransfersResponse_ThirdParty",
     "CreateTransfersRequestDetails",
     "GetPayoutInfoTransfersResponse",
     "GetTransfersResponse",
+    "GetTransfersResponse_Standard",
+    "GetTransfersResponse_ThirdParty",
     "ListTransfersResponseItem",
+    "ListTransfersResponseItem_Standard",
+    "ListTransfersResponseItem_ThirdParty",
     "ValidateRequirementsTransfersRequestDetails",
     "ValidateRequirementsTransfersRequestOriginatorLegalEntityType",
 ]

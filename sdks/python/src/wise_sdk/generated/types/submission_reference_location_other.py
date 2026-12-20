@@ -6,19 +6,19 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .submission_reference_location_other_related_to_location import SubmissionReferenceLocationOtherRelatedToLocation
 
 
 class SubmissionReferenceLocationOther(UniversalBaseModel):
     related_to_location: typing_extensions.Annotated[
-        str,
+        SubmissionReferenceLocationOtherRelatedToLocation,
         FieldMetadata(alias="relatedToLocation"),
         pydantic.Field(
-            alias="relatedToLocation",
-            description="Explanation of how the reference is related to the flagged location.",
+            alias="relatedToLocation", description="Whether the payment reference is related to the flagged location."
         ),
     ]
     """
-    Explanation of how the reference is related to the flagged location.
+    Whether the payment reference is related to the flagged location.
     """
 
     payment_explanation: typing_extensions.Annotated[
@@ -35,16 +35,16 @@ class SubmissionReferenceLocationOther(UniversalBaseModel):
     The specific location being addressed.
     """
 
-    reference_description: typing_extensions.Annotated[
+    reference_explanation: typing_extensions.Annotated[
         str,
-        FieldMetadata(alias="referenceDescription"),
+        FieldMetadata(alias="referenceExplanation"),
         pydantic.Field(
-            alias="referenceDescription",
-            description="Description of the payment reference that triggered the location hit.",
+            alias="referenceExplanation",
+            description="Explanation of the payment reference that triggered the location hit.",
         ),
     ]
     """
-    Description of the payment reference that triggered the location hit.
+    Explanation of the payment reference that triggered the location hit.
     """
 
     if IS_PYDANTIC_V2:

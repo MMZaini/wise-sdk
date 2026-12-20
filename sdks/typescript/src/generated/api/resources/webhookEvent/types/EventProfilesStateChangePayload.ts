@@ -3,11 +3,16 @@
 import type * as Wise from "../../../index.js";
 
 export type EventProfilesStateChangePayload =
+    | Wise.EventProfilesStateChangePayload._410
     | Wise.EventProfilesStateChangePayload._400
     | Wise.EventProfilesStateChangePayload._200;
 
 export namespace EventProfilesStateChangePayload {
-    export interface _400 extends Wise.V40015 {
+    export interface _410 extends Wise.V4102 {
+        schema_version: "4.1.0";
+    }
+
+    export interface _400 extends Wise.V40016 {
         schema_version: "4.0.0";
     }
 

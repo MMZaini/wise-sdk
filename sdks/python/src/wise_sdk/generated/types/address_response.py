@@ -28,11 +28,11 @@ class AddressResponse(UniversalBaseModel):
         FieldMetadata(alias="stateCode"),
         pydantic.Field(
             alias="stateCode",
-            description="Payment originator address state code. Required if address country code in (US, CA, BR, AU)",
+            description="Payment originator address state code. Applicable when address country code is US, CA, BR, or AU.",
         ),
     ] = None
     """
-    Payment originator address state code. Required if address country code in (US, CA, BR, AU)
+    Payment originator address state code. Applicable when address country code is US, CA, BR, or AU.
     """
 
     country_code: typing_extensions.Annotated[

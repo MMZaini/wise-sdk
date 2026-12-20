@@ -121,10 +121,7 @@ export class RecipientsClient {
                 case 403:
                     throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -138,7 +135,7 @@ export class RecipientsClient {
     }
 
     /**
-     * Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment.
+     * Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment. The `id` returned in the response is used as the `targetAccount` value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.
      *
      * Recipient data includes:
      * - The personal details of an individual or basic information about a business.
@@ -164,7 +161,7 @@ export class RecipientsClient {
      *
      * #### Address details
      *
-     * Recipient address data is required only if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**.
+     * Recipient address data is required in the `details.address` object if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**. If target currency is **CHF**, city and country are always required, and the other address fields are optional unless the source currency is **USD or AUD**.
      *
      * Address fields can include:
      * - Country
@@ -172,13 +169,6 @@ export class RecipientsClient {
      * - City
      * - Address line
      * - Zip code
-     *
-     * #### accountHolderName rules
-     *
-     * - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
-     * - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
-     * - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\s]`.
-     *
      *
      * #### Creating a refund recipient account
      *
@@ -307,10 +297,7 @@ export class RecipientsClient {
                 case 401:
                     throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -386,10 +373,7 @@ export class RecipientsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -467,10 +451,7 @@ export class RecipientsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -595,10 +576,7 @@ export class RecipientsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -688,10 +666,7 @@ export class RecipientsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -719,7 +694,7 @@ export class RecipientsClient {
      * This operation is optional, but useful to identify potential issues before transfer creation.
      *
      * {% admonition type="info" %}
-     * The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipient-verification). If absent, only standard validations apply.
+     * The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipients/recipient-verification). If absent, only standard validations apply.
      * {% /admonition %}
      *
      * @param {Wise.CheckCompatibilityRecipientsRequest} request
@@ -782,10 +757,7 @@ export class RecipientsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -877,10 +849,7 @@ export class RecipientsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

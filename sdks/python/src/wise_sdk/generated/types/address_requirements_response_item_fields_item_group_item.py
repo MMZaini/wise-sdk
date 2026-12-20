@@ -9,6 +9,9 @@ from ..core.serialization import FieldMetadata
 from .address_requirements_response_item_fields_item_group_item_type import (
     AddressRequirementsResponseItemFieldsItemGroupItemType,
 )
+from .address_requirements_response_item_fields_item_group_item_validation_async import (
+    AddressRequirementsResponseItemFieldsItemGroupItemValidationAsync,
+)
 from .address_requirements_response_item_fields_item_group_item_values_allowed_item import (
     AddressRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem,
 )
@@ -84,15 +87,14 @@ class AddressRequirementsResponseItemFieldsItemGroupItem(UniversalBaseModel):
     """
 
     validation_async: typing_extensions.Annotated[
-        typing.Optional[str],
+        typing.Optional[AddressRequirementsResponseItemFieldsItemGroupItemValidationAsync],
         FieldMetadata(alias="validationAsync"),
         pydantic.Field(
-            alias="validationAsync",
-            description="Deprecated. This validation will instead be performed when submitting the request.",
+            alias="validationAsync", description="Deprecated. This validation is performed when submitting the request."
         ),
     ] = None
     """
-    Deprecated. This validation will instead be performed when submitting the request.
+    Deprecated. This validation is performed when submitting the request.
     """
 
     values_allowed: typing_extensions.Annotated[

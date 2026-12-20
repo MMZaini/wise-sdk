@@ -34,11 +34,12 @@ class V5002DataResourceRequirementChangesItem(UniversalBaseModel):
         FieldMetadata(alias="prevState"),
         pydantic.Field(
             alias="prevState",
-            description="*Not provided when requirement is new.*\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to `newState`.",
+            description="*Not provided when requirement is new.*\n\nThe previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to `newState`.",
         ),
     ] = None
     """
     *Not provided when requirement is new.*
+
     The previous [state](/api-reference/kyc-review/kyc-requirement#path=state) of the requirement that has changed. In case only an [additional requirement](/api-reference/kyc-review/kyc-requirement#path=additionalRequirements) has changed, this state can be equal to `newState`.
     """
 

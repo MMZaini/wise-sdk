@@ -14,6 +14,7 @@ export namespace CreateOrdersResponse {
     export const Status = {
         PendingUser: "PENDING_USER",
         PendingTw: "PENDING_TW",
+        RequirementsFulfilled: "REQUIREMENTS_FULFILLED",
         Done: "DONE",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
@@ -21,24 +22,54 @@ export namespace CreateOrdersResponse {
 
     export namespace Requirements {
         export interface Item {
-            /** Requirement type. */
+            /**
+             * Requirement type.
+             *
+             * The most common requirements types:
+             * - `VERIFICATION`: The user needs to be fully verified before account details can be issued.
+             * - `TOP_UP`: A fee will be charged and must be paid through wise.com before account details can be issued.
+             */
             type?: Item.Type | undefined;
-            /** Requirement status. */
+            /**
+             * Requirement status.
+             *
+             * The following values indicate pending actions:
+             * - `PENDING_USER`: The requirement has some pending action from the user.
+             * - `PENDING_TW`: The requirement has some pending action from Wise.
+             */
             status?: Item.Status | undefined;
         }
 
         export namespace Item {
-            /** Requirement type. */
+            /**
+             * Requirement type.
+             *
+             * The most common requirements types:
+             * - `VERIFICATION`: The user needs to be fully verified before account details can be issued.
+             * - `TOP_UP`: A fee will be charged and must be paid through wise.com before account details can be issued.
+             */
             export const Type = {
                 Verification: "VERIFICATION",
                 TopUp: "TOP_UP",
+                Fee: "FEE",
+                PartnerApproval: "PARTNER_APPROVAL",
+                TermsAcceptance: "TERMS_ACCEPTANCE",
             } as const;
             export type Type = (typeof Type)[keyof typeof Type];
-            /** Requirement status. */
+            /**
+             * Requirement status.
+             *
+             * The following values indicate pending actions:
+             * - `PENDING_USER`: The requirement has some pending action from the user.
+             * - `PENDING_TW`: The requirement has some pending action from Wise.
+             */
             export const Status = {
                 PendingUser: "PENDING_USER",
                 PendingTw: "PENDING_TW",
                 Done: "DONE",
+                Failed: "FAILED",
+                Refunded: "REFUNDED",
+                Waived: "WAIVED",
             } as const;
             export type Status = (typeof Status)[keyof typeof Status];
         }

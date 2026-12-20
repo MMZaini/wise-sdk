@@ -92,10 +92,7 @@ export class KycReviewsClient {
                 case 401:
                     throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -115,6 +112,10 @@ export class KycReviewsClient {
 
     /**
      * Creates a KYC Review for a specific customer action.
+     *
+     * {% admonition type="info" %}
+     * A profile can have at most one `PROACTIVE_SEND_MONEY` KYC Review. A quote can have at most one `QUOTE` KYC Review. If a review already exists for the profile or quote, this endpoint returns the existing review instead of creating a new one.
+     * {% /admonition %}
      *
      * @param {Wise.CreateKycReviewsRequest} request
      * @param {KycReviewsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -185,10 +186,7 @@ export class KycReviewsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -272,10 +270,7 @@ export class KycReviewsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -370,10 +365,7 @@ export class KycReviewsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -392,14 +384,49 @@ export class KycReviewsClient {
     }
 
     /**
-     * Submit a KYC requirement for a KYC Review.
+     * Submit a KYC requirement for a KYC Review. Select the requirement type you're submitting to see its request body, request sample and errors.
      *
-     * - A KYC requirement can only be submitted if the KYC Review status is `WAITING_CUSTOMER_INPUT` or `PASSED_WITH_REQUIREMENTS`.
-     * - A KYC requirement should only be submitted if its `state` is `NOT_PROVIDED` and `apiCollectionSupported` is `true`.
+     * {% requirement-type-select options=[
+     *   "ACCOUNT_INTENT",
+     *   "ACCOUNT_PURPOSE",
+     *   "ANNUAL_VOLUME",
+     *   "BUSINESS_ANNUAL_INCOME",
+     *   "BUSINESS_AUTHORISATION_ID",
+     *   "BUSINESS_AUTHORISATION_LETTER",
+     *   "BUSINESS_CONTROLLING_PERSON",
+     *   "BUSINESS_DIRECTORS_CHECK",
+     *   "BUSINESS_INCOME_CLASSIFICATION",
+     *   "BUSINESS_INCORPORATION_DATE",
+     *   "BUSINESS_MONTHLY_VOLUME",
+     *   "BUSINESS_OWNERSHIP_ATTESTATION",
+     *   "BUSINESS_REGISTRATION_DOCS",
+     *   "BUSINESS_SHAREHOLDER_CONTACT_DETAILS",
+     *   "BUSINESS_SHAREHOLDERS_CHECK",
+     *   "BUSINESS_SOURCE_OF_WEALTH",
+     *   "BUSINESS_SOURCE_OF_WEALTH_INFO",
+     *   "BUSINESS_SOURCE_OF_WEALTH_PROOF",
+     *   "BUSINESS_ULTIMATE_BENEFICIAL_OWNER_ID",
+     *   "BUSINESS_USE_CASE",
+     *   "ID_DOCUMENT",
+     *   "INCOME",
+     *   "INDIA_TRANSFER_PURPOSE",
+     *   "JPN_BUSINESS_CERT",
+     *   "JPN_PERSONAL_MYNUMBER",
+     *   "LEGAL_ENTITY_SHAREHOLDER",
+     *   "PERSONAL_PROOF_OF_ADDRESS",
+     *   "PROOF_OF_TRADING_ADDRESS",
+     *   "SOURCE_OF_FUNDS",
+     *   "SOURCE_OF_WEALTH",
+     *   "SOURCE_OF_WEALTH_INFO",
+     *   "SOURCE_OF_WEALTH_PROOF",
+     *   "SSN_DECLARATION",
+     *   "TAX_RESIDENCY",
+     *   "USE_CASE_COUNTRIES"
+     * ] /%}
      *
-     * See the [KYC requirement types](/guides/product/kyc/wise-kyc/kyc-requirement-types) guide for the full list of supported requirement types, submission data structures, and accepted values.
+     * To find out which requirements you can submit, and for an overview of all requirement types, see the [KYC requirement types](/guides/product/account-setup/customer-onboarding/kyc-requirement-types) guide.
      *
-     * @param {Wise.SubmitRequirementKycReviewsRequest} request
+     * @param {Wise.RequestBody} request
      * @param {KycReviewsClient.RequestOptions} requestOptions - Request-specific configuration.
      *
      * @throws {@link Wise.BadRequestError}
@@ -413,29 +440,21 @@ export class KycReviewsClient {
      *     import { createReadStream } from "fs";
      *     await client.kycReviews.submitRequirement({
      *         profileId: BigInt("1000000"),
-     *         requirementKey: "ACCOUNT_INTENT",
-     *         submissionData: "submissionData"
+     *         requirementKey: "ACCOUNT_INTENT"
      *     })
      */
     public submitRequirement(
-        request: Wise.SubmitRequirementKycReviewsRequest,
+        request: Wise.RequestBody,
         requestOptions?: KycReviewsClient.RequestOptions,
     ): core.HttpResponsePromise<void> {
         return core.HttpResponsePromise.fromPromise(this.__submitRequirement(request, requestOptions));
     }
 
     private async __submitRequirement(
-        request: Wise.SubmitRequirementKycReviewsRequest,
+        request: Wise.RequestBody,
         requestOptions?: KycReviewsClient.RequestOptions,
     ): Promise<core.WithRawResponse<void>> {
         const _body = await core.newFormData();
-        _body.append("submissionData", request.submissionData);
-        if (request.files != null) {
-            for (const _file of request.files) {
-                await _body.appendFile("files", _file);
-            }
-        }
-
         const _maybeEncodedRequest = await _body.getRequest();
         const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
         const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
@@ -479,10 +498,7 @@ export class KycReviewsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

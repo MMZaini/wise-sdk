@@ -2,11 +2,13 @@
 
 export interface Address3 {
     /** Address line: street, house, apartment. */
-    addressLine?: string | undefined;
+    addressFirstLine?: string | undefined;
     /** City name. */
     city?: string | undefined;
     /** Postal code. */
     postalCode?: string | undefined;
+    /** State code. */
+    stateCode?: string | undefined;
     /** Country code (ISO 3166-1 alpha-2). */
     country?: string | undefined;
 }

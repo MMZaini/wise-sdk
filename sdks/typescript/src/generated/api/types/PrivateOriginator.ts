@@ -3,16 +3,29 @@
 import type * as Wise from "../index.js";
 
 export interface PrivateOriginator {
-    /** Unique customer ID in your system. This allows us to uniquely identify each originator */
+    /** Unique customer ID in your system. This allows Wise to identify each originator for compliance purposes. All transfers sent by the same originator must use the same `originator.reference` value. */
     reference: string;
-    /** Data block to capture the originator name details */
+    /**
+     * Data block to capture the originator name details.
+     *
+     * For `PRIVATE` entities, include both `givenName` and `familyName` (`middleNames` optional). If a `PRIVATE` originator has a one-word name (mononym), send it as `givenName` and leave `familyName` empty. Do not repeat the name or use placeholder values.
+     *
+     * If you expect other special cases, such as joint account names, consult your Wise implementation team.
+     */
     name: Wise.Name;
     /** Payment originator date of birth */
     dateOfBirth: string;
     /** Payment originator nationality. Required for certain routes (e.g. to UGX) */
     nationality?: string | undefined;
-    /** Payment originator account number */
+    /**
+     * Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:
+     * - The originator account IBAN
+     * - If IBAN is not available, BBAN, or
+     * - If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)
+     *
+     * If payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.
+     */
     accountDetails?: string | undefined;
     /** Payment originator address */
-    address: Wise.Address4;
+    address: Wise.Address5;
 }

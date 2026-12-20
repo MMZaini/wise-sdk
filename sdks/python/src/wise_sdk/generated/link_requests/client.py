@@ -5,6 +5,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawLinkRequestsClient, RawLinkRequestsClient
+from .types.create_dispute_link_requests_response import CreateDisputeLinkRequestsResponse
 from .types.create_kyc_review_link_requests_response import CreateKycReviewLinkRequestsResponse
 from .types.create_payment_instrument_link_requests_request_method import (
     CreatePaymentInstrumentLinkRequestsRequestMethod,
@@ -32,6 +33,73 @@ class LinkRequestsClient:
         """
         return self._raw_client
 
+    def create_dispute(
+        self,
+        *,
+        profile_id: int,
+        redirect_url: str,
+        transaction_id: int,
+        email: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateDisputeLinkRequestsResponse:
+        """
+        Returns a link that allows a user to complete a dispute creation flow via either a redirect or embedded iframe/webview.
+
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        Parameters
+        ----------
+        profile_id : int
+            The profile ID.
+
+        redirect_url : str
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and disputed transaction IDs.
+
+            For more information, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        transaction_id : int
+            The ID of the card transaction to dispute. It must belong to the given profile.
+
+        email : str
+            The end user's email address, to receive dispute updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateDisputeLinkRequestsResponse
+            Embedded link request created.
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.link_requests.create_dispute(
+            profile_id=1000000,
+            redirect_url="https://example.com/return",
+            transaction_id=625327,
+            email="user@example.com",
+        )
+        """
+        _response = self._raw_client.create_dispute(
+            profile_id=profile_id,
+            redirect_url=redirect_url,
+            transaction_id=transaction_id,
+            email=email,
+            request_options=request_options,
+        )
+        return _response.data
+
     def create_recipient(
         self,
         *,
@@ -43,7 +111,7 @@ class LinkRequestsClient:
         """
         Returns a link that allows a user to complete a recipient creation flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         Parameters
         ----------
@@ -51,10 +119,10 @@ class LinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created recipient ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created recipient ID.
 
-            View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) for more information.
+            For more information, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         target_currency : typing.Optional[str]
             Optional target currency used to start recipient requirements for a specific currency.
@@ -104,7 +172,7 @@ class LinkRequestsClient:
         """
         Returns a link that allows a user to complete a payment instrument flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         Parameters
         ----------
@@ -112,10 +180,10 @@ class LinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created payment instrument ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created payment instrument ID.
 
-            View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) for more information.
+            For more information, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         method : CreatePaymentInstrumentLinkRequestsRequestMethod
             The method the payment instrument is created for.
@@ -162,7 +230,7 @@ class LinkRequestsClient:
         """
         Returns a link that allows a user to complete a KYC review flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         Parameters
         ----------
@@ -170,10 +238,10 @@ class LinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and completed KYC review ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and completed KYC review ID.
 
-            View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) for more information.
+            For more information, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         kyc_review_id : str
             The UUID for the KYC review to be completed.
@@ -218,7 +286,7 @@ class LinkRequestsClient:
         """
         Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.
 
-        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
 
         Parameters
         ----------
@@ -270,6 +338,81 @@ class AsyncLinkRequestsClient:
         """
         return self._raw_client
 
+    async def create_dispute(
+        self,
+        *,
+        profile_id: int,
+        redirect_url: str,
+        transaction_id: int,
+        email: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> CreateDisputeLinkRequestsResponse:
+        """
+        Returns a link that allows a user to complete a dispute creation flow via either a redirect or embedded iframe/webview.
+
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        Parameters
+        ----------
+        profile_id : int
+            The profile ID.
+
+        redirect_url : str
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and disputed transaction IDs.
+
+            For more information, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        transaction_id : int
+            The ID of the card transaction to dispute. It must belong to the given profile.
+
+        email : str
+            The end user's email address, to receive dispute updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CreateDisputeLinkRequestsResponse
+            Embedded link request created.
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.link_requests.create_dispute(
+                profile_id=1000000,
+                redirect_url="https://example.com/return",
+                transaction_id=625327,
+                email="user@example.com",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_dispute(
+            profile_id=profile_id,
+            redirect_url=redirect_url,
+            transaction_id=transaction_id,
+            email=email,
+            request_options=request_options,
+        )
+        return _response.data
+
     async def create_recipient(
         self,
         *,
@@ -281,7 +424,7 @@ class AsyncLinkRequestsClient:
         """
         Returns a link that allows a user to complete a recipient creation flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         Parameters
         ----------
@@ -289,10 +432,10 @@ class AsyncLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created recipient ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created recipient ID.
 
-            View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) for more information.
+            For more information, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         target_currency : typing.Optional[str]
             Optional target currency used to start recipient requirements for a specific currency.
@@ -350,7 +493,7 @@ class AsyncLinkRequestsClient:
         """
         Returns a link that allows a user to complete a payment instrument flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         Parameters
         ----------
@@ -358,10 +501,10 @@ class AsyncLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created payment instrument ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created payment instrument ID.
 
-            View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) for more information.
+            For more information, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         method : CreatePaymentInstrumentLinkRequestsRequestMethod
             The method the payment instrument is created for.
@@ -416,7 +559,7 @@ class AsyncLinkRequestsClient:
         """
         Returns a link that allows a user to complete a KYC review flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         Parameters
         ----------
@@ -424,10 +567,10 @@ class AsyncLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and completed KYC review ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and completed KYC review ID.
 
-            View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) for more information.
+            For more information, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         kyc_review_id : str
             The UUID for the KYC review to be completed.
@@ -480,7 +623,7 @@ class AsyncLinkRequestsClient:
         """
         Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.
 
-        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
 
         Parameters
         ----------

@@ -13,26 +13,26 @@ export interface V40015 {
 export namespace V40015 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /**
-         * The current state of the profile. Possible values:
-         * - `ACTIVE` - The profile is active.
-         * - `WITHDRAW_ONLY` - The profile has 90 calendar days to remove their money from their balance before Wise fully deactivates their account. This can be done through sending from their balance to themselves and others or spending with their card. They cannot receive money to their balances and fund transfers from external bank accounts. They can still order new cards, convert between balances, open and close balances, and download balance statements. After 90 calendar days, the profile will move into a `DEACTIVATED` state.
-         * - `VIEW_ONLY` - The profile can access and view balances and account activities such as transfer history and balance statements. However, they can no longer perform actions such as moving money with Wise in any way. All transfers sent to the account after it is set to `VIEW_ONLY` mode will also bounce back to the sender. Cards will also be suspended.
-         * - `DEACTIVATED` - The profile's account is deactivated and no actions can be performed on the account. The end-user tokens will be revoked and you will receive a `401 Unauthorized` response for API calls.
-         */
-        current_state?: string | undefined;
-        /** When the profile state change occurred. */
-        occurred_at?: string | undefined;
-        /** Whether the state change was requested by the customer. Not applicable for `current_state` in `ACTIVE`. */
-        requested_by_customer?: boolean | undefined;
+        overdraft?: Data.Overdraft | undefined;
     }
 
     export namespace Data {
         export interface Resource {
+            /** Profile resource type (always `profile`). */
+            type?: string | undefined;
             /** ID of the profile. */
             id?: (number | bigint) | undefined;
-            /** Resource type (always `profile`). */
-            type?: string | undefined;
+        }
+
+        export interface Overdraft {
+            /** Overdraft limit used */
+            used?: number | undefined;
+            /** Overdraft limit approved */
+            limit?: number | undefined;
+            /** Currency in which the amounts are expressed in */
+            profile_limit_currency?: string | undefined;
+            /** Percentage of overdraft limit used */
+            limit_usage_percentage?: number | undefined;
         }
     }
 }

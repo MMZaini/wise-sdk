@@ -19,7 +19,7 @@ export namespace V20017 {
         export interface Resource {
             /** ID of the KYC Review. */
             id?: string | undefined;
-            /** Status of the KYC Review. See [KYC Review Status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values. */
+            /** Status of the KYC Review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values. */
             state?: string | undefined;
             /** ID of the profile KYC Review belongs to. */
             profileId?: (number | bigint) | undefined;

@@ -5,54 +5,33 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40019data_current_state import V40019DataCurrentState
+from .v40019data_deactivation_type import V40019DataDeactivationType
+from .v40019data_previous_state import V40019DataPreviousState
 from .v40019data_resource import V40019DataResource
 
 
 class V40019Data(UniversalBaseModel):
     resource: typing.Optional[V40019DataResource] = None
-    amount: typing.Optional[float] = pydantic.Field(default=None)
+    previous_state: typing.Optional[V40019DataPreviousState] = None
+    current_state: typing.Optional[V40019DataCurrentState] = pydantic.Field(default=None)
     """
-    Transaction amount
-    """
-
-    balance_id: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    ID of the balance credited or debited.
+    The current state of the user.
     """
 
-    channel_name: typing.Optional[str] = pydantic.Field(default=None)
+    deactivation_type: typing.Optional[V40019DataDeactivationType] = pydantic.Field(default=None)
     """
-    Transfer category
+    If the type is `ACCOUNT_SUSPENSION`, it is possible to appeal the deactivation by contacting Wise.
     """
 
-    currency: typing.Optional[str] = pydantic.Field(default=None)
+    deactivation_reason: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Currency code
+    The reason for deactivation.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the transaction occurred.
-    """
-
-    post_transaction_balance_amount: typing.Optional[float] = pydantic.Field(default=None)
-    """
-    Available balance after current transaction.
-    """
-
-    step_id: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    Unique identifier for tracking sequence of transaction events.
-    """
-
-    transaction_type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Either credit or debit
-    """
-
-    transfer_reference: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    ID of the transfer.
+    When the user state change occurred.
     """
 
     if IS_PYDANTIC_V2:

@@ -5,10 +5,12 @@ export { ChangeSanctionCaseStateSimulationsRequest } from "./ChangeSanctionCaseS
 export type { ChangeTransferStateSimulationsRequest } from "./ChangeTransferStateSimulationsRequest.js";
 export type { ClearCardTransactionSimulationsRequest } from "./ClearCardTransactionSimulationsRequest.js";
 export type { CreateCardTransactionsSimulationsRequest } from "./CreateCardTransactionsSimulationsRequest.js";
+export { DeliveryUpdateRequest } from "./DeliveryUpdateRequest.js";
 export type { FailTransferPayoutSimulationsRequest } from "./FailTransferPayoutSimulationsRequest.js";
 export type { ListKycRequirementsSimulationsRequest } from "./ListKycRequirementsSimulationsRequest.js";
 export { ProduceCardSimulationsRequest } from "./ProduceCardSimulationsRequest.js";
 export type { ReverseCardTransactionSimulationsRequest } from "./ReverseCardTransactionSimulationsRequest.js";
+export type { SimulateSettlementAllocationsFundsRequestContent } from "./SimulateSettlementAllocationsFundsRequestContent.js";
 export type { SubmitKycRequirementsSimulationsRequest } from "./SubmitKycRequirementsSimulationsRequest.js";
 export type { SwiftInRequest } from "./SwiftInRequest.js";
 export { TopUpBalanceSimulationsRequest } from "./TopUpBalanceSimulationsRequest.js";

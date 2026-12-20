@@ -54,7 +54,7 @@ export interface BankTransactionImportRequest {
     /** Beneficiary name - defaults to account holder name. */
     beneficiaryName?: string;
     /** Sender address. */
-    senderAddress?: Wise.Address2;
+    senderAddress?: Wise.Address3;
     /** Beneficiary address. */
-    beneficiaryAddress?: Wise.Address2;
+    beneficiaryAddress?: Wise.Address3;
 }

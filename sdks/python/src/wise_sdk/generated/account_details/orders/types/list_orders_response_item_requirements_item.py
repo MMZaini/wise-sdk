@@ -17,6 +17,10 @@ class ListOrdersResponseItemRequirementsItem(UniversalBaseModel):
     status: typing.Optional[ListOrdersResponseItemRequirementsItemStatus] = pydantic.Field(default=None)
     """
     Requirement status.
+
+    The following values indicate pending actions:
+    - `PENDING_USER`: The requirement has some pending action from the user.
+    - `PENDING_TW`: The requirement has some pending action from Wise.
     """
 
     if IS_PYDANTIC_V2:

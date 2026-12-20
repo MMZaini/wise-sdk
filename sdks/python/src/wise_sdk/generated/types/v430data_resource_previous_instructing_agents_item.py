@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .address5 import Address5
+from .address6 import Address6
 
 
 class V430DataResourcePreviousInstructingAgentsItem(UniversalBaseModel):
@@ -33,7 +33,7 @@ class V430DataResourcePreviousInstructingAgentsItem(UniversalBaseModel):
     Identifier within the clearing system specified by `clearing_system_code`.
     """
 
-    address: typing.Optional[Address5] = pydantic.Field(default=None)
+    address: typing.Optional[Address6] = pydantic.Field(default=None)
     """
     Bank or financial institution address.
     """

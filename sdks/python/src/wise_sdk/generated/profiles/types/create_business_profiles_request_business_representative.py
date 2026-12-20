@@ -12,6 +12,9 @@ from .create_business_profiles_request_business_representative_address import (
 from .create_business_profiles_request_business_representative_contact_details import (
     CreateBusinessProfilesRequestBusinessRepresentativeContactDetails,
 )
+from .create_business_profiles_request_business_representative_localized_information_item import (
+    CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem,
+)
 
 
 class CreateBusinessProfilesRequestBusinessRepresentative(UniversalBaseModel):
@@ -81,6 +84,21 @@ class CreateBusinessProfilesRequestBusinessRepresentative(UniversalBaseModel):
     ] = None
     """
     Date of birth. Required unless Business Representative ID is provided.
+    """
+
+    localized_information: typing_extensions.Annotated[
+        typing.Optional[typing.List[CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem]],
+        FieldMetadata(alias="localizedInformation"),
+        pydantic.Field(
+            alias="localizedInformation",
+            description="Optional localized information for the business representative.\nFor Kana names, provide both firstName and lastName entries\nwith localeScriptCode set to Kana.\nEach combination of key and localeScriptCode must be unique.",
+        ),
+    ] = None
+    """
+    Optional localized information for the business representative.
+    For Kana names, provide both firstName and lastName entries
+    with localeScriptCode set to Kana.
+    Each combination of key and localeScriptCode must be unique.
     """
 
     if IS_PYDANTIC_V2:

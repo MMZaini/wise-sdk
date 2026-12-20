@@ -14,7 +14,8 @@ class SubmissionReferenceLocation(UniversalBaseModel):
 
     **Validation Rules:**
     - All fields in `other` are REQUIRED
-    - All required fields must be non-blank strings
+    - `relatedToLocation` must be one of `YES`, `NO`, or `NOT_SURE`
+    - All other fields must be non-blank strings
     """
 
     other: SubmissionReferenceLocationOther

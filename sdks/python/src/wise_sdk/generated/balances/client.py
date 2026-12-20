@@ -7,6 +7,7 @@ import typing
 from ..balance.types.balance import Balance
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
+from ..types.account_details import AccountDetails
 from ..types.balance_type import BalanceType
 from .raw_client import AsyncRawBalancesClient, RawBalancesClient
 from .types.get_capacity_balances_response import GetCapacityBalancesResponse
@@ -466,6 +467,49 @@ class BalancesClient:
         _response = self._raw_client.get_total_funds(
             profile_id=profile_id, currency=currency, request_options=request_options
         )
+        return _response.data
+
+    def get_account_details(
+        self, *, id: int, request_options: typing.Optional[RequestOptions] = None
+    ) -> AccountDetails:
+        """
+        Retrieves account details by ID.
+
+        Account details identify an account that can receive funds
+        (e.g. an IBAN, or a sort code and account number). GB, US and BE account details are supported.
+        Requesting account details for an unsupported country returns `404 Not Found`. For coverage across
+        all countries, use the [2026Q3 account details API](/api-reference/2026q3/bank-account-details/bankaccountdetailsget).
+
+        Parameters
+        ----------
+        id : int
+            Unique identifier for the account details.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AccountDetails
+            GetAccountDetails 200 response
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.balances.get_account_details(
+            id=12345678,
+        )
+        """
+        _response = self._raw_client.get_account_details(id=id, request_options=request_options)
         return _response.data
 
     @property
@@ -988,6 +1032,57 @@ class AsyncBalancesClient:
         _response = await self._raw_client.get_total_funds(
             profile_id=profile_id, currency=currency, request_options=request_options
         )
+        return _response.data
+
+    async def get_account_details(
+        self, *, id: int, request_options: typing.Optional[RequestOptions] = None
+    ) -> AccountDetails:
+        """
+        Retrieves account details by ID.
+
+        Account details identify an account that can receive funds
+        (e.g. an IBAN, or a sort code and account number). GB, US and BE account details are supported.
+        Requesting account details for an unsupported country returns `404 Not Found`. For coverage across
+        all countries, use the [2026Q3 account details API](/api-reference/2026q3/bank-account-details/bankaccountdetailsget).
+
+        Parameters
+        ----------
+        id : int
+            Unique identifier for the account details.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AccountDetails
+            GetAccountDetails 200 response
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.balances.get_account_details(
+                id=12345678,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_account_details(id=id, request_options=request_options)
         return _response.data
 
     @property

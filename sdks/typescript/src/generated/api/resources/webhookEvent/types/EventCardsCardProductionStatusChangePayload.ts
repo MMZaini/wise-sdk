@@ -7,7 +7,7 @@ export type EventCardsCardProductionStatusChangePayload =
     | Wise.EventCardsCardProductionStatusChangePayload._200;
 
 export namespace EventCardsCardProductionStatusChangePayload {
-    export interface _400 extends Wise.V4008 {
+    export interface _400 extends Wise.V4009 {
         schema_version: "4.0.0";
     }
 

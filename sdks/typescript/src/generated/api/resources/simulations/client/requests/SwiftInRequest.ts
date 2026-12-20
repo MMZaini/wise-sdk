@@ -13,12 +13,82 @@ import type * as Wise from "../../../../index.js";
  * @example
  *     {
  *         profileId: BigInt("1000000"),
+ *         currencyCode: "AUD",
+ *         amount: 4900,
+ *         instructedCurrencyCode: "AUD",
+ *         instructedAmount: 5000,
+ *         charges: [{
+ *                 amount: 100,
+ *                 currency: "AUD",
+ *                 agent: "CHASGB2LXXX"
+ *             }]
+ *     }
+ *
+ * @example
+ *     {
+ *         profileId: BigInt("1000000"),
+ *         currencyCode: "EUR",
+ *         amount: 4350,
+ *         instructedCurrencyCode: "USD",
+ *         instructedAmount: 5000
+ *     }
+ *
+ * @example
+ *     {
+ *         profileId: BigInt("1000000"),
+ *         currencyCode: "EUR",
+ *         amount: 4350,
+ *         instructedCurrencyCode: "USD",
+ *         instructedAmount: 5000,
+ *         charges: [{
+ *                 amount: 50,
+ *                 currency: "EUR",
+ *                 agent: "CHASGB2LXXX"
+ *             }]
+ *     }
+ *
+ * @example
+ *     {
+ *         profileId: BigInt("1000000"),
+ *         currencyCode: "EUR",
+ *         amount: 4312,
+ *         instructedCurrencyCode: "USD",
+ *         instructedAmount: 5000,
+ *         charges: [{
+ *                 amount: 100,
+ *                 currency: "USD",
+ *                 agent: "CHASGB2LXXX"
+ *             }]
+ *     }
+ *
+ * @example
+ *     {
+ *         profileId: BigInt("1000000"),
+ *         currencyCode: "EUR",
+ *         amount: 4262,
+ *         instructedCurrencyCode: "USD",
+ *         instructedAmount: 5000,
+ *         charges: [{
+ *                 amount: 100,
+ *                 currency: "USD",
+ *                 agent: "CHASGB2LXXX"
+ *             }, {
+ *                 amount: 50,
+ *                 currency: "EUR",
+ *                 agent: "CHASGB2LXXX"
+ *             }]
+ *     }
+ *
+ * @example
+ *     {
+ *         profileId: BigInt("1000000"),
  *         currencyCode: "EUR",
  *         amount: 100,
  *         instructedCurrencyCode: "EUR",
  *         instructedAmount: 101,
  *         beneficiaryName: "John Doe",
  *         beneficiaryAccount: "8599680548",
+ *         beneficiaryBic: "BANKDE10XXX",
  *         beneficiaryAddress: {
  *             addressLine: "1234 Elm St, IL",
  *             city: "Springfield",
@@ -60,14 +130,16 @@ export interface SwiftInRequest {
     profileId: number | bigint;
     /** Currency received by Wise. 3-letter ISO currency code. */
     currencyCode: Wise.CurrencyCode;
-    /** Amount received by Wise. */
+    /** Amount received by Wise after intermediary fees. */
     amount: number;
-    /** Currency sent by the sender. 3-letter ISO currency code. If not provided, it is assumed to be the same as `currencyCode`. */
+    /** Currency ordered by the initiating party. 3-letter ISO currency code. If not provided, it is assumed to be the same as `currencyCode`. */
     instructedCurrencyCode?: Wise.CurrencyCode;
     /**
-     * Amount sent by the sender.
-     * If not provided, it is assumed to be the same as `amount` plus **same currency** fees.
-     * Any outstanding fees in other currencies are ignored.
+     * Payment amount from debtor (payer) to creditor (payee), before charges, in the currency ordered by the initiating party.
+     * If omitted, defaults to `amount` plus the total charges in `currencyCode`.
+     * Charges in other currencies do not contribute to this default amount.
+     * For cross-currency payments, provide this field and `instructedCurrencyCode` explicitly.
+     * This amount must exceed the total charges in the instructed currency for a cross-currency payment.
      *
      * Required if `instructedCurrencyCode` is provided.
      */
@@ -76,9 +148,25 @@ export interface SwiftInRequest {
     beneficiaryName?: string;
     /**
      * Account number of the ultimate beneficiary. It can be either a local account number or an IBAN.
-     * *If the provided IBAN resolves to a BIC that does not match any connected test BICs, simulation is not allowed and an error is returned.*
+     * Any BIC resolved from the IBAN must match a BIC connected to your sandbox profile, including when you provide `beneficiaryBic`.
+     *
+     * We return HTTP `422` if the resolved BIC doesn't match.
      */
     beneficiaryAccount?: string;
+    /**
+     * Optional BIC to use for the beneficiary's bank in the simulated payment. We use it as the creditor agent BIC in the generated `pacs.008` message. This is the BIC you see in incoming transfer details and in the recipient bank details of `swift-in#credit` webhooks, v3.0.0 and later.
+     *
+     * Provide an 8- or 11-character BIC in uppercase. We return HTTP `400` if the BIC format is invalid.
+     *
+     * The BIC must match a BIC connected to your sandbox profile. A connected 8-character BIC also matches its 11-character branch codes.
+     *
+     * We return HTTP `422` if the BIC doesn't match.
+     *
+     * If you omit `beneficiaryBic` or set it to `null`, the creditor agent BIC is the BIC resolved from the `beneficiaryAccount` IBAN, or the first BIC connected to your sandbox profile in alphabetical order if no BIC resolves.
+     *
+     * The example is illustrative. Replace it with a BIC connected to your sandbox profile.
+     */
+    beneficiaryBic?: string | null;
     /** Address of the ultimate beneficiary. */
     beneficiaryAddress?: SwiftInRequest.BeneficiaryAddress;
     /** Name of the sender. */
@@ -99,7 +187,11 @@ export interface SwiftInRequest {
     senderAddress?: SwiftInRequest.SenderAddress;
     /** Custom payment reference. */
     paymentReference?: string;
-    /** List of fees declared by correspondents (e.g., handling fee). */
+    /**
+     * Intermediary fees declared by correspondent banks. Defaults to an empty list.
+     * For cross-currency payments, each non-zero fee must use `instructedCurrencyCode` or `currencyCode`.
+     * Fees can use a mixture of these two currencies.
+     */
     charges?: SwiftInRequest.Charges.Item[];
     /** List of previous instructing agents. Maximum 3 items. */
     previousInstructingAgents?: Wise.Bic[];
@@ -138,7 +230,7 @@ export namespace SwiftInRequest {
 
     export namespace Charges {
         export interface Item {
-            /** Fee amount. */
+            /** Fee amount. Zero is allowed. */
             amount: number;
             /** Fee currency. 3-letter ISO currency code. */
             currency: Wise.CurrencyCode;

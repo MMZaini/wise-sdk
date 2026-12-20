@@ -10,29 +10,27 @@ from .v4008data_resource import V4008DataResource
 
 class V4008Data(UniversalBaseModel):
     resource: typing.Optional[V4008DataResource] = None
-    status: typing.Optional[str] = pydantic.Field(default=None)
+    card_status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current production status. See possible values in the [production status flow diagram](/api-reference/card-kiosk-collection#production-status-flow).
+    The updated card status. Possible values:
+    - `ACTIVE` - Card is active and can be used.
+    - `INACTIVE` - Card is inactive and all transactions will be declined.
+    - `BLOCKED` - Card is blocked and cannot be reversed back to any state.
+    - `FROZEN` - Card is temporarily frozen; all authorization requests will be declined.
+    - `PARTNER_SUSPENDED` - Card is suspended by Wise temporarily due to, for example, fraud reasons.
+    - `EXPIRED` - Card is expired.
+    - `PURGED` - The cardhoder data (ex: PAN, PIN) have been purged after exceeds the retention period (555 days after the card's expiry date).
     """
 
-    kiosk_id: typing.Optional[str] = pydantic.Field(default=None)
+    changed_by: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Identifier that specifies which kiosk machine is producing the card.
+    The identifier of the entity that updated the card status. If changed by Wise, the value is set to `internal_system`,
+    otherwise, it is set to your `api_client_id`.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Time when the card production request was sent to the kiosk machine.
-    """
-
-    error_code: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Code returned when card production is not successful. See possible values in [production errors](/api-reference/card-kiosk-collection/cardkioskcollectionproduce).
-    """
-
-    description: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Detailed description of the error code.
+    When the card status change occurred.
     """
 
     if IS_PYDANTIC_V2:

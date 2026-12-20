@@ -11,7 +11,7 @@ from ...types.currency_code import CurrencyCode
 class SwiftInRequestChargesItem(UniversalBaseModel):
     amount: float = pydantic.Field()
     """
-    Fee amount.
+    Fee amount. Zero is allowed.
     """
 
     currency: CurrencyCode = pydantic.Field()

@@ -70,7 +70,8 @@ class TransfersClient:
             User profile ID. If parameter is omitted, defaults to user's personal profile
 
         status : typing.Optional[str]
-            Comma separated list of one or more status codes to filter transfers. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for complete list of statuses
+            Comma separated list of one or more status codes to filter transfers.
+            See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for complete list of statuses.
 
         source_currency : typing.Optional[str]
             Source currency code
@@ -252,7 +253,9 @@ class TransfersClient:
         """
         Transfers can be cancelled via API when they are in the `incoming_payment_waiting` state.
 
-        If the transfer is being held for compliance-related reasons or has moved into the `funds_converted` state, the API will return a **409 Conflict** error with the code `transfer.cancellation.not.allowed`.
+        The response returns a `409 Conflict` error with the code `transfer.cancellation.not.allowed` if either of the following is true:
+          - The transfer is in the `processing` state and being held for compliance-related reasons.
+          - The transfer has moved into the `funds_converted` state.
 
         {% admonition type="info" %}
         Some special conditions can apply for Embedded Solutions partners. Discuss with your implementation team for details.
@@ -269,7 +272,7 @@ class TransfersClient:
         Returns
         -------
         CancelTransfersResponse
-            Returns the cancelled transfer object, with or without an `originator` block depending on the type of transfer.
+            Returns the transfer object with `status` set to `cancelled`. If the original transfer was a third-party transfer, the response includes the `originator` object.
 
         Examples
         --------
@@ -699,7 +702,8 @@ class AsyncTransfersClient:
             User profile ID. If parameter is omitted, defaults to user's personal profile
 
         status : typing.Optional[str]
-            Comma separated list of one or more status codes to filter transfers. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for complete list of statuses
+            Comma separated list of one or more status codes to filter transfers.
+            See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for complete list of statuses.
 
         source_currency : typing.Optional[str]
             Source currency code
@@ -907,7 +911,9 @@ class AsyncTransfersClient:
         """
         Transfers can be cancelled via API when they are in the `incoming_payment_waiting` state.
 
-        If the transfer is being held for compliance-related reasons or has moved into the `funds_converted` state, the API will return a **409 Conflict** error with the code `transfer.cancellation.not.allowed`.
+        The response returns a `409 Conflict` error with the code `transfer.cancellation.not.allowed` if either of the following is true:
+          - The transfer is in the `processing` state and being held for compliance-related reasons.
+          - The transfer has moved into the `funds_converted` state.
 
         {% admonition type="info" %}
         Some special conditions can apply for Embedded Solutions partners. Discuss with your implementation team for details.
@@ -924,7 +930,7 @@ class AsyncTransfersClient:
         Returns
         -------
         CancelTransfersResponse
-            Returns the cancelled transfer object, with or without an `originator` block depending on the type of transfer.
+            Returns the transfer object with `status` set to `cancelled`. If the original transfer was a third-party transfer, the response includes the `originator` object.
 
         Examples
         --------

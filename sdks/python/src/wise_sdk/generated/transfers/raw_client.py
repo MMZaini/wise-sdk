@@ -69,7 +69,8 @@ class RawTransfersClient:
             User profile ID. If parameter is omitted, defaults to user's personal profile
 
         status : typing.Optional[str]
-            Comma separated list of one or more status codes to filter transfers. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for complete list of statuses
+            Comma separated list of one or more status codes to filter transfers.
+            See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for complete list of statuses.
 
         source_currency : typing.Optional[str]
             Source currency code
@@ -127,9 +128,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -232,9 +233,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -298,9 +299,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -320,7 +321,9 @@ class RawTransfersClient:
         """
         Transfers can be cancelled via API when they are in the `incoming_payment_waiting` state.
 
-        If the transfer is being held for compliance-related reasons or has moved into the `funds_converted` state, the API will return a **409 Conflict** error with the code `transfer.cancellation.not.allowed`.
+        The response returns a `409 Conflict` error with the code `transfer.cancellation.not.allowed` if either of the following is true:
+          - The transfer is in the `processing` state and being held for compliance-related reasons.
+          - The transfer has moved into the `funds_converted` state.
 
         {% admonition type="info" %}
         Some special conditions can apply for Embedded Solutions partners. Discuss with your implementation team for details.
@@ -337,7 +340,7 @@ class RawTransfersClient:
         Returns
         -------
         HttpResponse[CancelTransfersResponse]
-            Returns the cancelled transfer object, with or without an `originator` block depending on the type of transfer.
+            Returns the transfer object with `status` set to `cancelled`. If the original transfer was a third-party transfer, the response includes the `originator` object.
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
             {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
@@ -384,9 +387,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -483,9 +486,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -628,9 +631,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -707,9 +710,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -779,9 +782,9 @@ class RawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -850,9 +853,9 @@ class RawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),
@@ -923,9 +926,9 @@ class RawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),
@@ -1000,9 +1003,9 @@ class RawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),
@@ -1052,7 +1055,8 @@ class AsyncRawTransfersClient:
             User profile ID. If parameter is omitted, defaults to user's personal profile
 
         status : typing.Optional[str]
-            Comma separated list of one or more status codes to filter transfers. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for complete list of statuses
+            Comma separated list of one or more status codes to filter transfers.
+            See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for complete list of statuses.
 
         source_currency : typing.Optional[str]
             Source currency code
@@ -1110,9 +1114,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1215,9 +1219,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1281,9 +1285,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1303,7 +1307,9 @@ class AsyncRawTransfersClient:
         """
         Transfers can be cancelled via API when they are in the `incoming_payment_waiting` state.
 
-        If the transfer is being held for compliance-related reasons or has moved into the `funds_converted` state, the API will return a **409 Conflict** error with the code `transfer.cancellation.not.allowed`.
+        The response returns a `409 Conflict` error with the code `transfer.cancellation.not.allowed` if either of the following is true:
+          - The transfer is in the `processing` state and being held for compliance-related reasons.
+          - The transfer has moved into the `funds_converted` state.
 
         {% admonition type="info" %}
         Some special conditions can apply for Embedded Solutions partners. Discuss with your implementation team for details.
@@ -1320,7 +1326,7 @@ class AsyncRawTransfersClient:
         Returns
         -------
         AsyncHttpResponse[CancelTransfersResponse]
-            Returns the cancelled transfer object, with or without an `originator` block depending on the type of transfer.
+            Returns the transfer object with `status` set to `cancelled`. If the original transfer was a third-party transfer, the response includes the `originator` object.
         """
         _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
             {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
@@ -1367,9 +1373,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1466,9 +1472,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1611,9 +1617,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1690,9 +1696,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1762,9 +1768,9 @@ class AsyncRawTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1834,9 +1840,9 @@ class AsyncRawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),
@@ -1908,9 +1914,9 @@ class AsyncRawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),
@@ -1986,9 +1992,9 @@ class AsyncRawTransfersClient:
                         raise TooManyRequestsError(
                             headers=dict(_response.headers),
                             body=typing.cast(
-                                typing.Dict[str, typing.Any],
+                                typing.Any,
                                 parse_obj_as(
-                                    type_=typing.Dict[str, typing.Any],  # type: ignore
+                                    type_=typing.Any,  # type: ignore
                                     object_=_response.json(),
                                 ),
                             ),

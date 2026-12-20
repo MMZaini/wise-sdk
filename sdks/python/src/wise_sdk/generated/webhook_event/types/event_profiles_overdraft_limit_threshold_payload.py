@@ -9,7 +9,7 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.v20014data import V20014Data
-from ...types.v40014data import V40014Data
+from ...types.v40015data import V40015Data
 
 
 class EventProfilesOverdraftLimitThresholdPayload_400(UniversalBaseModel):
@@ -17,7 +17,7 @@ class EventProfilesOverdraftLimitThresholdPayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40014Data] = None
+    data: typing.Optional[V40015Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

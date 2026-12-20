@@ -19,7 +19,7 @@ class V20017DataResource(UniversalBaseModel):
 
     state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Status of the KYC Review. See [KYC Review Status](/guides/product/kyc/wise-kyc/hosted-kyc/kyc-review-status.md) for possible values.
+    Status of the KYC Review. See [KYC review statuses](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc#kyc-review-statuses) for possible values.
     """
 
     profile_id: typing_extensions.Annotated[

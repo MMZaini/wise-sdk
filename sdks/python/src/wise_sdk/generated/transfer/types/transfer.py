@@ -8,6 +8,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...core.serialization import FieldMetadata
 from .transfer_details import TransferDetails
+from .transfer_type import TransferType
 
 
 class Transfer(UniversalBaseModel):
@@ -55,7 +56,8 @@ class Transfer(UniversalBaseModel):
 
     status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Transfer current status. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for all possible statuses.
+    Transfer current status.
+    See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for all possible statuses.
     """
 
     reference: typing.Optional[str] = pydantic.Field(default=None)
@@ -157,6 +159,15 @@ class Transfer(UniversalBaseModel):
     ] = None
     """
     ID of the Payin Session generated for the transfer, which can be used for certain payin methods when funding the transfer
+    """
+
+    type: typing.Optional[TransferType] = pydantic.Field(default=None)
+    """
+    Type of transfer.
+
+    - `standard`: A [standard transfer](/guides/product/send-money/transfers/standard-api-transfers).
+    - `third_party`: A [third party transfer](/guides/product/send-money/transfers/correspondent-create-transfer), also called an originator transfer.
+    - `charge`: A Charge, which moves funds from your customer's balance to your Enterprise Account for fees such as subscriptions.
     """
 
     if IS_PYDANTIC_V2:

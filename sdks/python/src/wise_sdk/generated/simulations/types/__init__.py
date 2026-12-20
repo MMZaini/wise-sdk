@@ -26,6 +26,8 @@ if typing.TYPE_CHECKING:
     from .clear_card_transaction_simulations_request_amount import ClearCardTransactionSimulationsRequestAmount
     from .clear_card_transaction_simulations_response import ClearCardTransactionSimulationsResponse
     from .create_card_transactions_simulations_response_item import CreateCardTransactionsSimulationsResponseItem
+    from .delivery_update_request_delivery_update import DeliveryUpdateRequestDeliveryUpdate
+    from .delivery_update_request_scheme import DeliveryUpdateRequestScheme
     from .list_kyc_requirements_simulations_response import ListKycRequirementsSimulationsResponse
     from .list_kyc_requirements_simulations_response_requirements_item import (
         ListKycRequirementsSimulationsResponseRequirementsItem,
@@ -58,6 +60,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ClearCardTransactionSimulationsRequestAmount": ".clear_card_transaction_simulations_request_amount",
     "ClearCardTransactionSimulationsResponse": ".clear_card_transaction_simulations_response",
     "CreateCardTransactionsSimulationsResponseItem": ".create_card_transactions_simulations_response_item",
+    "DeliveryUpdateRequestDeliveryUpdate": ".delivery_update_request_delivery_update",
+    "DeliveryUpdateRequestScheme": ".delivery_update_request_scheme",
     "ListKycRequirementsSimulationsResponse": ".list_kyc_requirements_simulations_response",
     "ListKycRequirementsSimulationsResponseRequirementsItem": ".list_kyc_requirements_simulations_response_requirements_item",
     "ListKycRequirementsSimulationsResponseRequirementsItemState": ".list_kyc_requirements_simulations_response_requirements_item_state",
@@ -108,6 +112,8 @@ __all__ = [
     "ClearCardTransactionSimulationsRequestAmount",
     "ClearCardTransactionSimulationsResponse",
     "CreateCardTransactionsSimulationsResponseItem",
+    "DeliveryUpdateRequestDeliveryUpdate",
+    "DeliveryUpdateRequestScheme",
     "ListKycRequirementsSimulationsResponse",
     "ListKycRequirementsSimulationsResponseRequirementsItem",
     "ListKycRequirementsSimulationsResponseRequirementsItemState",

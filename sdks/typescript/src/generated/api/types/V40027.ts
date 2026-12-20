@@ -12,13 +12,42 @@ export interface V40027 {
 
 export namespace V40027 {
     export interface Data {
-        /** Incoming Transfer ID */
-        incoming_transfer_id: string;
-        /**
-         * Date and time at which the amount was credited to the balance account. Time in UTC.
-         *
-         * Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z
-         */
-        occurred_at: string;
+        resource?: Data.Resource | undefined;
+        /** Dispute reason. See [dispute reason](/api-reference/disputes/disputereasonsget) for all possible values. */
+        reason?: string | undefined;
+        /** Dispute overall status */
+        status?: Data.Status | undefined;
+        /** Dispute detailed status. See [dispute sub-status](/api-reference/disputes#dispute-sub-status) for all possible values. */
+        sub_status?: string | undefined;
+        /** Explanation for `subStatus`. */
+        status_message?: string | undefined;
+        /** Time when the dispute was created. */
+        created_at?: string | undefined;
+        /** Creator of the dispute. Currently set to the user id. */
+        created_by?: string | undefined;
+        /** Whether the dispute can be withdrawn. */
+        can_withdraw?: boolean | undefined;
+        /** When the dispute updates occurred. */
+        occurred_at?: string | undefined;
+    }
+
+    export namespace Data {
+        export interface Resource {
+            /** Unique ID of the dispute. */
+            id?: string | undefined;
+            /** ID of the profile that owns the card. */
+            profile_id?: (number | bigint) | undefined;
+            /** ID of the card transaction. */
+            transaction_id?: (number | bigint) | undefined;
+            /** Resource type (always `transaction-dispute`). */
+            type?: string | undefined;
+        }
+
+        /** Dispute overall status */
+        export const Status = {
+            Active: "ACTIVE",
+            Closed: "CLOSED",
+        } as const;
+        export type Status = (typeof Status)[keyof typeof Status];
     }
 }

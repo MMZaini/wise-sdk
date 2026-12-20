@@ -7,6 +7,7 @@ import typing_extensions
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ....core.serialization import FieldMetadata
 from .get_programs_orders_response_card_programs_item import GetProgramsOrdersResponseCardProgramsItem
+from .get_programs_orders_response_decline_reasons_item import GetProgramsOrdersResponseDeclineReasonsItem
 
 
 class GetProgramsOrdersResponse(UniversalBaseModel):
@@ -20,6 +21,25 @@ class GetProgramsOrdersResponse(UniversalBaseModel):
     ] = None
     """
     List of available card programs. A Card Program is what Wise refers to all the cards that you will be issuing with us, grouped by product type and by issuing country.
+    """
+
+    decline_reasons: typing_extensions.Annotated[
+        typing.Optional[typing.List[GetProgramsOrdersResponseDeclineReasonsItem]],
+        FieldMetadata(alias="declineReasons"),
+        pydantic.Field(
+            alias="declineReasons",
+            description='List of reasons why no card program is available for the profile. Only returned when `cardPrograms` is empty. Currently, the list contains only one of the following reasons.\n\n- `CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has the maximum number of cards on their profile, including card orders that are in progress. To order a new card, the customer must cancel an existing card or card order.\n- `DAILY_DIGITAL_CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has ordered the maximum number of digital cards today, including digital card orders that are in progress. The limit resets at 00:00 UTC each day.\n- `LOCATION_NOT_SUPPORTED`: Cards are not available in the country of the profile address. To see the address, [retrieve the profile](/api-reference/profile/profileget). If the customer\'s address has changed, they can update it and try again.\n- `NOT_AVAILABLE`: Cards are not available for another reason, which can include risk or compliance reasons. Do not share the reason with the customer. Show a general message instead, for example: "This service is not available. Contact [partner_name] for more details."\n\nWise can add new reasons within the same API version. Treat any value that you do not recognise as `NOT_AVAILABLE`.',
+        ),
+    ] = None
+    """
+    List of reasons why no card program is available for the profile. Only returned when `cardPrograms` is empty. Currently, the list contains only one of the following reasons.
+
+    - `CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has the maximum number of cards on their profile, including card orders that are in progress. To order a new card, the customer must cancel an existing card or card order.
+    - `DAILY_DIGITAL_CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has ordered the maximum number of digital cards today, including digital card orders that are in progress. The limit resets at 00:00 UTC each day.
+    - `LOCATION_NOT_SUPPORTED`: Cards are not available in the country of the profile address. To see the address, [retrieve the profile](/api-reference/profile/profileget). If the customer's address has changed, they can update it and try again.
+    - `NOT_AVAILABLE`: Cards are not available for another reason, which can include risk or compliance reasons. Do not share the reason with the customer. Show a general message instead, for example: "This service is not available. Contact [partner_name] for more details."
+
+    Wise can add new reasons within the same API version. Treat any value that you do not recognise as `NOT_AVAILABLE`.
     """
 
     if IS_PYDANTIC_V2:

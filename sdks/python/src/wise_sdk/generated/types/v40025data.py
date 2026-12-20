@@ -5,50 +5,18 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40025data_action import V40025DataAction
 from .v40025data_resource import V40025DataResource
-from .v40025data_status import V40025DataStatus
 
 
 class V40025Data(UniversalBaseModel):
-    resource: typing.Optional[V40025DataResource] = None
-    reason: typing.Optional[str] = pydantic.Field(default=None)
+    action: V40025DataAction
+    resource: V40025DataResource
+    occurred_at: dt.datetime = pydantic.Field()
     """
-    Dispute reason. See [dispute reason](/api-reference/disputes/disputereasonsget) for all possible values.
-    """
+    Date and time at which the amount was credited to the balance account. Time in UTC.
 
-    status: typing.Optional[V40025DataStatus] = pydantic.Field(default=None)
-    """
-    Dispute overall status
-    """
-
-    sub_status: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Dispute detailed status. See [dispute sub-status](/api-reference/disputes#dispute-sub-status) for all possible values.
-    """
-
-    status_message: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Explanation for `subStatus`.
-    """
-
-    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
-    """
-    Time when the dispute was created.
-    """
-
-    created_by: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Creator of the dispute. Currently set to the user id.
-    """
-
-    can_withdraw: typing.Optional[bool] = pydantic.Field(default=None)
-    """
-    Whether the dispute can be withdrawn.
-    """
-
-    occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
-    """
-    When the dispute updates occurred.
+    Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z
     """
 
     if IS_PYDANTIC_V2:

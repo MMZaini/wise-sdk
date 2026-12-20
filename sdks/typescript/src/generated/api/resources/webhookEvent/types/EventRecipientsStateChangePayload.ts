@@ -5,7 +5,7 @@ import type * as Wise from "../../../index.js";
 export type EventRecipientsStateChangePayload = Wise.EventRecipientsStateChangePayload._400;
 
 export namespace EventRecipientsStateChangePayload {
-    export interface _400 extends Wise.V40028 {
+    export interface _400 extends Wise.V40030 {
         schema_version: "4.0.0";
     }
 }

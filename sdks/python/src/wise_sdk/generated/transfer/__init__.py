@@ -15,6 +15,7 @@ if typing.TYPE_CHECKING:
         OriginatorTransferOriginatorName,
         Transfer,
         TransferDetails,
+        TransferType,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "OriginatorTransfer": ".types",
@@ -25,6 +26,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "OriginatorTransferOriginatorName": ".types",
     "Transfer": ".types",
     "TransferDetails": ".types",
+    "TransferType": ".types",
 }
 
 
@@ -58,4 +60,5 @@ __all__ = [
     "OriginatorTransferOriginatorName",
     "Transfer",
     "TransferDetails",
+    "TransferType",
 ]

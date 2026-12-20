@@ -7,19 +7,29 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V40012DataResource(UniversalBaseModel):
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Resource type. Always `hold-limit-breach`.
-    """
-
-    hold_limit_breach_id: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    ID of the hold limit breach.
-    """
-
     profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    ID of the profile that owns the breach.
+    ID of the profile that owns the card.
+    """
+
+    client_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Your `api_client_id`
+    """
+
+    card_token: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Unique identifier of the card.
+    """
+
+    card_last_digits: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Last 4 digits of the card.
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Resource type (always `card`).
     """
 
     if IS_PYDANTIC_V2:

@@ -10,7 +10,7 @@ from ...core.serialization import FieldMetadata
 
 class RecipientDetails(UniversalBaseModel):
     """
-    Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (e.g., sort code, IBAN, SWIFT, email).
+    Contains the details of the recipient account specific to its currency and type. The fields required (in the request) or present (in the response) vary depending on currency route and recipient type (sort code, IBAN, SWIFT, email, etc.).
     """
 
     reference: typing.Optional[str] = pydantic.Field(default=None)

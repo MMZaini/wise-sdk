@@ -23,9 +23,106 @@ export class LinkRequestsClient {
     }
 
     /**
+     * Returns a link that allows a user to complete a dispute creation flow via either a redirect or embedded iframe/webview.
+     *
+     * To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+     *
+     * @param {Wise.CreateDisputeLinkRequestsRequest} request
+     * @param {LinkRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.BadRequestError}
+     * @throws {@link Wise.UnauthorizedError}
+     * @throws {@link Wise.ForbiddenError}
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.linkRequests.createDispute({
+     *         profileId: BigInt("1000000"),
+     *         redirectUrl: "https://example.com/return",
+     *         transactionId: BigInt("625327"),
+     *         email: "user@example.com"
+     *     })
+     */
+    public createDispute(
+        request: Wise.CreateDisputeLinkRequestsRequest,
+        requestOptions?: LinkRequestsClient.RequestOptions,
+    ): core.HttpResponsePromise<Wise.CreateDisputeLinkRequestsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__createDispute(request, requestOptions));
+    }
+
+    private async __createDispute(
+        request: Wise.CreateDisputeLinkRequestsRequest,
+        requestOptions?: LinkRequestsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Wise.CreateDisputeLinkRequestsResponse>> {
+        const { profileId, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                `profiles/${core.url.encodePathParam(profileId)}/embedded-flows/link-requests/spend/disputes`,
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Wise.CreateDisputeLinkRequestsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/profiles/{profileId}/embedded-flows/link-requests/spend/disputes",
+        );
+    }
+
+    /**
      * Returns a link that allows a user to complete a recipient creation flow via either a redirect or embedded iframe/webview.
      *
-     * View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) to see what data the frontend is returned upon flow completion.
+     * To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
      *
      * @param {Wise.CreateRecipientLinkRequestsRequest} request
      * @param {LinkRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -100,10 +197,7 @@ export class LinkRequestsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -124,7 +218,7 @@ export class LinkRequestsClient {
     /**
      * Returns a link that allows a user to complete a payment instrument flow via either a redirect or embedded iframe/webview.
      *
-     * View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) to see what data the frontend is returned upon flow completion.
+     * To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
      *
      * @param {Wise.CreatePaymentInstrumentLinkRequestsRequest} request
      * @param {LinkRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -199,10 +293,7 @@ export class LinkRequestsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -223,7 +314,7 @@ export class LinkRequestsClient {
     /**
      * Returns a link that allows a user to complete a KYC review flow via either a redirect or embedded iframe/webview.
      *
-     * View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) to see what data the frontend is returned upon flow completion.
+     * To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
      *
      * @param {Wise.CreateKycReviewLinkRequestsRequest} request
      * @param {LinkRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -298,10 +389,7 @@ export class LinkRequestsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -322,7 +410,7 @@ export class LinkRequestsClient {
     /**
      * Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.
      *
-     * Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+     * Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
      *
      * @param {Wise.GetLinkRequestsRequest} request
      * @param {LinkRequestsClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -386,10 +474,7 @@ export class LinkRequestsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

@@ -133,6 +133,18 @@ class GetThirdPartyTransferResponseContent(UniversalBaseModel):
     Timestamp when transfer was created.
     """
 
+    payin_session_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="payinSessionId"),
+        pydantic.Field(
+            alias="payinSessionId",
+            description="Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one.",
+        ),
+    ] = None
+    """
+    Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

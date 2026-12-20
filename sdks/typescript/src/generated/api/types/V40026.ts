@@ -12,23 +12,31 @@ export interface V40026 {
 
 export namespace V40026 {
     export interface Data {
-        resource?: Data.Resource | undefined;
-        /** When the settlement fund was received. */
+        action?: Data.Action | undefined;
+        /** Date and time at which the SWIFT message was processed by Wise. Time in UTC. */
         occurred_at?: string | undefined;
+        resource?: Data.Resource | undefined;
     }
 
     export namespace Data {
+        export interface Action {
+            /** The transfer ID of the incoming payment. */
+            id?: (number | bigint) | undefined;
+            /** The profile ID of the incoming payment. */
+            profile_id?: (number | bigint) | undefined;
+            /** The balance account ID where funds will be deposited. */
+            account_id?: (number | bigint) | undefined;
+        }
+
         export interface Resource {
-            /** Reference on settlement journal */
-            settlement_reference?: string | undefined;
-            /** Settlement currency */
-            source_currency?: string | undefined;
-            /** The amount Wise paid out on behalf of partner. */
-            source_amount?: number | undefined;
-            /** Total settlement fund received for this settlement journal. */
-            target_amount?: number | undefined;
-            /** Whether amount received matches what is expected. */
-            amount_matched?: boolean | undefined;
+            /** Identifier of the SWIFT message. */
+            id?: string | undefined;
+            /** Type of SWIFT message contained in the content field (e.g., `pacs.008.001.08`). Extensible for future message types. */
+            message_type?: string | undefined;
+            /** The raw SWIFT message data, encoded as specified by `content_encoding`. */
+            content?: string | undefined;
+            /** The encoding applied to the content field. Always `base64`. */
+            content_encoding?: string | undefined;
         }
     }
 }

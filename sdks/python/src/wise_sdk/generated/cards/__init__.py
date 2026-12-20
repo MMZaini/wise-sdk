@@ -6,7 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import ListCardsResponse, UpdateStatusCardsRequestStatus
+    from .types import GetPermissionsCardsResponse, ListCardsResponse, UpdateStatusCardsRequestStatus
     from . import kiosk, orders, sensitive_details, transactions
     from .orders import (
         CreateOrdersRequestAddress,
@@ -17,6 +17,7 @@ if typing.TYPE_CHECKING:
         GetProgramsOrdersResponseCardProgramsItem,
         GetProgramsOrdersResponseCardProgramsItemCardType,
         GetProgramsOrdersResponseCardProgramsItemScheme,
+        GetProgramsOrdersResponseDeclineReasonsItem,
         GetRequirementsOrdersResponse,
         GetRequirementsOrdersResponseRequirementsItem,
         GetRequirementsOrdersResponseRequirementsItemStatus,
@@ -38,11 +39,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateOrdersRequestReplacementDetails": ".orders",
     "CreateOrdersRequestReplacementDetailsReason": ".orders",
     "GetEncryptionKeySensitiveDetailsResponse": ".sensitive_details",
+    "GetPermissionsCardsResponse": ".types",
     "GetPinSensitiveDetailsResponse": ".sensitive_details",
     "GetProgramsOrdersResponse": ".orders",
     "GetProgramsOrdersResponseCardProgramsItem": ".orders",
     "GetProgramsOrdersResponseCardProgramsItemCardType": ".orders",
     "GetProgramsOrdersResponseCardProgramsItemScheme": ".orders",
+    "GetProgramsOrdersResponseDeclineReasonsItem": ".orders",
     "GetRequirementsOrdersResponse": ".orders",
     "GetRequirementsOrdersResponseRequirementsItem": ".orders",
     "GetRequirementsOrdersResponseRequirementsItemStatus": ".orders",
@@ -89,11 +92,13 @@ __all__ = [
     "CreateOrdersRequestReplacementDetails",
     "CreateOrdersRequestReplacementDetailsReason",
     "GetEncryptionKeySensitiveDetailsResponse",
+    "GetPermissionsCardsResponse",
     "GetPinSensitiveDetailsResponse",
     "GetProgramsOrdersResponse",
     "GetProgramsOrdersResponseCardProgramsItem",
     "GetProgramsOrdersResponseCardProgramsItemCardType",
     "GetProgramsOrdersResponseCardProgramsItemScheme",
+    "GetProgramsOrdersResponseDeclineReasonsItem",
     "GetRequirementsOrdersResponse",
     "GetRequirementsOrdersResponseRequirementsItem",
     "GetRequirementsOrdersResponseRequirementsItemStatus",

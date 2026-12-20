@@ -11,7 +11,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.v220data import V220Data
 from ...types.v300data import V300Data
 from ...types.v2102data import V2102Data
-from ...types.v40019data import V40019Data
+from ...types.v40020data import V40020Data
 
 
 class EventBalancesUpdatePayload_400(UniversalBaseModel):
@@ -19,7 +19,7 @@ class EventBalancesUpdatePayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40019Data] = None
+    data: typing.Optional[V40020Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

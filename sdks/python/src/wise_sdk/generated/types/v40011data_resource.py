@@ -12,9 +12,14 @@ class V40011DataResource(UniversalBaseModel):
     ID of the profile that owns the card.
     """
 
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Webhook notification of type 'card'.
+    """
+
     client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Your `api_client_id`
+    API `client_id`
     """
 
     card_token: typing.Optional[str] = pydantic.Field(default=None)
@@ -22,14 +27,9 @@ class V40011DataResource(UniversalBaseModel):
     Unique identifier of the card.
     """
 
-    card_last_digits: typing.Optional[str] = pydantic.Field(default=None)
+    card_program: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Last 4 digits of the card.
-    """
-
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Resource type (always `card`).
+    The card program associated with this card order. A card program is how Wise refers to all the cards you will be issuing with us, grouped by product type and issuing country.
     """
 
     if IS_PYDANTIC_V2:

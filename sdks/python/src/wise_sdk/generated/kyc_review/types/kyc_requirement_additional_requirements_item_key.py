@@ -4,7 +4,7 @@ import typing
 
 KycRequirementAdditionalRequirementsItemKey = typing.Union[
     typing.Literal[
-        "ACKNOWLEDGEMENT,",
+        "ACKNOWLEDGEMENT",
         "DOCUMENT",
         "WRITTEN_ANSWER",
         "DOCUMENT_AND_WRITTEN_ANSWER",

@@ -5,18 +5,20 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40023data_action import V40023DataAction
 from .v40023data_resource import V40023DataResource
+from .v40023data_type import V40023DataType
 
 
 class V40023Data(UniversalBaseModel):
-    action: V40023DataAction
-    resource: V40023DataResource
-    occurred_at: dt.datetime = pydantic.Field()
+    resource: typing.Optional[V40023DataResource] = None
+    type: typing.Optional[V40023DataType] = pydantic.Field(default=None)
     """
-    Date and time at which the amount was credited to the balance account. Time in UTC.
+    The type of the webhook being sent.
+    """
 
-    Format: `YYYY`-`MM`-`DD`T`HH`:`MM`:`SS`.`mmm`Z
+    occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the case update occurred.
     """
 
     if IS_PYDANTIC_V2:

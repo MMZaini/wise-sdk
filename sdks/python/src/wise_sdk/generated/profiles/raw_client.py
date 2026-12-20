@@ -23,6 +23,7 @@ from .types.create_business_profiles_request_business_representative import (
 )
 from .types.create_business_profiles_request_company_role import CreateBusinessProfilesRequestCompanyRole
 from .types.create_business_profiles_request_company_type import CreateBusinessProfilesRequestCompanyType
+from .types.create_business_profiles_request_contact_details import CreateBusinessProfilesRequestContactDetails
 from .types.create_business_profiles_request_operational_addresses_item import (
     CreateBusinessProfilesRequestOperationalAddressesItem,
 )
@@ -35,6 +36,7 @@ from .types.create_verification_document_profiles_response import CreateVerifica
 from .types.update_business_profiles_request_address import UpdateBusinessProfilesRequestAddress
 from .types.update_business_profiles_request_company_role import UpdateBusinessProfilesRequestCompanyRole
 from .types.update_business_profiles_request_company_type import UpdateBusinessProfilesRequestCompanyType
+from .types.update_business_profiles_request_contact_details import UpdateBusinessProfilesRequestContactDetails
 from .types.update_business_profiles_request_operational_addresses_item import (
     UpdateBusinessProfilesRequestOperationalAddressesItem,
 )
@@ -43,6 +45,9 @@ from .types.update_business_representative_profiles_request_address import (
 )
 from .types.update_business_representative_profiles_request_contact_details import (
     UpdateBusinessRepresentativeProfilesRequestContactDetails,
+)
+from .types.update_business_representative_profiles_request_localized_information_item import (
+    UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem,
 )
 from .types.update_business_representative_profiles_request_update_context import (
     UpdateBusinessRepresentativeProfilesRequestUpdateContext,
@@ -97,9 +102,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -235,9 +240,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -265,6 +270,7 @@ class RawProfilesClient:
         company_type: typing.Optional[CreateBusinessProfilesRequestCompanyType] = OMIT,
         company_role: typing.Optional[CreateBusinessProfilesRequestCompanyRole] = OMIT,
         address: typing.Optional[CreateBusinessProfilesRequestAddress] = OMIT,
+        contact_details: typing.Optional[CreateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -284,7 +290,7 @@ class RawProfilesClient:
         This request accepts an optional field in the header, `X-idempotence-uuid`. This should be unique for each Profile you create. In the event that the request fails, you should use the same value again when retrying. If the `X-idempotence-uuid` header is not provided and a Profile already exists, then you will receive a response with an HTTP status code `409`.
         {% /admonition %}
 
-        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair - supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
+        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair, supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
 
         Parameters
         ----------
@@ -320,6 +326,9 @@ class RawProfilesClient:
             Role of person.
 
         address : typing.Optional[CreateBusinessProfilesRequestAddress]
+
+        contact_details : typing.Optional[CreateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
 
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
@@ -374,6 +383,9 @@ class RawProfilesClient:
                 "address": convert_and_respect_annotation_metadata(
                     object_=address, annotation=CreateBusinessProfilesRequestAddress, direction="write"
                 ),
+                "contactDetails": convert_and_respect_annotation_metadata(
+                    object_=contact_details, annotation=CreateBusinessProfilesRequestContactDetails, direction="write"
+                ),
                 "externalCustomerId": external_customer_id,
                 "actorEmail": actor_email,
                 "industryCategories": industry_categories,
@@ -412,9 +424,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -465,9 +477,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -588,9 +600,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -619,6 +631,7 @@ class RawProfilesClient:
         company_type: typing.Optional[UpdateBusinessProfilesRequestCompanyType] = OMIT,
         address: typing.Optional[UpdateBusinessProfilesRequestAddress] = OMIT,
         company_role: typing.Optional[UpdateBusinessProfilesRequestCompanyRole] = OMIT,
+        contact_details: typing.Optional[UpdateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
         first_level_category: typing.Optional[str] = OMIT,
@@ -677,11 +690,14 @@ class RawProfilesClient:
         company_role : typing.Optional[UpdateBusinessProfilesRequestCompanyRole]
             Role of person.
 
+        contact_details : typing.Optional[UpdateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
+
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
 
         industry_categories : typing.Optional[typing.Sequence[str]]
-            One or more industry categories classifying the business. See [Business Categories](guides/product/kyc/business-categories) for the full list of valid values.
+            One or more industry categories classifying the business. See [Business Categories](/guides/product/kyc/business-categories) for the full list of valid values.
 
         first_level_category : typing.Optional[str]
             Legacy primary [business category](/guides/product/kyc/business-categories). Use `industryCategories` instead. Cannot be combined with `industryCategories`.
@@ -725,6 +741,9 @@ class RawProfilesClient:
                     object_=address, annotation=UpdateBusinessProfilesRequestAddress, direction="write"
                 ),
                 "companyRole": company_role,
+                "contactDetails": convert_and_respect_annotation_metadata(
+                    object_=contact_details, annotation=UpdateBusinessProfilesRequestContactDetails, direction="write"
+                ),
                 "externalCustomerId": external_customer_id,
                 "industryCategories": industry_categories,
                 "firstLevelCategory": first_level_category,
@@ -756,9 +775,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -803,9 +822,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -831,6 +850,9 @@ class RawProfilesClient:
         contact_details: typing.Optional[UpdateBusinessRepresentativeProfilesRequestContactDetails] = OMIT,
         date_of_birth: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
+        localized_information: typing.Optional[
+            typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[None]:
         """
@@ -875,6 +897,12 @@ class RawProfilesClient:
         actor_email : typing.Optional[str]
             Email of the actor.
 
+        localized_information : typing.Optional[typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]]
+            Optional localized information for the business representative.
+            For Kana names, provide both firstName and lastName entries
+            with localeScriptCode set to Kana.
+            Each combination of key and localeScriptCode must be unique.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -904,6 +932,11 @@ class RawProfilesClient:
                 ),
                 "dateOfBirth": date_of_birth,
                 "actorEmail": actor_email,
+                "localizedInformation": convert_and_respect_annotation_metadata(
+                    object_=localized_information,
+                    annotation=typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -918,9 +951,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1070,9 +1103,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1229,9 +1262,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1279,9 +1312,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1329,9 +1362,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1395,9 +1428,9 @@ class RawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1452,9 +1485,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1590,9 +1623,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1620,6 +1653,7 @@ class AsyncRawProfilesClient:
         company_type: typing.Optional[CreateBusinessProfilesRequestCompanyType] = OMIT,
         company_role: typing.Optional[CreateBusinessProfilesRequestCompanyRole] = OMIT,
         address: typing.Optional[CreateBusinessProfilesRequestAddress] = OMIT,
+        contact_details: typing.Optional[CreateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
@@ -1639,7 +1673,7 @@ class AsyncRawProfilesClient:
         This request accepts an optional field in the header, `X-idempotence-uuid`. This should be unique for each Profile you create. In the event that the request fails, you should use the same value again when retrying. If the `X-idempotence-uuid` header is not provided and a Profile already exists, then you will receive a response with an HTTP status code `409`.
         {% /admonition %}
 
-        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair - supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
+        See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair, supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
 
         Parameters
         ----------
@@ -1675,6 +1709,9 @@ class AsyncRawProfilesClient:
             Role of person.
 
         address : typing.Optional[CreateBusinessProfilesRequestAddress]
+
+        contact_details : typing.Optional[CreateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
 
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
@@ -1729,6 +1766,9 @@ class AsyncRawProfilesClient:
                 "address": convert_and_respect_annotation_metadata(
                     object_=address, annotation=CreateBusinessProfilesRequestAddress, direction="write"
                 ),
+                "contactDetails": convert_and_respect_annotation_metadata(
+                    object_=contact_details, annotation=CreateBusinessProfilesRequestContactDetails, direction="write"
+                ),
                 "externalCustomerId": external_customer_id,
                 "actorEmail": actor_email,
                 "industryCategories": industry_categories,
@@ -1767,9 +1807,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1822,9 +1862,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1945,9 +1985,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1976,6 +2016,7 @@ class AsyncRawProfilesClient:
         company_type: typing.Optional[UpdateBusinessProfilesRequestCompanyType] = OMIT,
         address: typing.Optional[UpdateBusinessProfilesRequestAddress] = OMIT,
         company_role: typing.Optional[UpdateBusinessProfilesRequestCompanyRole] = OMIT,
+        contact_details: typing.Optional[UpdateBusinessProfilesRequestContactDetails] = OMIT,
         external_customer_id: typing.Optional[str] = OMIT,
         industry_categories: typing.Optional[typing.Sequence[str]] = OMIT,
         first_level_category: typing.Optional[str] = OMIT,
@@ -2034,11 +2075,14 @@ class AsyncRawProfilesClient:
         company_role : typing.Optional[UpdateBusinessProfilesRequestCompanyRole]
             Role of person.
 
+        contact_details : typing.Optional[UpdateBusinessProfilesRequestContactDetails]
+            Optional contact details for the business, separate from the representative's contact details.
+
         external_customer_id : typing.Optional[str]
             An external reference identifier mapping the customer of this profile to your system.
 
         industry_categories : typing.Optional[typing.Sequence[str]]
-            One or more industry categories classifying the business. See [Business Categories](guides/product/kyc/business-categories) for the full list of valid values.
+            One or more industry categories classifying the business. See [Business Categories](/guides/product/kyc/business-categories) for the full list of valid values.
 
         first_level_category : typing.Optional[str]
             Legacy primary [business category](/guides/product/kyc/business-categories). Use `industryCategories` instead. Cannot be combined with `industryCategories`.
@@ -2082,6 +2126,9 @@ class AsyncRawProfilesClient:
                     object_=address, annotation=UpdateBusinessProfilesRequestAddress, direction="write"
                 ),
                 "companyRole": company_role,
+                "contactDetails": convert_and_respect_annotation_metadata(
+                    object_=contact_details, annotation=UpdateBusinessProfilesRequestContactDetails, direction="write"
+                ),
                 "externalCustomerId": external_customer_id,
                 "industryCategories": industry_categories,
                 "firstLevelCategory": first_level_category,
@@ -2113,9 +2160,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2160,9 +2207,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2188,6 +2235,9 @@ class AsyncRawProfilesClient:
         contact_details: typing.Optional[UpdateBusinessRepresentativeProfilesRequestContactDetails] = OMIT,
         date_of_birth: typing.Optional[str] = OMIT,
         actor_email: typing.Optional[str] = OMIT,
+        localized_information: typing.Optional[
+            typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]
+        ] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[None]:
         """
@@ -2232,6 +2282,12 @@ class AsyncRawProfilesClient:
         actor_email : typing.Optional[str]
             Email of the actor.
 
+        localized_information : typing.Optional[typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem]]
+            Optional localized information for the business representative.
+            For Kana names, provide both firstName and lastName entries
+            with localeScriptCode set to Kana.
+            Each combination of key and localeScriptCode must be unique.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2261,6 +2317,11 @@ class AsyncRawProfilesClient:
                 ),
                 "dateOfBirth": date_of_birth,
                 "actorEmail": actor_email,
+                "localizedInformation": convert_and_respect_annotation_metadata(
+                    object_=localized_information,
+                    annotation=typing.Sequence[UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem],
+                    direction="write",
+                ),
             },
             headers={
                 "content-type": "application/json",
@@ -2275,9 +2336,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2427,9 +2488,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2586,9 +2647,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2636,9 +2697,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2686,9 +2747,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -2752,9 +2813,9 @@ class AsyncRawProfilesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

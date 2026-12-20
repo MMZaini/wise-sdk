@@ -13,34 +13,43 @@ export interface V40019 {
 export namespace V40019 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Transaction amount */
-        amount?: number | undefined;
-        /** ID of the balance credited or debited. */
-        balance_id?: (number | bigint) | undefined;
-        /** Transfer category */
-        channel_name?: string | undefined;
-        /** Currency code */
-        currency?: string | undefined;
-        /** When the transaction occurred. */
+        previous_state?: Data.PreviousState | undefined;
+        /** The current state of the user. */
+        current_state?: Data.CurrentState | undefined;
+        /** If the type is `ACCOUNT_SUSPENSION`, it is possible to appeal the deactivation by contacting Wise. */
+        deactivation_type?: Data.DeactivationType | undefined;
+        /** The reason for deactivation. */
+        deactivation_reason?: string | undefined;
+        /** When the user state change occurred. */
         occurred_at?: string | undefined;
-        /** Available balance after current transaction. */
-        post_transaction_balance_amount?: number | undefined;
-        /** Unique identifier for tracking sequence of transaction events. */
-        step_id?: (number | bigint) | undefined;
-        /** Either credit or debit */
-        transaction_type?: string | undefined;
-        /** ID of the transfer. */
-        transfer_reference?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Resource type (always `balance-account`). */
-            type?: string | undefined;
-            /** ID of the account. */
+            /** ID of the user. */
             id?: (number | bigint) | undefined;
-            /** ID of the profile that owns the account. */
-            profile_id?: (number | bigint) | undefined;
+            /** Resource type (always `user`). */
+            type?: string | undefined;
         }
+
+        export const PreviousState = {
+            Active: "ACTIVE",
+            WithdrawOnly: "WITHDRAW_ONLY",
+            Deactivated: "DEACTIVATED",
+        } as const;
+        export type PreviousState = (typeof PreviousState)[keyof typeof PreviousState];
+        /** The current state of the user. */
+        export const CurrentState = {
+            Active: "ACTIVE",
+            WithdrawOnly: "WITHDRAW_ONLY",
+            Deactivated: "DEACTIVATED",
+        } as const;
+        export type CurrentState = (typeof CurrentState)[keyof typeof CurrentState];
+        /** If the type is `ACCOUNT_SUSPENSION`, it is possible to appeal the deactivation by contacting Wise. */
+        export const DeactivationType = {
+            AccountSuspension: "ACCOUNT_SUSPENSION",
+            AccountClosure: "ACCOUNT_CLOSURE",
+        } as const;
+        export type DeactivationType = (typeof DeactivationType)[keyof typeof DeactivationType];
     }
 }

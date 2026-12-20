@@ -12,7 +12,6 @@ if typing.TYPE_CHECKING:
         SubmitDisputesRequestDisclaimer,
         SubmitDisputesRequestScheme,
         SubmitDisputesRequestTransaction,
-        SubmitStepDisputesRequestScheme,
         WithdrawDisputesRequestStatus,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -21,7 +20,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubmitDisputesRequestDisclaimer": ".types",
     "SubmitDisputesRequestScheme": ".types",
     "SubmitDisputesRequestTransaction": ".types",
-    "SubmitStepDisputesRequestScheme": ".types",
     "WithdrawDisputesRequestStatus": ".types",
 }
 
@@ -53,6 +51,5 @@ __all__ = [
     "SubmitDisputesRequestDisclaimer",
     "SubmitDisputesRequestScheme",
     "SubmitDisputesRequestTransaction",
-    "SubmitStepDisputesRequestScheme",
     "WithdrawDisputesRequestStatus",
 ]

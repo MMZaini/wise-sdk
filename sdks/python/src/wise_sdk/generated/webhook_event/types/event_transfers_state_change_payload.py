@@ -8,8 +8,26 @@ import typing
 import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...types.v410data import V410Data
 from ...types.v2004data import V2004Data
 from ...types.v4004data import V4004Data
+
+
+class EventTransfersStateChangePayload_410(UniversalBaseModel):
+    schema_version: typing.Literal["4.1.0"] = "4.1.0"
+    subscription_id: typing.Optional[str] = None
+    event_type: typing.Optional[str] = None
+    sent_at: typing.Optional[dt.datetime] = None
+    data: typing.Optional[V410Data] = None
+
+    if IS_PYDANTIC_V2:
+        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
+    else:
+
+        class Config:
+            frozen = True
+            smart_union = True
+            extra = pydantic.Extra.allow
 
 
 class EventTransfersStateChangePayload_400(UniversalBaseModel):
@@ -47,6 +65,8 @@ class EventTransfersStateChangePayload_200(UniversalBaseModel):
 
 
 EventTransfersStateChangePayload = typing_extensions.Annotated[
-    typing.Union[EventTransfersStateChangePayload_400, EventTransfersStateChangePayload_200],
+    typing.Union[
+        EventTransfersStateChangePayload_410, EventTransfersStateChangePayload_400, EventTransfersStateChangePayload_200
+    ],
     pydantic.Field(discriminator="schema_version"),
 ]

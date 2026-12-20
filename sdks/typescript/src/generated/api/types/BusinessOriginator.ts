@@ -6,16 +6,29 @@ import type * as Wise from "../index.js";
  * Data block to capture payment originator details for a business entity
  */
 export interface BusinessOriginator {
-    /** Unique customer ID in your system. This allows us to uniquely identify each originator */
+    /** Unique customer ID in your system. This allows Wise to identify each originator for compliance purposes. All transfers sent by the same originator must use the same `originator.reference` value. */
     reference: string;
-    /** Data block to capture the originator name details */
+    /** Data block to capture the originator name details. For `BUSINESS` entities, include `fullName`. */
     name: Wise.Name;
-    /** Payment originator business registry number / incorporation number */
+    /**
+     * Payment originator business registry number / incorporation number.
+     *
+     * Required for `BUSINESS` entities, where available, as of 1st July, 2026.
+     *
+     * Where the business entity type does not have an LEI (Legal Entity Identifier) or other applicable business registration code, such as a charity, send `null` for this field. Do not send an empty string.
+     */
     businessRegistrationCode?: string | undefined;
     /** Payment originator business registration date. Required for certain routes (e.g. to UGX) */
     businessRegistrationDate?: string | undefined;
-    /** Payment originator account number */
+    /**
+     * Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:
+     * - The originator account IBAN
+     * - If IBAN is not available, BBAN, or
+     * - If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)
+     *
+     * If payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.
+     */
     accountDetails?: string | undefined;
     /** Payment originator address */
-    address: Wise.Address4;
+    address: Wise.Address5;
 }

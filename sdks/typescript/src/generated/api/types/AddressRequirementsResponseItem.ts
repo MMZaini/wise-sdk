@@ -40,8 +40,8 @@ export namespace AddressRequirementsResponseItem {
                     maxLength?: (number | null) | undefined;
                     /** Regexp validation pattern. */
                     validationRegexp?: (string | null) | undefined;
-                    /** Deprecated. This validation will instead be performed when submitting the request. */
-                    validationAsync?: (string | null) | undefined;
+                    /** Deprecated. This validation is performed when submitting the request. */
+                    validationAsync?: (Item.ValidationAsync | null) | undefined;
                     /** List of allowed values (for select fields). */
                     valuesAllowed?: Item.ValuesAllowed.Item[] | undefined;
                 }
@@ -53,6 +53,31 @@ export namespace AddressRequirementsResponseItem {
                         Select: "select",
                     } as const;
                     export type Type = (typeof Type)[keyof typeof Type];
+
+                    /**
+                     * Deprecated. This validation is performed when submitting the request.
+                     */
+                    export interface ValidationAsync {
+                        /** URL to perform async validation. */
+                        url?: string | undefined;
+                        params?: ValidationAsync.Params.Item[] | undefined;
+                    }
+
+                    export namespace ValidationAsync {
+                        export type Params = Params.Item[];
+
+                        export namespace Params {
+                            export interface Item {
+                                /** Parameter key */
+                                key?: string | undefined;
+                                /** Parameter name */
+                                parameterName?: string | undefined;
+                                /** Indicates whether the parameter is required. */
+                                required?: boolean | undefined;
+                            }
+                        }
+                    }
+
                     export type ValuesAllowed = ValuesAllowed.Item[];
 
                     export namespace ValuesAllowed {

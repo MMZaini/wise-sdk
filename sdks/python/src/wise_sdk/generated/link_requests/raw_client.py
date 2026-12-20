@@ -11,9 +11,11 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..errors.bad_request_error import BadRequestError
+from ..errors.forbidden_error import ForbiddenError
 from ..errors.not_found_error import NotFoundError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..errors.unauthorized_error import UnauthorizedError
+from .types.create_dispute_link_requests_response import CreateDisputeLinkRequestsResponse
 from .types.create_kyc_review_link_requests_response import CreateKycReviewLinkRequestsResponse
 from .types.create_payment_instrument_link_requests_request_method import (
     CreatePaymentInstrumentLinkRequestsRequestMethod,
@@ -31,6 +33,126 @@ class RawLinkRequestsClient:
     def __init__(self, *, client_wrapper: SyncClientWrapper):
         self._client_wrapper = client_wrapper
 
+    def create_dispute(
+        self,
+        *,
+        profile_id: int,
+        redirect_url: str,
+        transaction_id: int,
+        email: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[CreateDisputeLinkRequestsResponse]:
+        """
+        Returns a link that allows a user to complete a dispute creation flow via either a redirect or embedded iframe/webview.
+
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        Parameters
+        ----------
+        profile_id : int
+            The profile ID.
+
+        redirect_url : str
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and disputed transaction IDs.
+
+            For more information, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        transaction_id : int
+            The ID of the card transaction to dispute. It must belong to the given profile.
+
+        email : str
+            The end user's email address, to receive dispute updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[CreateDisputeLinkRequestsResponse]
+            Embedded link request created.
+        """
+        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
+            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
+        )
+        _response = self._client_wrapper.httpx_client.request(
+            f"profiles/{quote_path_param(profile_id)}/embedded-flows/link-requests/spend/disputes",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "redirectUrl": redirect_url,
+                "transactionId": transaction_id,
+                "email": email,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=_request_options_with_retries_disabled,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateDisputeLinkRequestsResponse,
+                    parse_obj_as(
+                        type_=CreateDisputeLinkRequestsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     def create_recipient(
         self,
         *,
@@ -42,7 +164,7 @@ class RawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a recipient creation flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         Parameters
         ----------
@@ -50,10 +172,10 @@ class RawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created recipient ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created recipient ID.
 
-            View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) for more information.
+            For more information, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         target_currency : typing.Optional[str]
             Optional target currency used to start recipient requirements for a specific currency.
@@ -130,9 +252,9 @@ class RawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -157,7 +279,7 @@ class RawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a payment instrument flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         Parameters
         ----------
@@ -165,10 +287,10 @@ class RawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created payment instrument ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created payment instrument ID.
 
-            View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) for more information.
+            For more information, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         method : CreatePaymentInstrumentLinkRequestsRequestMethod
             The method the payment instrument is created for.
@@ -245,9 +367,9 @@ class RawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -272,7 +394,7 @@ class RawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a KYC review flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         Parameters
         ----------
@@ -280,10 +402,10 @@ class RawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and completed KYC review ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and completed KYC review ID.
 
-            View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) for more information.
+            For more information, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         kyc_review_id : str
             The UUID for the KYC review to be completed.
@@ -360,9 +482,9 @@ class RawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -382,7 +504,7 @@ class RawLinkRequestsClient:
         """
         Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.
 
-        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
 
         Parameters
         ----------
@@ -439,9 +561,9 @@ class RawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -460,6 +582,126 @@ class AsyncRawLinkRequestsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
         self._client_wrapper = client_wrapper
 
+    async def create_dispute(
+        self,
+        *,
+        profile_id: int,
+        redirect_url: str,
+        transaction_id: int,
+        email: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[CreateDisputeLinkRequestsResponse]:
+        """
+        Returns a link that allows a user to complete a dispute creation flow via either a redirect or embedded iframe/webview.
+
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        Parameters
+        ----------
+        profile_id : int
+            The profile ID.
+
+        redirect_url : str
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and disputed transaction IDs.
+
+            For more information, see our [Embedded Flows - Dispute Creation guide](/guides/product/embedded-flows/flows/dispute-creation).
+
+        transaction_id : int
+            The ID of the card transaction to dispute. It must belong to the given profile.
+
+        email : str
+            The end user's email address, to receive dispute updates.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[CreateDisputeLinkRequestsResponse]
+            Embedded link request created.
+        """
+        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
+            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
+        )
+        _response = await self._client_wrapper.httpx_client.request(
+            f"profiles/{quote_path_param(profile_id)}/embedded-flows/link-requests/spend/disputes",
+            base_url=self._client_wrapper.get_environment().api,
+            method="POST",
+            json={
+                "redirectUrl": redirect_url,
+                "transactionId": transaction_id,
+                "email": email,
+            },
+            headers={
+                "content-type": "application/json",
+            },
+            request_options=_request_options_with_retries_disabled,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    CreateDisputeLinkRequestsResponse,
+                    parse_obj_as(
+                        type_=CreateDisputeLinkRequestsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 401:
+                raise UnauthorizedError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 403:
+                raise ForbiddenError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
     async def create_recipient(
         self,
         *,
@@ -471,7 +713,7 @@ class AsyncRawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a recipient creation flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         Parameters
         ----------
@@ -479,10 +721,10 @@ class AsyncRawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created recipient ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created recipient ID.
 
-            View [Embedded Flows - Recipient Creation](/guides/product/embedded-flows/flows/recipient-creation) for more information.
+            For more information, see our [Embedded Flows - Recipient Creation guide](/guides/product/embedded-flows/flows/recipient-creation).
 
         target_currency : typing.Optional[str]
             Optional target currency used to start recipient requirements for a specific currency.
@@ -559,9 +801,9 @@ class AsyncRawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -586,7 +828,7 @@ class AsyncRawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a payment instrument flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         Parameters
         ----------
@@ -594,10 +836,10 @@ class AsyncRawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and created payment instrument ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and created payment instrument ID.
 
-            View [Embedded Flows - Payment Instruments](/guides/product/embedded-flows/flows/payment-instrument) for more information.
+            For more information, see our [Embedded Flows - Payment Instruments guide](/guides/product/embedded-flows/flows/payment-instrument).
 
         method : CreatePaymentInstrumentLinkRequestsRequestMethod
             The method the payment instrument is created for.
@@ -674,9 +916,9 @@ class AsyncRawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -701,7 +943,7 @@ class AsyncRawLinkRequestsClient:
         """
         Returns a link that allows a user to complete a KYC review flow via either a redirect or embedded iframe/webview.
 
-        View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) to see what data the frontend is returned upon flow completion.
+        To see what data is returned to the frontend upon flow completion, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         Parameters
         ----------
@@ -709,10 +951,10 @@ class AsyncRawLinkRequestsClient:
             The profile ID.
 
         redirect_url : str
-            URL where the user will be redirected when the flow resolves.
-            This will also include query parameters based on flow completion state and completed KYC review ID.
+            URL where the user is redirected when the flow resolves.
+            This also includes query parameters based on flow completion state and completed KYC review ID.
 
-            View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) for more information.
+            For more information, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
 
         kyc_review_id : str
             The UUID for the KYC review to be completed.
@@ -789,9 +1031,9 @@ class AsyncRawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -811,7 +1053,7 @@ class AsyncRawLinkRequestsClient:
         """
         Retrieves an Embedded Flow configuration by embedded link request ID. Typically this is not needed to be called as its used by the flow itself.
 
-        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For an example flow, see the [Embedded Flows guide](/guides/product/embedded-flows/index.md#hosted-recipient-creation-flow).
+        Embedded Flows uses this endpoint to load the configuration for a previously created link request. For example flows, see the [Embedded Flows guides](/guides/product/embedded-flows).
 
         Parameters
         ----------
@@ -868,9 +1110,9 @@ class AsyncRawLinkRequestsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

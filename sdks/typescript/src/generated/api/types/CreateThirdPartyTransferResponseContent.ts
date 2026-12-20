@@ -16,7 +16,7 @@ export interface CreateThirdPartyTransferResponseContent {
     sourceAccount?: (number | bigint) | undefined;
     /** Quote ID */
     quote?: string | undefined;
-    /** Transfer current status. See [Tracking Transfers](https://docs.wise.com/guides/product/send-money/tracking-transfers) for all possible statuses. */
+    /** Transfer current status. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for all possible statuses. */
     status?: string | undefined;
     /** Exchange rate value */
     rate?: number | undefined;
@@ -38,4 +38,6 @@ export interface CreateThirdPartyTransferResponseContent {
     originalTransferId?: string | undefined;
     /** Timestamp when transfer was created. */
     created?: string | undefined;
+    /** Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one. */
+    payinSessionId?: string | undefined;
 }

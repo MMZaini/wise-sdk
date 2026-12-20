@@ -5,7 +5,7 @@ import type * as Wise from "../../../index.js";
 export type EventIncomingTransferCreditedPayload = Wise.EventIncomingTransferCreditedPayload._400;
 
 export namespace EventIncomingTransferCreditedPayload {
-    export interface _400 extends Wise.V40027 {
+    export interface _400 extends Wise.V40029 {
         schema_version: "4.0.0";
     }
 }

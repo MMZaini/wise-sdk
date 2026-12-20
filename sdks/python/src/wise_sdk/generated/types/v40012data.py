@@ -5,47 +5,135 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40012data_closing_reason import V40012DataClosingReason
+from .v40012data_billing_amount import V40012DataBillingAmount
+from .v40012data_credits_item import V40012DataCreditsItem
+from .v40012data_debits_item import V40012DataDebitsItem
+from .v40012data_fees_item import V40012DataFeesItem
+from .v40012data_merchant import V40012DataMerchant
+from .v40012data_relay_authorisation_data import V40012DataRelayAuthorisationData
 from .v40012data_resource import V40012DataResource
-from .v40012data_state import V40012DataState
+from .v40012data_transaction_amount import V40012DataTransactionAmount
+from .v40012data_transaction_amount_with_fees import V40012DataTransactionAmountWithFees
 
 
 class V40012Data(UniversalBaseModel):
     resource: typing.Optional[V40012DataResource] = None
-    amount: typing.Optional[float] = pydantic.Field(default=None)
+    transaction_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Amount that exceeded the hold limit.
-    """
-
-    currency: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Currency code (ISO 4217) of the breach amount.
+    ID of the transaction.
     """
 
-    state: typing.Optional[V40012DataState] = pydantic.Field(default=None)
+    transaction_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current state of the breach.
+    Type of the transaction. Possible values:
+    - `ACCOUNT_CREDIT` - Receiving money on the card, excluding Visa OCT or Mastercard MoneySend.
+    - `ACCOUNT_FUNDING` - Sending money to another card or e-wallet.
+    - `CASH_ADVANCE` - Cash disbursement.
+    - `CASH_WITHDRAWAL` - ATM withdrawal.
+    - `CHARGEBACK` - Currently unused. Reserved for future use.
+    - `CREDIT_TRANSACTION` - Visa OCT and Mastercard MoneySend.
+    - `ECOM_PURCHASE` - Online purchase.
+    - `POS_PURCHASE` - Purchase via a POS terminal.
+    - `REFUND` - Partial or full refund of an existing card transaction.
     """
 
-    closing_reason: typing.Optional[V40012DataClosingReason] = pydantic.Field(default=None)
+    transaction_step_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Reason the breach was closed. Null if state is `OPEN`.
+    Step type of the transaction. Possible values:
+    - `AUTH` - Transaction authorization which is usually the first step.
+    - `PARTIAL_REVERSAL` - Transaction has been partially reversed.
+    - `FULL_REVERSAL` - Transaction has been fully reversed.
+    - `CAPTURE` - Transaction has been captured.
+    - `SETTLE` - Currently unused. Reserved for future use.
+    - `REFUND` - Currently unused. Reserved for future use.
+    - `RECONCILIATION` - Currently unused. Reserved for future use.
     """
 
-    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    transaction_state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Timestamp when the breach was created (ISO 8601).
+    The current state of the transaction. Possible values:
+    - `IN_PROGRESS` - The transaction is still in progress.
+    - `COMPLETED` - The transaction is completed.
+    - `DECLINED` - The transaction has been declined.
+    - `CANCELLED` - The transaction has been cancelled.
+    - `UNKNOWN` - Default fallback status.
     """
 
-    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    decline_reason: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Timestamp when the breach was last updated (ISO 8601).
+    Code of the decline reason if applicable.
+    """
+
+    detailed_decline_reason: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Code of the detailed decline reason if applicable. See list of [card transaction decline reasons](/api-reference/card-transaction#card-transaction-detailed-decline-reasons).
+    """
+
+    creation_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    When the transaction was created.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    Timestamp when the event occurred (ISO 8601). Use this field to reconcile out-of-order events.
+    When the transaction state change occurred.
     """
+
+    purge_time: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Time at which reserved funds will be released after the authorisation hold expires.
+    """
+
+    transaction_amount: typing.Optional[V40012DataTransactionAmount] = None
+    fees: typing.Optional[typing.List[V40012DataFeesItem]] = pydantic.Field(default=None)
+    """
+    Array of fees
+    """
+
+    transaction_amount_with_fees: typing.Optional[V40012DataTransactionAmountWithFees] = None
+    billing_amount: typing.Optional[V40012DataBillingAmount] = None
+    merchant: typing.Optional[V40012DataMerchant] = None
+    authorisation_method: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Authorisation method
+    """
+
+    approval_code: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Also called authorization code. This can be used to prove ownership of a customer's card/account to a merchant.
+    """
+
+    arn: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Acquirer reference number
+    """
+
+    pin_validation_result: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    PIN validation result. Possible values:
+    - `ONLINE_PIN_VALIDATED`
+    - `ONLINE_PIN_INVALID`
+    - `OFFLINE_PIN_VALIDATED`
+    - `OFFLINE_PIN_INVALID`
+    - `NOT_RECEIVED`
+    """
+
+    balance_channel_reference_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Balance channel reference ID associated with the card transaction.
+    """
+
+    debits: typing.Optional[typing.List[V40012DataDebitsItem]] = pydantic.Field(default=None)
+    """
+    Array of debits. Note that the debits list is a non-aggregated list of debit movements, meaning that the `balance_id` is not unique in the list. For example, a cancelled transaction may have a list of 2 debits where the absolute values of `debited_amount.value`, `for_amount.value` and `fee.value` are the same, but one is the negation of the other due to a reservation (first debit) which was then released (second debit with negated amounts). In this case, you can choose to perform the aggregation in your system or display the full list of debits to the end customer.
+    """
+
+    credits: typing.Optional[typing.List[V40012DataCreditsItem]] = pydantic.Field(default=None)
+    """
+    Array of credits
+    """
+
+    relay_authorisation_data: typing.Optional[V40012DataRelayAuthorisationData] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

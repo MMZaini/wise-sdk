@@ -13,7 +13,7 @@ export interface V2004 {
 export namespace V2004 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Current transfer status. See [Transfer Statuses](/guides/product/send-money/tracking-transfers) for possible values. */
+        /** Current transfer status. See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for possible values. */
         current_state?: string | undefined;
         /** Previous transfer status. Note that this will be null for newly created transfers. */
         previous_state?: (string | null) | undefined;

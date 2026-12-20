@@ -90,10 +90,7 @@ export class DigitalWalletsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -189,10 +186,7 @@ export class DigitalWalletsClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 case 500:
                     throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
                 default:
@@ -213,7 +207,7 @@ export class DigitalWalletsClient {
     }
 
     /**
-     * Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning.
+     * Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning. It returns the issuer opaque payment card (OPC), an encrypted payload containing the card details, which your app passes unchanged to Google's SDK. It is used in both Unified Android Push Provisioning and the Deprecated Token Service Provider (TSP) OPC-only flow. Unified Android Push Provisioning also uses [Push provisioning Google OPC](/api-reference/digital-wallet/pushprovisioninggoogleopcpost).
      *
      * {% admonition type="warning" %}
      * This API is not available for sandbox testing.
@@ -284,10 +278,7 @@ export class DigitalWalletsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -302,6 +293,97 @@ export class DigitalWalletsClient {
             _response.rawResponse,
             "POST",
             "/twcard-data/v1/push-provisioning/encrypted-payload/google-pay",
+        );
+    }
+
+    /**
+     * Returns the Google opaque payment card (OPC) needed for Unified Android Push Provisioning. It lets Google save the card to the user's Google account. The OPC is an encrypted payload containing the card details: do not parse or modify it, and pass it unchanged to Google's SDK.
+     *
+     * Use this together with [Push provisioning for Google Pay](/api-reference/digital-wallet/pushprovisioninggooglepayget), which returns the issuer OPC. For Unified Android Push Provisioning, see the [Digital wallets guide](/guides/product/issue-cards/card-digital-wallet#unified-android-push-provisioning).
+     *
+     * {% admonition type="warning" %}
+     * This API is not available for sandbox testing.
+     * {% /admonition %}
+     *
+     * @param {Wise.GetGoogleOpcPayloadDigitalWalletsRequest} request
+     * @param {DigitalWalletsClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.digitalWallets.getGoogleOpcPayload({
+     *         "x-tw-twcard-card-token": "a3f90c98-1cd1-4488-9050-2e32c696f8fa",
+     *         googleServerSessionId: "d1c3b8e2-5f0a-4c7e-9a41-6b2f7e8d9c10"
+     *     })
+     */
+    public getGoogleOpcPayload(
+        request: Wise.GetGoogleOpcPayloadDigitalWalletsRequest,
+        requestOptions?: DigitalWalletsClient.RequestOptions,
+    ): core.HttpResponsePromise<Wise.GetGoogleOpcPayloadDigitalWalletsResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__getGoogleOpcPayload(request, requestOptions));
+    }
+
+    private async __getGoogleOpcPayload(
+        request: Wise.GetGoogleOpcPayloadDigitalWalletsRequest,
+        requestOptions?: DigitalWalletsClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Wise.GetGoogleOpcPayloadDigitalWalletsResponse>> {
+        const { "x-tw-twcard-card-token": twTwcardCardToken, ..._body } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "x-tw-twcard-card-token": twTwcardCardToken,
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).cards,
+                "twcard-data/v1/push-provisioning/encrypted-payload/google-opc",
+            ),
+            method: "POST",
+            headers: _headers,
+            contentType: "application/json",
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "json",
+            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return {
+                data: _response.body as Wise.GetGoogleOpcPayloadDigitalWalletsResponse,
+                rawResponse: _response.rawResponse,
+            };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "POST",
+            "/twcard-data/v1/push-provisioning/encrypted-payload/google-opc",
         );
     }
 
@@ -378,10 +460,7 @@ export class DigitalWalletsClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

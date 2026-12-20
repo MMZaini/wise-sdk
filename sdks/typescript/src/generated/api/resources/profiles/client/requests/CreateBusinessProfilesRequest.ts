@@ -15,6 +15,10 @@
  *             countryIso3Code: "gbr",
  *             postCode: "11111"
  *         },
+ *         contactDetails: {
+ *             email: "contact@innovate-solutions.co.uk",
+ *             phoneNumber: "+441617891234"
+ *         },
  *         externalCustomerId: "67890-biz-acct",
  *         actorEmail: "biz-acct@abcl.com",
  *         industryCategories: ["SOFTWARE_DEVELOPMENT_PUBLISHING", "IT_CONSULTANCY_TECHNICAL_SUPPORT_SERVICES"],
@@ -41,7 +45,16 @@
  *                 email: "o.wilson@example.com",
  *                 phoneNumber: "+3725064992"
  *             },
- *             dateOfBirth: "1977-07-01"
+ *             dateOfBirth: "1977-07-01",
+ *             localizedInformation: [{
+ *                     key: "firstName",
+ *                     value: "\u30AA\u30EA\u30D0\u30FC",
+ *                     localeScriptCode: "Kana"
+ *                 }, {
+ *                     key: "lastName",
+ *                     value: "\u30A6\u30A3\u30EB\u30BD\u30F3",
+ *                     localeScriptCode: "Kana"
+ *                 }]
  *         }
  *     }
  *
@@ -58,6 +71,10 @@
  *             countryIso2Code: "gb",
  *             countryIso3Code: "gbr",
  *             postCode: "11111"
+ *         },
+ *         contactDetails: {
+ *             email: "contact@innovate-solutions.co.uk",
+ *             phoneNumber: "+441617891234"
  *         },
  *         externalCustomerId: "67890-biz-acct",
  *         actorEmail: "biz-acct@abcl.com",
@@ -100,6 +117,8 @@ export interface CreateBusinessProfilesRequest {
     /** Role of person. */
     companyRole?: CreateBusinessProfilesRequest.CompanyRole;
     address?: CreateBusinessProfilesRequest.Address;
+    /** Optional contact details for the business, separate from the representative's contact details. */
+    contactDetails?: CreateBusinessProfilesRequest.ContactDetails;
     /** An external reference identifier mapping the customer of this profile to your system. */
     externalCustomerId?: string;
     /** Email of the actor. */
@@ -164,6 +183,16 @@ export namespace CreateBusinessProfilesRequest {
         stateCode?: string | undefined;
     }
 
+    /**
+     * Optional contact details for the business, separate from the representative's contact details.
+     */
+    export interface ContactDetails {
+        /** Contact email address for the business. */
+        email: string;
+        /** Contact phone number for the business. */
+        phoneNumber: string;
+    }
+
     export type OperationalAddresses = OperationalAddresses.Item[];
 
     export namespace OperationalAddresses {
@@ -193,6 +222,13 @@ export namespace CreateBusinessProfilesRequest {
         contactDetails?: BusinessRepresentative.ContactDetails | undefined;
         /** Date of birth. Required unless Business Representative ID is provided. */
         dateOfBirth?: string | undefined;
+        /**
+         * Optional localized information for the business representative.
+         * For Kana names, provide both firstName and lastName entries
+         * with localeScriptCode set to Kana.
+         * Each combination of key and localeScriptCode must be unique.
+         */
+        localizedInformation?: BusinessRepresentative.LocalizedInformation.Item[] | undefined;
     }
 
     export namespace BusinessRepresentative {
@@ -214,6 +250,19 @@ export namespace CreateBusinessProfilesRequest {
             email?: string | undefined;
             /** Contact phone number in international phone number format. Required unless Business Representative ID is provided. */
             phoneNumber?: string | undefined;
+        }
+
+        export type LocalizedInformation = LocalizedInformation.Item[];
+
+        export namespace LocalizedInformation {
+            export interface Item {
+                /** Name of the field being localized. */
+                key: string;
+                /** Localized value of the field. */
+                value: string;
+                /** Script code for the localized value. */
+                localeScriptCode: string;
+            }
         }
     }
 }

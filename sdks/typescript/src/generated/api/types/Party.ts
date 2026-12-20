@@ -6,7 +6,7 @@ export interface Party {
     /** Party name. */
     name?: string | undefined;
     /** Party address. */
-    address?: Wise.Address5 | undefined;
+    address?: Wise.Address6 | undefined;
     /** An IBAN, BBAN, AccountId, or another account descriptor. */
     account?: string | undefined;
     bank_details?: Wise.BankDetails2 | undefined;

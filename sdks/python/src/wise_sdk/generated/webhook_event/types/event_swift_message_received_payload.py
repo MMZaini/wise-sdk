@@ -7,7 +7,7 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from ...types.v40024data import V40024Data
+from ...types.v40026data import V40026Data
 
 
 class EventSwiftMessageReceivedPayload_400(UniversalBaseModel):
@@ -15,7 +15,7 @@ class EventSwiftMessageReceivedPayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40024Data] = None
+    data: typing.Optional[V40026Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

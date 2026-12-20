@@ -13,6 +13,7 @@ from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..quote.types.quote import Quote
+from .types.create_quotes_request_creation_context import CreateQuotesRequestCreationContext
 from .types.create_quotes_request_payment_metadata import CreateQuotesRequestPaymentMetadata
 from .types.create_quotes_request_pricing_configuration import CreateQuotesRequestPricingConfiguration
 from .types.create_unauthenticated_quotes_request_pricing_configuration import (
@@ -116,9 +117,9 @@ class RawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -143,6 +144,7 @@ class RawQuotesClient:
         target_account: typing.Optional[int] = OMIT,
         pay_out: typing.Optional[str] = OMIT,
         preferred_pay_in: typing.Optional[str] = OMIT,
+        creation_context: typing.Optional[CreateQuotesRequestCreationContext] = OMIT,
         payment_metadata: typing.Optional[CreateQuotesRequestPaymentMetadata] = OMIT,
         pricing_configuration: typing.Optional[CreateQuotesRequestPricingConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -183,6 +185,10 @@ class RawQuotesClient:
         Omitting `transferNature` will not prevent the transfer from being created or even funded. However, when attempting to process the transfer, it will be blocked and the money will be refunded to the sender.
         {% /admonition %}
 
+        #### Creating quote for batch payment transfers
+
+        For batch transfers that will be funded by payin session, you must include the `creationContext` field in the request body, or the payin session feature cannot be used to fund the transfer. The transfer will ultimately be blocked and money refunded to the sender.
+
         #### Pricing configuration
 
         When creating or updating a quote, partners with [flexible partner pricing](/guides/product/send-money/quotes/pricing) enabled can override the pricing configuration dynamically.
@@ -217,6 +223,9 @@ class RawQuotesClient:
         preferred_pay_in : typing.Optional[str]
             _Optional_. Preferred payin method. Use `BANK_TRANSFER` to return this method at the top of the response's results.
 
+        creation_context : typing.Optional[CreateQuotesRequestCreationContext]
+            Used to pass additional metadata about the intended transfer.
+
         payment_metadata : typing.Optional[CreateQuotesRequestPaymentMetadata]
             _Optional_. Used to pass additional metadata about the intended transfer.
 
@@ -246,6 +255,9 @@ class RawQuotesClient:
                 "targetAccount": target_account,
                 "payOut": pay_out,
                 "preferredPayIn": preferred_pay_in,
+                "creationContext": convert_and_respect_annotation_metadata(
+                    object_=creation_context, annotation=CreateQuotesRequestCreationContext, direction="write"
+                ),
                 "paymentMetadata": convert_and_respect_annotation_metadata(
                     object_=payment_metadata, annotation=CreateQuotesRequestPaymentMetadata, direction="write"
                 ),
@@ -273,9 +285,9 @@ class RawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -331,9 +343,9 @@ class RawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -447,9 +459,9 @@ class RawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -554,9 +566,9 @@ class AsyncRawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -581,6 +593,7 @@ class AsyncRawQuotesClient:
         target_account: typing.Optional[int] = OMIT,
         pay_out: typing.Optional[str] = OMIT,
         preferred_pay_in: typing.Optional[str] = OMIT,
+        creation_context: typing.Optional[CreateQuotesRequestCreationContext] = OMIT,
         payment_metadata: typing.Optional[CreateQuotesRequestPaymentMetadata] = OMIT,
         pricing_configuration: typing.Optional[CreateQuotesRequestPricingConfiguration] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
@@ -621,6 +634,10 @@ class AsyncRawQuotesClient:
         Omitting `transferNature` will not prevent the transfer from being created or even funded. However, when attempting to process the transfer, it will be blocked and the money will be refunded to the sender.
         {% /admonition %}
 
+        #### Creating quote for batch payment transfers
+
+        For batch transfers that will be funded by payin session, you must include the `creationContext` field in the request body, or the payin session feature cannot be used to fund the transfer. The transfer will ultimately be blocked and money refunded to the sender.
+
         #### Pricing configuration
 
         When creating or updating a quote, partners with [flexible partner pricing](/guides/product/send-money/quotes/pricing) enabled can override the pricing configuration dynamically.
@@ -655,6 +672,9 @@ class AsyncRawQuotesClient:
         preferred_pay_in : typing.Optional[str]
             _Optional_. Preferred payin method. Use `BANK_TRANSFER` to return this method at the top of the response's results.
 
+        creation_context : typing.Optional[CreateQuotesRequestCreationContext]
+            Used to pass additional metadata about the intended transfer.
+
         payment_metadata : typing.Optional[CreateQuotesRequestPaymentMetadata]
             _Optional_. Used to pass additional metadata about the intended transfer.
 
@@ -684,6 +704,9 @@ class AsyncRawQuotesClient:
                 "targetAccount": target_account,
                 "payOut": pay_out,
                 "preferredPayIn": preferred_pay_in,
+                "creationContext": convert_and_respect_annotation_metadata(
+                    object_=creation_context, annotation=CreateQuotesRequestCreationContext, direction="write"
+                ),
                 "paymentMetadata": convert_and_respect_annotation_metadata(
                     object_=payment_metadata, annotation=CreateQuotesRequestPaymentMetadata, direction="write"
                 ),
@@ -711,9 +734,9 @@ class AsyncRawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -769,9 +792,9 @@ class AsyncRawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -885,9 +908,9 @@ class AsyncRawQuotesClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

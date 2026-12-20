@@ -19,6 +19,7 @@ from .types.activate_payment_token_digital_wallets_request_activation import (
     ActivatePaymentTokenDigitalWalletsRequestActivation,
 )
 from .types.get_apple_pay_payload_digital_wallets_response import GetApplePayPayloadDigitalWalletsResponse
+from .types.get_google_opc_payload_digital_wallets_response import GetGoogleOpcPayloadDigitalWalletsResponse
 from .types.get_google_pay_payload_digital_wallets_response import GetGooglePayPayloadDigitalWalletsResponse
 from .types.list_payment_tokens_digital_wallets_request_wallet_names_item import (
     ListPaymentTokensDigitalWalletsRequestWalletNamesItem,
@@ -96,9 +97,9 @@ class RawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -204,9 +205,9 @@ class RawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -240,7 +241,7 @@ class RawDigitalWalletsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[GetGooglePayPayloadDigitalWalletsResponse]:
         """
-        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning.
+        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning. It returns the issuer opaque payment card (OPC), an encrypted payload containing the card details, which your app passes unchanged to Google's SDK. It is used in both Unified Android Push Provisioning and the Deprecated Token Service Provider (TSP) OPC-only flow. Unified Android Push Provisioning also uses [Push provisioning Google OPC](/api-reference/digital-wallet/pushprovisioninggoogleopcpost).
 
         {% admonition type="warning" %}
         This API is not available for sandbox testing.
@@ -297,9 +298,88 @@ class RawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_google_opc_payload(
+        self,
+        *,
+        tw_twcard_card_token: str,
+        google_server_session_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[GetGoogleOpcPayloadDigitalWalletsResponse]:
+        """
+        Returns the Google opaque payment card (OPC) needed for Unified Android Push Provisioning. It lets Google save the card to the user's Google account. The OPC is an encrypted payload containing the card details: do not parse or modify it, and pass it unchanged to Google's SDK.
+
+        Use this together with [Push provisioning for Google Pay](/api-reference/digital-wallet/pushprovisioninggooglepayget), which returns the issuer OPC. For Unified Android Push Provisioning, see the [Digital wallets guide](/guides/product/issue-cards/card-digital-wallet#unified-android-push-provisioning).
+
+        {% admonition type="warning" %}
+        This API is not available for sandbox testing.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        tw_twcard_card_token : str
+            The card token identifying which card to retrieve the Google OPC for.
+
+        google_server_session_id : str
+            Server session ID as received in the Google SDK during the push provisioning flow.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[GetGoogleOpcPayloadDigitalWalletsResponse]
+            Google OPC for Google Pay.
+        """
+        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
+            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
+        )
+        _response = self._client_wrapper.httpx_client.request(
+            "twcard-data/v1/push-provisioning/encrypted-payload/google-opc",
+            base_url=self._client_wrapper.get_environment().cards,
+            method="POST",
+            json={
+                "googleServerSessionId": google_server_session_id,
+            },
+            headers={
+                "content-type": "application/json",
+                "x-tw-twcard-card-token": str(tw_twcard_card_token) if tw_twcard_card_token is not None else None,
+            },
+            request_options=_request_options_with_retries_disabled,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetGoogleOpcPayloadDigitalWalletsResponse,
+                    parse_obj_as(
+                        type_=GetGoogleOpcPayloadDigitalWalletsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -384,9 +464,9 @@ class RawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -467,9 +547,9 @@ class AsyncRawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -575,9 +655,9 @@ class AsyncRawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -611,7 +691,7 @@ class AsyncRawDigitalWalletsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[GetGooglePayPayloadDigitalWalletsResponse]:
         """
-        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning.
+        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning. It returns the issuer opaque payment card (OPC), an encrypted payload containing the card details, which your app passes unchanged to Google's SDK. It is used in both Unified Android Push Provisioning and the Deprecated Token Service Provider (TSP) OPC-only flow. Unified Android Push Provisioning also uses [Push provisioning Google OPC](/api-reference/digital-wallet/pushprovisioninggoogleopcpost).
 
         {% admonition type="warning" %}
         This API is not available for sandbox testing.
@@ -668,9 +748,88 @@ class AsyncRawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_google_opc_payload(
+        self,
+        *,
+        tw_twcard_card_token: str,
+        google_server_session_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[GetGoogleOpcPayloadDigitalWalletsResponse]:
+        """
+        Returns the Google opaque payment card (OPC) needed for Unified Android Push Provisioning. It lets Google save the card to the user's Google account. The OPC is an encrypted payload containing the card details: do not parse or modify it, and pass it unchanged to Google's SDK.
+
+        Use this together with [Push provisioning for Google Pay](/api-reference/digital-wallet/pushprovisioninggooglepayget), which returns the issuer OPC. For Unified Android Push Provisioning, see the [Digital wallets guide](/guides/product/issue-cards/card-digital-wallet#unified-android-push-provisioning).
+
+        {% admonition type="warning" %}
+        This API is not available for sandbox testing.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        tw_twcard_card_token : str
+            The card token identifying which card to retrieve the Google OPC for.
+
+        google_server_session_id : str
+            Server session ID as received in the Google SDK during the push provisioning flow.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[GetGoogleOpcPayloadDigitalWalletsResponse]
+            Google OPC for Google Pay.
+        """
+        _request_options_with_retries_disabled: typing.Optional[RequestOptions] = (
+            {**request_options, "max_retries": 0} if request_options is not None else {"max_retries": 0}
+        )
+        _response = await self._client_wrapper.httpx_client.request(
+            "twcard-data/v1/push-provisioning/encrypted-payload/google-opc",
+            base_url=self._client_wrapper.get_environment().cards,
+            method="POST",
+            json={
+                "googleServerSessionId": google_server_session_id,
+            },
+            headers={
+                "content-type": "application/json",
+                "x-tw-twcard-card-token": str(tw_twcard_card_token) if tw_twcard_card_token is not None else None,
+            },
+            request_options=_request_options_with_retries_disabled,
+            omit=OMIT,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    GetGoogleOpcPayloadDigitalWalletsResponse,
+                    parse_obj_as(
+                        type_=GetGoogleOpcPayloadDigitalWalletsResponse,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -755,9 +914,9 @@ class AsyncRawDigitalWalletsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

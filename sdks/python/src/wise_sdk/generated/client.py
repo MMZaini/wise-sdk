@@ -37,11 +37,14 @@ if typing.TYPE_CHECKING:
     from .oauth.client import AsyncOauthClient, OauthClient
     from .payin_deposit_details.client import AsyncPayinDepositDetailsClient, PayinDepositDetailsClient
     from .payins.client import AsyncPayinsClient, PayinsClient
+    from .payment_instruments.client import AsyncPaymentInstrumentsClient, PaymentInstrumentsClient
     from .profiles.client import AsyncProfilesClient, ProfilesClient
     from .quotes.client import AsyncQuotesClient, QuotesClient
     from .rates.client import AsyncRatesClient, RatesClient
     from .recipients.client import AsyncRecipientsClient, RecipientsClient
+    from .saml.client import AsyncSamlClient, SamlClient
     from .sca.client import AsyncScaClient, ScaClient
+    from .settlement.client import AsyncSettlementClient, SettlementClient
     from .simulations.client import AsyncSimulationsClient, SimulationsClient
     from .spend_controls.client import AsyncSpendControlsClient, SpendControlsClient
     from .spend_limits.client import AsyncSpendLimitsClient, SpendLimitsClient
@@ -164,15 +167,18 @@ class WiseClient:
         self._link_requests: typing.Optional[LinkRequestsClient] = None
         self._multi_currency_accounts: typing.Optional[MultiCurrencyAccountsClient] = None
         self._oauth: typing.Optional[OauthClient] = None
+        self._saml: typing.Optional[SamlClient] = None
         self._sca: typing.Optional[ScaClient] = None
         self._cases: typing.Optional[CasesClient] = None
         self._payins: typing.Optional[PayinsClient] = None
+        self._payment_instruments: typing.Optional[PaymentInstrumentsClient] = None
         self._payin_deposit_details: typing.Optional[PayinDepositDetailsClient] = None
         self._profiles: typing.Optional[ProfilesClient] = None
         self._digital_wallets: typing.Optional[DigitalWalletsClient] = None
         self._quotes: typing.Optional[QuotesClient] = None
         self._rates: typing.Optional[RatesClient] = None
         self._recipients: typing.Optional[RecipientsClient] = None
+        self._settlement: typing.Optional[SettlementClient] = None
         self._simulations: typing.Optional[SimulationsClient] = None
         self._spend_controls: typing.Optional[SpendControlsClient] = None
         self._spend_limits: typing.Optional[SpendLimitsClient] = None
@@ -367,6 +373,14 @@ class WiseClient:
         return self._oauth
 
     @property
+    def saml(self):
+        if self._saml is None:
+            from .saml.client import SamlClient  # noqa: E402
+
+            self._saml = SamlClient(client_wrapper=self._client_wrapper)
+        return self._saml
+
+    @property
     def sca(self):
         if self._sca is None:
             from .sca.client import ScaClient  # noqa: E402
@@ -389,6 +403,14 @@ class WiseClient:
 
             self._payins = PayinsClient(client_wrapper=self._client_wrapper)
         return self._payins
+
+    @property
+    def payment_instruments(self):
+        if self._payment_instruments is None:
+            from .payment_instruments.client import PaymentInstrumentsClient  # noqa: E402
+
+            self._payment_instruments = PaymentInstrumentsClient(client_wrapper=self._client_wrapper)
+        return self._payment_instruments
 
     @property
     def payin_deposit_details(self):
@@ -437,6 +459,14 @@ class WiseClient:
 
             self._recipients = RecipientsClient(client_wrapper=self._client_wrapper)
         return self._recipients
+
+    @property
+    def settlement(self):
+        if self._settlement is None:
+            from .settlement.client import SettlementClient  # noqa: E402
+
+            self._settlement = SettlementClient(client_wrapper=self._client_wrapper)
+        return self._settlement
 
     @property
     def simulations(self):
@@ -635,15 +665,18 @@ class AsyncWiseClient:
         self._link_requests: typing.Optional[AsyncLinkRequestsClient] = None
         self._multi_currency_accounts: typing.Optional[AsyncMultiCurrencyAccountsClient] = None
         self._oauth: typing.Optional[AsyncOauthClient] = None
+        self._saml: typing.Optional[AsyncSamlClient] = None
         self._sca: typing.Optional[AsyncScaClient] = None
         self._cases: typing.Optional[AsyncCasesClient] = None
         self._payins: typing.Optional[AsyncPayinsClient] = None
+        self._payment_instruments: typing.Optional[AsyncPaymentInstrumentsClient] = None
         self._payin_deposit_details: typing.Optional[AsyncPayinDepositDetailsClient] = None
         self._profiles: typing.Optional[AsyncProfilesClient] = None
         self._digital_wallets: typing.Optional[AsyncDigitalWalletsClient] = None
         self._quotes: typing.Optional[AsyncQuotesClient] = None
         self._rates: typing.Optional[AsyncRatesClient] = None
         self._recipients: typing.Optional[AsyncRecipientsClient] = None
+        self._settlement: typing.Optional[AsyncSettlementClient] = None
         self._simulations: typing.Optional[AsyncSimulationsClient] = None
         self._spend_controls: typing.Optional[AsyncSpendControlsClient] = None
         self._spend_limits: typing.Optional[AsyncSpendLimitsClient] = None
@@ -838,6 +871,14 @@ class AsyncWiseClient:
         return self._oauth
 
     @property
+    def saml(self):
+        if self._saml is None:
+            from .saml.client import AsyncSamlClient  # noqa: E402
+
+            self._saml = AsyncSamlClient(client_wrapper=self._client_wrapper)
+        return self._saml
+
+    @property
     def sca(self):
         if self._sca is None:
             from .sca.client import AsyncScaClient  # noqa: E402
@@ -860,6 +901,14 @@ class AsyncWiseClient:
 
             self._payins = AsyncPayinsClient(client_wrapper=self._client_wrapper)
         return self._payins
+
+    @property
+    def payment_instruments(self):
+        if self._payment_instruments is None:
+            from .payment_instruments.client import AsyncPaymentInstrumentsClient  # noqa: E402
+
+            self._payment_instruments = AsyncPaymentInstrumentsClient(client_wrapper=self._client_wrapper)
+        return self._payment_instruments
 
     @property
     def payin_deposit_details(self):
@@ -908,6 +957,14 @@ class AsyncWiseClient:
 
             self._recipients = AsyncRecipientsClient(client_wrapper=self._client_wrapper)
         return self._recipients
+
+    @property
+    def settlement(self):
+        if self._settlement is None:
+            from .settlement.client import AsyncSettlementClient  # noqa: E402
+
+            self._settlement = AsyncSettlementClient(client_wrapper=self._client_wrapper)
+        return self._settlement
 
     @property
     def simulations(self):
