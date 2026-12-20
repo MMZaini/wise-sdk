@@ -26,6 +26,13 @@ and errors from the upstream statement operation and gives it a binary response.
 The generated input lives in ignored `fern/.generated/`; the official snapshot
 remains unchanged.
 
+The temporary input keeps the two required settlement headers as endpoint
+parameters. Fern skips those parameters if the same headers are also declared as
+API keys, so the generator input omits the duplicate security schemes. The
+endpoint inventory retains the upstream requirements. SAML metadata is decoded
+as text so Fern returns the XML document. The clients request the original
+`application/samlmetadata+xml` media type.
+
 The Fern CLI and both generator versions are pinned. `scripts/postprocess.mjs`
 contains checked, idempotent fixes for generator defects, response handling,
 serialization and read-only retries. A changed patch target fails generation.

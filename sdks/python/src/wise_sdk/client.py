@@ -44,11 +44,17 @@ def _token_value(access_token):
 
 class _RequestGuard:
     def __init__(self, environment, access_token, client_id, client_secret):
+        self.api = str(httpx.URL(environment.api))
         self.origins = {(url.scheme, url.host, url.port) for url in (httpx.URL(environment.api), httpx.URL(environment.cards))}
         self.access_token, self.client_id, self.client_secret = access_token, client_id, client_secret
 
     def token(self, url):
-        return None if httpx.URL(url).path.endswith("/oauth/token") else _token_value(self.access_token)
+        endpoint = str(httpx.URL(url)).partition("?")[0]
+        if endpoint in (f"{self.api}/oauth/token", f"{self.api}/saml2/metadata", f"{self.api}/login/saml2/sso"):
+            return None
+        if endpoint.startswith(f"{self.api}/saml2/authenticate/"):
+            return None
+        return _token_value(self.access_token)
 
     def prepare(self, http, method, url, kwargs, token):
         if kwargs.get("timeout") is None:
@@ -59,7 +65,10 @@ class _RequestGuard:
         if (request.url.scheme, request.url.host, request.url.port) not in self.origins or request.url.username or request.url.password:
             raise ValueError("Unexpected request origin")
         request.headers.pop("authorization", None)
-        if request.url.path.endswith("/oauth/token"):
+        endpoint = str(request.url).partition("?")[0]
+        if endpoint == f"{self.api}/saml2/metadata":
+            request.headers["accept"] = "application/samlmetadata+xml"
+        elif endpoint == f"{self.api}/oauth/token":
             if not self.client_id or not self.client_secret or re.search(r"[:\r\n]", self.client_id) or re.search(r"[\r\n]", self.client_secret):
                 raise ValueError("Provide client_id and client_secret for OAuth token requests")
             import base64

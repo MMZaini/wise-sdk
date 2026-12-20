@@ -1,10 +1,10 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { renderToStaticMarkup } from "react-dom/server";
-import { AccountCard, AccountDetails, Balance, formatMoney } from "../src/index.js";
+import { AccountCard, AccountDetails, Balance, formatMoney, type BankAccountDetails } from "../src/index.js";
 import type * as Wise from "../../../sdks/typescript/src/generated/api/index.js";
 
-const account: Wise.BankAccountDetails = {
+const account: BankAccountDetails = {
   title: "British pound", currency: { code: "GBP" }, status: "ACTIVE", receiveOptions: [
     { type: "LOCAL", title: "Local details", details: [
       { type: "ACCOUNT_NUMBER", title: "Account number", body: "12345678" },
@@ -66,5 +66,30 @@ test("invalid or rounded amounts display as unavailable", () => {
   for (const value of [NaN, Infinity, Number.MAX_SAFE_INTEGER + 1, "", " ", "12.3.4", "Infinity"]) {
     assert.throws(() => formatMoney({ currency: "GBP", value }), RangeError);
     assert(renderToStaticMarkup(<Balance amount={{ currency: "GBP", value }} />).includes("unavailable"));
+  }
+});
+
+test("shows only active 2026Q4 identifiers for the matching country and masks by default", () => {
+  const institutionAddress = { townName: "Example", country: "GB", addressLines: [] };
+  const common = { id: 1, profileId: 2, accountHolderName: "Private name", state: "ACTIVE" } as const;
+  const samples: Wise.AccountDetails[] = [
+    { ...common, country: "GB", accountIdentification: { gbAccountIdentification: {
+      sortCode: "112233", accountNumber: "12345678", iban: "GB0012345678", institutionAddress,
+    } } },
+    { ...common, country: "US", accountIdentification: { usAccountIdentification: {
+      routingNumber: "123456789", accountNumber: "12345678", institutionAddress,
+    } } },
+    { ...common, country: "BE", accountIdentification: { beAccountIdentification: {
+      iban: "BE0012345678", bic: "EXAMPLE1", institutionAddress,
+    } } },
+  ];
+  for (const sample of samples) {
+    const html = renderToStaticMarkup(<AccountCard account={sample} balance={balance} />);
+    assert(html.includes("ending 5678") && !html.includes("12345678") && !html.includes("Private name"));
+    const revealed = renderToStaticMarkup(<AccountDetails account={sample} masked={false} />);
+    assert(revealed.includes("12345678"));
+    for (const invalid of [{ ...sample, state: "INACTIVE" }, { ...sample, country: "XX" }]) {
+      assert(!renderToStaticMarkup(<AccountDetails account={invalid} masked={false} />).includes("12345678"));
+    }
   }
 });

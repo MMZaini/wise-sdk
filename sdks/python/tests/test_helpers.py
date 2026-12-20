@@ -59,7 +59,7 @@ def test_transfer_offset_uses_returned_page_length():
     def respond(request):
         offset = request.url.params["offset"]
         offsets.append(offset)
-        return httpx.Response(200, json=[{"id": 1, "quote": "quote-uuid"}] if offset == "0" else [])
+        return httpx.Response(200, json=[{"id": 1, "type": "standard", "quoteUuid": "quote-uuid"}] if offset == "0" else [])
     with httpx.Client(transport=httpx.MockTransport(respond)) as http:
         with WiseClient(access_token="test", httpx_client=http) as client:
             assert len(list(iter_transfers(client, limit=100))) == 1
@@ -69,7 +69,7 @@ def test_transfer_offset_uses_returned_page_length():
 def test_statement_download_preserves_bytes_and_query():
     payload = bytes([0, 255, 80, 68, 70, 13, 10])
     def respond(request):
-        assert request.url.path == "/2026Q3/profiles/1/balance-statements/2/statement.pdf"
+        assert request.url.path == "/2026Q4/profiles/1/balance-statements/2/statement.pdf"
         assert request.url.params["currency"] == "GBP"
         assert request.url.params["intervalStart"] == "2026-01-01T00:00:00Z"
         return httpx.Response(200, content=payload, headers={"content-type": "application/pdf"})

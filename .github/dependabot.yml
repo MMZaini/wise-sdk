@@ -22,7 +22,8 @@ updates:
       - /packages/react
     schedule:
       interval: monthly
-    open-pull-requests-limit: 3
+    # Leave room for grouped fixes while major upgrades await compatibility work.
+    open-pull-requests-limit: 6
     commit-message:
       prefix: Update
     groups:

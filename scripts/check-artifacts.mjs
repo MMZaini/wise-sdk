@@ -51,8 +51,8 @@ console.log("Installed npm artifacts passed ESM, CommonJS, public types and rend
   const examples = async (path, language) => [...(await readFile(path, "utf8")).matchAll(/^```([^\r\n]+)\r?\n([\s\S]*?)^```/gm)]
     .filter((match) => language.test(match[1])).map((match) => match[2]).join("\n");
   const docsFixture = {
-    "/2026Q3/profiles": [{ id: 1, type: "PERSONAL" }],
-    "/2026Q3/profiles/1/balances": [{ id: 2, currency: "GBP", type: "STANDARD", amount: { currency: "GBP", value: 123.45 } }],
+    "/2026Q4/profiles": [{ id: 1, type: "PERSONAL" }],
+    "/2026Q4/profiles/1/balances": [{ id: 2, currency: "GBP", type: "STANDARD", amount: { currency: "GBP", value: 123.45 } }],
   };
   await writeFile(join(temporary, "docs-fixture.json"), JSON.stringify(docsFixture));
   await writeFile(join(temporary, "docs-bootstrap.mjs"), `import assert from "node:assert/strict";

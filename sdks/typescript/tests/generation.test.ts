@@ -1,5 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { readFileSync } from "node:fs";
+import { WiseClient } from "../src/index.js";
 import { fromJson, toJson } from "../src/json.js";
 import { fetcherImpl } from "../src/generated/core/fetcher/Fetcher.js";
 
@@ -32,4 +34,14 @@ test("redirects are errors when the transport returns them", async () => {
   const result = await fetcherImpl({ url: "https://example.test/profiles", method: "GET", maxRetries: 0,
     fetchFn: async () => new Response(null, { status: 302 }) });
   assert.equal(result.ok, false);
+});
+
+test("every operation in the endpoint map has a callable TypeScript method", () => {
+  const client = new WiseClient({ accessToken: false });
+  const operations = JSON.parse(readFileSync(new URL("../../../openapi/operations.json", import.meta.url), "utf8"));
+  for (const { group, name, method, path } of operations) {
+    let value: unknown = client;
+    for (const key of [group, name].flat()) value = (value as Record<string, unknown>)?.[key];
+    assert.equal(typeof value, "function", `${method} ${path}`);
+  }
 });

@@ -6,7 +6,7 @@ test("personal tokens use the pinned sandbox API and remain current", async () =
   let token = "first";
   const seen: string[] = [];
   const client = new WiseClient({ accessToken: () => token, fetch: async (input, init) => {
-    assert.equal(String(input), "https://api.wise-sandbox.com/2026Q3/profiles");
+    assert.equal(String(input), "https://api.wise-sandbox.com/2026Q4/profiles");
     assert.equal(init?.redirect, "manual");
     seen.push(new Headers(init?.headers).get("Authorization")!);
     return Response.json([]);
@@ -19,7 +19,7 @@ test("personal tokens use the pinned sandbox API and remain current", async () =
 
 test("OAuth uses Basic auth even when a personal token is configured", async () => {
   const client = new WiseClient({ accessToken: "personal", clientId: "client", clientSecret: "secret", fetch: async (input, init) => {
-    assert.equal(String(input), "https://api.wise-sandbox.com/2026Q3/oauth/token");
+    assert.equal(String(input), "https://api.wise-sandbox.com/2026Q4/oauth/token");
     assert.equal(new Headers(init?.headers).get("Authorization"), "Basic Y2xpZW50OnNlY3JldA==");
     assert.equal(new Headers(init?.headers).get("Content-Type"), "application/x-www-form-urlencoded");
     assert.equal(String(init?.body), "grant_type=client_credentials");
@@ -68,4 +68,56 @@ test("SCA error headers survive and 403 is never replayed", async () => {
     return true;
   });
   assert.equal(calls, 1);
+});
+
+test("account details use the account ID and preserve country-specific identifiers", async () => {
+  const client = new WiseClient({ accessToken: "test", fetch: async (input) => {
+    assert.equal(String(input), "https://api.wise-sandbox.com/2026Q4/balances/account-details/9007199254740993");
+    return Response.json({ id: 1, profileId: 2, state: "ACTIVE", country: "BE", accountHolderName: "Example",
+      accountIdentification: { beAccountIdentification: { iban: "BE00000000000000",
+        institutionAddress: { townName: "Example", country: "BE", addressLines: [] } } } });
+  } });
+  const { accountIdentification } = await client.balances.getAccountDetails({ id: 9007199254740993n });
+  assert("beAccountIdentification" in accountIdentification);
+  assert.equal(accountIdentification.beAccountIdentification.iban, "BE00000000000000");
+});
+
+test("public SAML calls omit credentials, return XML and do not follow redirects", async () => {
+  const xml = '<EntityDescriptor entityID="example"/>';
+  const client = new WiseClient({ accessToken: () => { throw new Error("Unexpected token lookup"); },
+    headers: { Authorization: "Bearer unexpected" }, fetch: async (input, init) => {
+      const headers = new Headers(init?.headers);
+      assert(!headers.has("authorization"));
+      assert.equal(init?.redirect, "manual");
+      const path = new URL(String(input)).pathname;
+      if (path === "/2026Q4/saml2/metadata") {
+        assert.equal(headers.get("accept"), "application/samlmetadata+xml");
+        return new Response(xml, { headers: { "content-type": "application/samlmetadata+xml" } });
+      }
+      if (path === "/2026Q4/login/saml2/sso") {
+        assert.equal(new URLSearchParams(String(init?.body)).get("SAMLResponse"), "a+b=");
+      } else assert.equal(path, "/2026Q4/saml2/authenticate/example");
+      return new Response(null, { status: 302, headers: { Location: "https://example.test/" } });
+    } });
+  assert.equal(await client.saml.getMetadata(), xml);
+  for (const result of [() => client.saml.authenticate({ registrationId: "example" }),
+    () => client.saml.consumeAssertion({ SAMLResponse: "a+b=" })]) {
+    await assert.rejects(result(), (error: WiseError) => error.statusCode === 302 &&
+      error.rawResponse?.headers.get("location") === "https://example.test/");
+  }
+});
+
+test("card permissions use the API host and delivery simulations make one attempt", async () => {
+  const requests: string[] = [];
+  const client = new WiseClient({ accessToken: "test", maxRetries: 3, fetch: async (url, init) => {
+    requests.push(`${init?.method} ${url}`);
+    return init?.method === "GET" ? Response.json({ permissions: [] }) : Response.json({}, { status: 503 });
+  } });
+  assert.deepEqual((await client.cards.getPermissions({ profileId: 1, cardToken: "abc" })).permissions, []);
+  await assert.rejects(client.simulations.updateTransferDelivery({ transferId: 2,
+    delivery_update_path: ["funds_available"], delivery_update: "funds_available" }), WiseError);
+  assert.deepEqual(requests, [
+    "GET https://api.wise-sandbox.com/2026Q4/spend/profiles/1/cards/abc/spending-permissions",
+    "POST https://api.wise-sandbox.com/2026Q4/simulation/transfers/2/delivery-update",
+  ]);
 });

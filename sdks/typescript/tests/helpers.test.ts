@@ -52,11 +52,12 @@ test("transfer pagination advances by the returned count until an empty page", a
   const client = new WiseClient({ accessToken: "test", fetch: async (input) => {
     const offset = new URL(String(input)).searchParams.get("offset")!;
     offsets.push(offset);
-    return Response.json(offset === "0" ? [{ id: 1, quote: "quote-uuid" }] : []);
+    return Response.json(offset === "0" ? [{ id: 1, type: "standard", quoteUuid: "quote-uuid" }] : []);
   } });
   const transfers = [];
   for await (const transfer of iterTransfers(client, { limit: 100 })) transfers.push(transfer);
-  assert.equal(transfers[0]?.quote, "quote-uuid");
+  assert.equal(transfers[0]?.type, "standard");
+  assert.equal(transfers[0]?.quoteUuid, "quote-uuid");
   assert.deepEqual(offsets, ["0", "1"]);
 });
 
@@ -64,7 +65,7 @@ test("statement downloads preserve file bytes and request the selected format", 
   const bytes = new Uint8Array([0, 255, 80, 68, 70, 13, 10]);
   const client = new WiseClient({ accessToken: "test", fetch: async (input) => {
     const url = new URL(String(input));
-    assert.equal(url.pathname, "/2026Q3/profiles/1/balance-statements/2/statement.pdf");
+    assert.equal(url.pathname, "/2026Q4/profiles/1/balance-statements/2/statement.pdf");
     assert.equal(url.searchParams.get("currency"), "GBP");
     assert.equal(url.searchParams.get("intervalStart"), "2026-01-01T00:00:00Z");
     return new Response(bytes, { headers: { "content-type": "application/pdf", "x-trace-id": "trace" } });

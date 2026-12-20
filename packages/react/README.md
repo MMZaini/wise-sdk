@@ -23,11 +23,15 @@ import "@mmzaini/wise-react/styles.css";
 />
 ```
 
-`accountDetails` is an item from `client.accountDetails.get({ profileId })` and
-`balance` is the matching **STANDARD** balance from
-`client.balances.list({ profileId, types: "STANDARD" })`. Match their currencies
-on your server. Savings balances are separate and should not be presented as the
-destination for those receiving details.
+Pass the result of `client.balances.getAccountDetails({ id })` as `accountDetails`.
+Wise 2026Q4 returns active or inactive GB, US and BE identifiers. Pass the
+corresponding **STANDARD** balance from `client.balances.list({ profileId, types: "STANDARD" })`.
+Match the account details ID, profile and balance on the server. The new response
+has no currency field, so the component uses the balance currency. Keep savings
+balances separate from receiving details.
+
+The components also accept legacy 2026Q3 receive options and check their currency
+against the supplied balance. Only active details appear.
 
 Use [@mmzaini/wise-sdk](https://www.npmjs.com/package/@mmzaini/wise-sdk) on your
 server to fetch the data, check the signed-in user's access, and pass only the

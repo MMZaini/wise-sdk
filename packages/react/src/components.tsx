@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { formatMoney, type Money } from "./money.js";
 
-/** Structural subset of Wise's BankAccountDetails response. */
+/** Legacy receive options returned by Wise 2026Q3. */
 export interface BankAccountDetails {
   currency?: { code?: string };
   title?: string;
@@ -12,6 +12,34 @@ export interface BankAccountDetails {
     title?: string;
     details?: readonly { type?: string; title?: string; body?: string; hidden?: boolean }[];
   }[];
+}
+
+/** Display fields from the 2026Q4 account details response. */
+export interface AccountDetailsById {
+  state: string;
+  country: string;
+  accountIdentification: {
+    gbAccountIdentification?: { sortCode: string; accountNumber: string; iban: string; bic?: string };
+    usAccountIdentification?: { routingNumber: string; accountNumber: string; bic?: string };
+    beAccountIdentification?: { iban: string; bic?: string };
+  };
+}
+
+function displayAccount(account: AccountDetailsProps["account"]): BankAccountDetails | undefined {
+  if (!account || !("accountIdentification" in account)) return account ?? undefined;
+  if (account.state !== "ACTIVE") return undefined;
+  const { gbAccountIdentification: gb, usAccountIdentification: us, beAccountIdentification: be } =
+    account.accountIdentification ?? {};
+  const details = account.country === "GB" && gb ? [
+    { title: "Sort code", body: gb.sortCode }, { title: "Account number", body: gb.accountNumber },
+    { title: "IBAN", body: gb.iban }, { title: "BIC", body: gb.bic },
+  ] : account.country === "US" && us ? [
+    { title: "Routing number", body: us.routingNumber }, { title: "Account number", body: us.accountNumber },
+    { title: "BIC", body: us.bic },
+  ] : account.country === "BE" && be ? [
+    { title: "IBAN", body: be.iban }, { title: "BIC", body: be.bic },
+  ] : [];
+  return { status: account.state, receiveOptions: [{ title: "Receiving details", details }] };
 }
 
 export interface BalanceProps {
@@ -37,13 +65,14 @@ export function Balance({ amount, label = "Available balance", locale = "en-GB",
 }
 
 export interface AccountDetailsProps {
-  account?: BankAccountDetails | null;
+  account?: BankAccountDetails | AccountDetailsById | null;
   /** Visual masking only. Authorize the full values before passing them to a browser. */
   masked?: boolean;
   className?: string;
 }
 
-export function AccountDetails({ account, masked = true, className = "" }: AccountDetailsProps) {
+export function AccountDetails({ account: input, masked = true, className = "" }: AccountDetailsProps) {
+  const account = displayAccount(input);
   if (account?.deprecated) return <p className={`wise-empty ${className}`}>These account details have been replaced.</p>;
   if (account?.status !== "ACTIVE") return <p className={`wise-empty ${className}`}>Account details unavailable</p>;
   const groups = (account.receiveOptions ?? []).map((option) => ({ ...option,
@@ -72,7 +101,7 @@ export function AccountDetails({ account, masked = true, className = "" }: Accou
 }
 
 export interface AccountCardProps {
-  account?: BankAccountDetails | null;
+  account?: BankAccountDetails | AccountDetailsById | null;
   balance?: { name?: string | null; currency?: string; amount?: Partial<Money> } | null;
   title?: string;
   status?: "ready" | "loading" | "error";
@@ -87,8 +116,9 @@ export interface AccountCardProps {
 /** Display-only account summary. Fetch and authorize its data on your server. */
 export function AccountCard({ account, balance, title, status = "ready", masked = true, hideBalance = false,
   locale = "en-GB", children, className = "", style }: AccountCardProps) {
-  const heading = title ?? balance?.name ?? account?.title ?? "Account";
-  const currency = account?.currency?.code ?? balance?.currency ?? balance?.amount?.currency;
+  const legacy = account && !("accountIdentification" in account) ? account : undefined;
+  const heading = title ?? balance?.name ?? legacy?.title ?? "Account";
+  const currency = legacy?.currency?.code ?? balance?.currency ?? balance?.amount?.currency;
   const amount = balance?.amount?.currency === currency ? balance?.amount : undefined;
   return <section className={`wise-card ${className}`} style={style} aria-label={heading} aria-busy={status === "loading"}>
     <header className="wise-card-header">

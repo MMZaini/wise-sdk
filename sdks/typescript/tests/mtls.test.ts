@@ -21,7 +21,7 @@ test("mTLS authenticates with a temporary CA and rejects missing credentials", a
     const transport = createMtlsFetch({ cert: await readFile(configuration.cert), key: await readFile(configuration.key),
       ca: await readFile(configuration.ca), origins: [configuration.origin] });
     try {
-      const client = new WiseClient({ accessToken: "test", environment: { api: `${configuration.origin}/2026Q3`, cards: configuration.origin }, fetch: transport.fetch });
+      const client = new WiseClient({ accessToken: "test", environment: { api: `${configuration.origin}/2026Q4`, cards: configuration.origin }, fetch: transport.fetch });
       assert.deepEqual(await client.profiles.list(), []);
       const withoutCertificate = new Agent({ connect: { ca: await readFile(configuration.ca), rejectUnauthorized: true } });
       try {
