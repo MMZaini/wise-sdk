@@ -7,29 +7,24 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V40010DataResource(UniversalBaseModel):
-    profile_id: typing.Optional[int] = pydantic.Field(default=None)
-    """
-    ID of the profile that owns the card.
-    """
-
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Webhook notification of type 'card'.
-    """
-
     client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    API `client_id`
+    Your `api_client_id`
     """
 
     card_token: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Unique identifier of the card.
+    Card token
     """
 
-    card_program: typing.Optional[str] = pydantic.Field(default=None)
+    profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    The card program associated with this card order. A card program is how Wise refers to all the cards you will be issuing with us, grouped by product type and issuing country.
+    Profile ID
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Resource type (always `card`).
     """
 
     if IS_PYDANTIC_V2:

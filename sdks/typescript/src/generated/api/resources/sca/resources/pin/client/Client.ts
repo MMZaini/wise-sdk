@@ -94,10 +94,7 @@ export class PinClient {
                 case 409:
                     throw new Wise.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -178,10 +175,7 @@ export class PinClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -271,10 +265,7 @@ export class PinClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

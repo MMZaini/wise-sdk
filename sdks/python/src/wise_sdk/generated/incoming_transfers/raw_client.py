@@ -24,7 +24,7 @@ class RawIncomingTransfersClient:
         self, *, incoming_transfer_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> HttpResponse[IncomingTransfer]:
         """
-        Retrieves an incoming transfer by id. You can pull the incoming-transfer ID from the webhook payload.
+        Retrieves an incoming transfer by its ID. Retrieve the `incoming_transfer_id` value from the [incoming transfer credited webhook](/api-reference/webhook-event/eventincomingtransfercredited) payload.
 
         Parameters
         ----------
@@ -70,9 +70,9 @@ class RawIncomingTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -95,7 +95,7 @@ class AsyncRawIncomingTransfersClient:
         self, *, incoming_transfer_id: str, request_options: typing.Optional[RequestOptions] = None
     ) -> AsyncHttpResponse[IncomingTransfer]:
         """
-        Retrieves an incoming transfer by id. You can pull the incoming-transfer ID from the webhook payload.
+        Retrieves an incoming transfer by its ID. Retrieve the `incoming_transfer_id` value from the [incoming transfer credited webhook](/api-reference/webhook-event/eventincomingtransfercredited) payload.
 
         Parameters
         ----------
@@ -141,9 +141,9 @@ class AsyncRawIncomingTransfersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

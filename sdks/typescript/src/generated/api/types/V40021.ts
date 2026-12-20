@@ -13,43 +13,29 @@ export interface V40021 {
 export namespace V40021 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Previous payment initiation state. */
-        previous_status?: Data.PreviousStatus | undefined;
-        /** Current payment initiation state. */
-        current_status?: Data.CurrentStatus | undefined;
-        /** When the payment initiation state change occurred. */
+        /** Timestamp when the event occurred. */
         occurred_at?: string | undefined;
-        /** Return code of the underlying payment system. */
-        return_code?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Payment initiation ID */
+            /** Resource type (always `balance-account`). */
+            type?: string | undefined;
+            /** ID of the account. */
             id?: (number | bigint) | undefined;
-            /** Batch group ID */
-            batch_group_id?: string | undefined;
-            /** The ID of the profile this payment belongs to. */
+            /** ID of the profile that owns the account. */
             profile_id?: (number | bigint) | undefined;
+            /** State of the account. */
+            state?: Resource.State | undefined;
         }
 
-        /** Previous payment initiation state. */
-        export const PreviousStatus = {
-            New: "NEW",
-            Processing: "PROCESSING",
-            Completed: "COMPLETED",
-            Failed: "FAILED",
-            ChargedBack: "CHARGED_BACK",
-        } as const;
-        export type PreviousStatus = (typeof PreviousStatus)[keyof typeof PreviousStatus];
-        /** Current payment initiation state. */
-        export const CurrentStatus = {
-            New: "NEW",
-            Processing: "PROCESSING",
-            Completed: "COMPLETED",
-            Failed: "FAILED",
-            ChargedBack: "CHARGED_BACK",
-        } as const;
-        export type CurrentStatus = (typeof CurrentStatus)[keyof typeof CurrentStatus];
+        export namespace Resource {
+            /** State of the account. */
+            export const State = {
+                Active: "ACTIVE",
+                Inactive: "INACTIVE",
+            } as const;
+            export type State = (typeof State)[keyof typeof State];
+        }
     }
 }

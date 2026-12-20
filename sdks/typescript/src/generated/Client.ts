@@ -26,11 +26,14 @@ import { MultiCurrencyAccountsClient } from "./api/resources/multiCurrencyAccoun
 import { OauthClient } from "./api/resources/oauth/client/Client.js";
 import { PayinDepositDetailsClient } from "./api/resources/payinDepositDetails/client/Client.js";
 import { PayinsClient } from "./api/resources/payins/client/Client.js";
+import { PaymentInstrumentsClient } from "./api/resources/paymentInstruments/client/Client.js";
 import { ProfilesClient } from "./api/resources/profiles/client/Client.js";
 import { QuotesClient } from "./api/resources/quotes/client/Client.js";
 import { RatesClient } from "./api/resources/rates/client/Client.js";
 import { RecipientsClient } from "./api/resources/recipients/client/Client.js";
+import { SamlClient } from "./api/resources/saml/client/Client.js";
 import { ScaClient } from "./api/resources/sca/client/Client.js";
+import { SettlementClient } from "./api/resources/settlement/client/Client.js";
 import { SimulationsClient } from "./api/resources/simulations/client/Client.js";
 import { SpendControlsClient } from "./api/resources/spendControls/client/Client.js";
 import { SpendLimitsClient } from "./api/resources/spendLimits/client/Client.js";
@@ -75,15 +78,18 @@ export class WiseClient {
     protected _linkRequests: LinkRequestsClient | undefined;
     protected _multiCurrencyAccounts: MultiCurrencyAccountsClient | undefined;
     protected _oauth: OauthClient | undefined;
+    protected _saml: SamlClient | undefined;
     protected _sca: ScaClient | undefined;
     protected _cases: CasesClient | undefined;
     protected _payins: PayinsClient | undefined;
+    protected _paymentInstruments: PaymentInstrumentsClient | undefined;
     protected _payinDepositDetails: PayinDepositDetailsClient | undefined;
     protected _profiles: ProfilesClient | undefined;
     protected _digitalWallets: DigitalWalletsClient | undefined;
     protected _quotes: QuotesClient | undefined;
     protected _rates: RatesClient | undefined;
     protected _recipients: RecipientsClient | undefined;
+    protected _settlement: SettlementClient | undefined;
     protected _simulations: SimulationsClient | undefined;
     protected _spendControls: SpendControlsClient | undefined;
     protected _spendLimits: SpendLimitsClient | undefined;
@@ -189,6 +195,10 @@ export class WiseClient {
         return (this._oauth ??= new OauthClient(this._options));
     }
 
+    public get saml(): SamlClient {
+        return (this._saml ??= new SamlClient(this._options));
+    }
+
     public get sca(): ScaClient {
         return (this._sca ??= new ScaClient(this._options));
     }
@@ -199,6 +209,10 @@ export class WiseClient {
 
     public get payins(): PayinsClient {
         return (this._payins ??= new PayinsClient(this._options));
+    }
+
+    public get paymentInstruments(): PaymentInstrumentsClient {
+        return (this._paymentInstruments ??= new PaymentInstrumentsClient(this._options));
     }
 
     public get payinDepositDetails(): PayinDepositDetailsClient {
@@ -223,6 +237,10 @@ export class WiseClient {
 
     public get recipients(): RecipientsClient {
         return (this._recipients ??= new RecipientsClient(this._options));
+    }
+
+    public get settlement(): SettlementClient {
+        return (this._settlement ??= new SettlementClient(this._options));
     }
 
     public get simulations(): SimulationsClient {

@@ -9,6 +9,7 @@ if typing.TYPE_CHECKING:
     from .types import (
         ActivatePaymentTokenDigitalWalletsRequestActivation,
         GetApplePayPayloadDigitalWalletsResponse,
+        GetGoogleOpcPayloadDigitalWalletsResponse,
         GetGooglePayPayloadDigitalWalletsResponse,
         GetGooglePayPayloadDigitalWalletsResponseCardNetwork,
         GetGooglePayPayloadDigitalWalletsResponseTokenServiceProvider,
@@ -22,6 +23,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "ActivatePaymentTokenDigitalWalletsRequestActivation": ".types",
     "GetApplePayPayloadDigitalWalletsResponse": ".types",
+    "GetGoogleOpcPayloadDigitalWalletsResponse": ".types",
     "GetGooglePayPayloadDigitalWalletsResponse": ".types",
     "GetGooglePayPayloadDigitalWalletsResponseCardNetwork": ".types",
     "GetGooglePayPayloadDigitalWalletsResponseTokenServiceProvider": ".types",
@@ -58,6 +60,7 @@ def __dir__():
 __all__ = [
     "ActivatePaymentTokenDigitalWalletsRequestActivation",
     "GetApplePayPayloadDigitalWalletsResponse",
+    "GetGoogleOpcPayloadDigitalWalletsResponse",
     "GetGooglePayPayloadDigitalWalletsResponse",
     "GetGooglePayPayloadDigitalWalletsResponseCardNetwork",
     "GetGooglePayPayloadDigitalWalletsResponseTokenServiceProvider",

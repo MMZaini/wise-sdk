@@ -4,6 +4,7 @@ import type { BaseClientOptions, BaseRequestOptions } from "../../../../BaseClie
 import { type NormalizedClientOptionsWithAuth, normalizeClientOptionsWithAuth } from "../../../../BaseClient.js";
 import { mergeHeaders, mergeOnlyDefinedHeaders } from "../../../../core/headers.js";
 import * as core from "../../../../core/index.js";
+import { toJson } from "../../../../core/json.js";
 import { mergeAdditionalBodyParameters } from "../../../../core/requestBody.js";
 import { handleNonStatusCodeError } from "../../../../errors/handleNonStatusCodeError.js";
 import * as errors from "../../../../errors/index.js";
@@ -85,10 +86,7 @@ export class CasesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -193,10 +191,7 @@ export class CasesClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -250,7 +245,7 @@ export class CasesClient {
      *         submissionData: {
      *             individual: {
      *                 name: "Maria Garcia Rodriguez",
-     *                 dob: "12/05/1988",
+     *                 dob: "1988-05-12",
      *                 nationality: "Spanish"
      *             }
      *         }
@@ -281,7 +276,7 @@ export class CasesClient {
      *             individual: {
      *                 name: "Li Wei Chen",
      *                 countryOfResidenceIso3: "SGP",
-     *                 dob: "03/11/1982",
+     *                 dob: "1982-11-03",
      *                 nationality: "Singaporean"
      *             }
      *         }
@@ -311,7 +306,7 @@ export class CasesClient {
      *             individual: {
      *                 name: "Robert Downy Jr",
      *                 countryOfResidenceIso3: "EGY",
-     *                 dob: "22/08/1975",
+     *                 dob: "1975-08-22",
      *                 nationality: "Egyptian"
      *             }
      *         }
@@ -373,10 +368,10 @@ export class CasesClient {
      *         type: "REFERENCE_LOCATION_HIT_SUBMISSION",
      *         submissionData: {
      *             other: {
-     *                 relatedToLocation: "The payment reference mentions Crimea due to historical business operations that were fully wound down in 2014.",
+     *                 relatedToLocation: "NO",
      *                 paymentExplanation: "Current payment is for consulting services rendered in London, UK.",
      *                 location: "Crimea, Ukraine",
-     *                 referenceDescription: "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
+     *                 referenceExplanation: "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
      *             }
      *         }
      *     })
@@ -387,7 +382,7 @@ export class CasesClient {
      *         type: "RECIPIENT_LOCATION_HIT_SUBMISSION",
      *         submissionData: {
      *             other: {
-     *                 relatedToLocation: "Recipient company has a branch registration in the flagged jurisdiction for administrative purposes only.",
+     *                 relatedToLocation: "YES",
      *                 paymentExplanation: "Payment for software licenses delivered electronically.",
      *                 location: "Minsk, Belarus",
      *                 businessWebsite: "https://www.recipient-software.ie"
@@ -452,10 +447,7 @@ export class CasesClient {
                 case 409:
                     throw new Wise.ConflictError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -466,5 +458,102 @@ export class CasesClient {
         }
 
         return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/cases/{caseId}/messages");
+    }
+
+    /**
+     * Uploads a file that can be used as supporting documentation for cases.
+     * All files are scanned for malware before being accepted.
+     *
+     * @param {Wise.UploadFileCasesRequest} request
+     * @param {CasesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.BadRequestError}
+     * @throws {@link Wise.UnauthorizedError}
+     * @throws {@link Wise.ForbiddenError}
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link Wise.InternalServerError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     import { createReadStream } from "fs";
+     *     await client.cases.uploadFile({
+     *         file: fs.createReadStream("/path/to/your/file"),
+     *         submissionData: {
+     *             profileId: BigInt("14556049"),
+     *             purpose: "GENERAL"
+     *         }
+     *     })
+     */
+    public uploadFile(
+        request: Wise.UploadFileCasesRequest,
+        requestOptions?: CasesClient.RequestOptions,
+    ): core.HttpResponsePromise<Wise.FileUploadResponse> {
+        return core.HttpResponsePromise.fromPromise(this.__uploadFile(request, requestOptions));
+    }
+
+    private async __uploadFile(
+        request: Wise.UploadFileCasesRequest,
+        requestOptions?: CasesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Wise.FileUploadResponse>> {
+        const _body = await core.newFormData();
+        await _body.appendFile("file", request.file);
+        _body.append("submissionData", toJson(request.submissionData));
+        const _maybeEncodedRequest = await _body.getRequest();
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+                ..._maybeEncodedRequest.headers,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                "cases/files",
+            ),
+            method: "POST",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            requestType: "file",
+            duplex: _maybeEncodedRequest.duplex,
+            body: _maybeEncodedRequest.body,
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: 0,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Wise.FileUploadResponse, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 400:
+                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
+                case 401:
+                    throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                case 500:
+                    throw new Wise.InternalServerError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(_response.error, _response.rawResponse, "POST", "/cases/files");
     }
 }

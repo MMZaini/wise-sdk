@@ -11,6 +11,7 @@ from ...core.parse_error import ParsingError
 from ...core.pydantic_utilities import parse_obj_as
 from ...core.request_options import RequestOptions
 from ...core.serialization import convert_and_respect_annotation_metadata
+from ...errors.bad_request_error import BadRequestError
 from ...errors.too_many_requests_error import TooManyRequestsError
 from ...types.ubo import Ubo
 from .types.create_beneficial_owners_request_body_item import CreateBeneficialOwnersRequestBodyItem
@@ -64,9 +65,9 @@ class RawBeneficialOwnersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -137,13 +138,24 @@ class RawBeneficialOwnersClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -165,9 +177,11 @@ class RawBeneficialOwnersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[typing.List[Ubo]]:
         """
-        Overrides ultimate beneficial owners in the business profile.
+        Replaces the entire collection of ultimate beneficial owners in the business profile.
 
         Returns the list of all ultimate beneficial owners associated with the business profile.
+
+        If the business profile's registered address is in the EU, EEA or US, each owner's residential address is required: `addressFirstLine` and `city`, plus `postCode` and `state` where the owner's country of residence (`countryOfResidenceIso3Code`) uses them. Because this request replaces the whole collection, owners that were created earlier without an address must be resent with one.
 
         Parameters
         ----------
@@ -210,13 +224,24 @@ class RawBeneficialOwnersClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -274,9 +299,9 @@ class AsyncRawBeneficialOwnersClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -347,13 +372,24 @@ class AsyncRawBeneficialOwnersClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -375,9 +411,11 @@ class AsyncRawBeneficialOwnersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[typing.List[Ubo]]:
         """
-        Overrides ultimate beneficial owners in the business profile.
+        Replaces the entire collection of ultimate beneficial owners in the business profile.
 
         Returns the list of all ultimate beneficial owners associated with the business profile.
+
+        If the business profile's registered address is in the EU, EEA or US, each owner's residential address is required: `addressFirstLine` and `city`, plus `postCode` and `state` where the owner's country of residence (`countryOfResidenceIso3Code`) uses them. Because this request replaces the whole collection, owners that were created earlier without an address must be resent with one.
 
         Parameters
         ----------
@@ -420,13 +458,24 @@ class AsyncRawBeneficialOwnersClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 400:
+                raise BadRequestError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
             if _response.status_code == 429:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

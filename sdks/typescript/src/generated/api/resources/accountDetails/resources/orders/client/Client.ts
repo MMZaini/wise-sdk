@@ -23,9 +23,11 @@ export class OrdersClient {
     }
 
     /**
-     * Returns the bank account assignment requests for a profile and multi-currency account.
+     * Returns the bank account details orders for the specified profile.
      *
-     * The response includes bank-details orders in the following statuses: `PENDING_USER`, `PENDING_TW`, `REQUIREMENTS_FULFILLED`, `DONE`.
+     * Each object in the response array includes the account details order ID, the order status, the currency, the balance ID, the requirements (type and status), and the account details ID (after account details have been issued).
+     *
+     * Use the `accountDetailsId` value from this response to [Get account details by ID](/api-reference/bank-account-details/getaccountdetails).
      *
      * @param {Wise.accountDetails.ListOrdersRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -94,10 +96,7 @@ export class OrdersClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -116,16 +115,12 @@ export class OrdersClient {
     }
 
     /**
-     * Creates an order which will issue account details. It should use the same currency as the balance previously created. Fulfilling all the requirements will complete the order, reaching status `DONE`.
+     * Creates an order to issue account details.
      *
-     * The possible values for a requirement status are:
-     * - `PENDING_USER`: The requirement has some pending action from the user.
-     * - `PENDING_TW`: The requirement has some pending action from Wise.
-     * - `DONE`: The requirement is completed.
+     * The `currency` value in the request determines which balance account the account details are for. The profile must have an existing [balance account](/api-reference/balance/balancecreate) for that currency prior to submitting this request.
      *
-     * The more common requirements are:
-     * - `VERIFICATION`: The user needs to be fully verified before completing this requirement.
-     * - `TOP_UP`: A fee will be charged and must be paid through wise.com before completing this requirement.
+     * Once the order is created, the response returns the order status and an array of requirements, if applicable.
+     * All requirements must be fulfilled to complete the order. Review our [Bank account details guide](/guides/product/accounts/bank-account-details) for more details about this workflow.
      *
      * @param {Wise.accountDetails.CreateOrdersRequest} request
      * @param {OrdersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -190,10 +185,7 @@ export class OrdersClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

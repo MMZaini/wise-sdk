@@ -7,7 +7,7 @@ export type EventProfilesCddCheckStateChangePayload =
     | Wise.EventProfilesCddCheckStateChangePayload._200;
 
 export namespace EventProfilesCddCheckStateChangePayload {
-    export interface _400 extends Wise.V40013 {
+    export interface _400 extends Wise.V40014 {
         schema_version: "4.0.0";
     }
 

@@ -10,9 +10,9 @@ from .iso20022address import Iso20022Address
 
 
 class Debtor(UniversalBaseModel):
-    name: str = pydantic.Field()
+    name: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Full name of the debtor.
+    Full name of the debtor. Omitted when unavailable, for example on some `FI_CREDIT_TRANSFER` payments.
     """
 
     address: typing.Optional[Iso20022Address] = pydantic.Field(default=None)

@@ -12,7 +12,7 @@ class V4004Data(UniversalBaseModel):
     resource: typing.Optional[V4004DataResource] = None
     current_state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current transfer status. See [Transfer Statuses](/guides/product/send-money/tracking-transfers) for possible values.
+    Current transfer status. See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for possible values.
     """
 
     previous_state: typing.Optional[str] = pydantic.Field(default=None)

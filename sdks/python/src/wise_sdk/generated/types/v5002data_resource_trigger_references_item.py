@@ -22,13 +22,14 @@ class V5002DataResourceTriggerReferencesItem(UniversalBaseModel):
         FieldMetadata(alias="triggerData"),
         pydantic.Field(
             alias="triggerData",
-            description="Key-value Object containing metadata of the underlying product object that triggered the KYC review.\nFor `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\nFor `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| `triggerReference.type` | Field       | Type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | `id`          | uuid           |\n| `TRANSFER`              | `id`          | long           |\n| `ADD_MONEY`             | `id`          | long           |\n| `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.",
+            description="Key-value Object containing metadata of the underlying product object that triggered the KYC review.\n\n- For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\n- For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| `triggerReference.type` | Field       | Type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | `id`          | uuid           |\n| `TRANSFER`              | `id`          | long           |\n| `ADD_MONEY`             | `id`          | long           |\n| `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.",
         ),
     ] = None
     """
     Key-value Object containing metadata of the underlying product object that triggered the KYC review.
-    For `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.
-    For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)
+
+    - For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.
+    - For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)
     the bank details have been created for.
 
     | `triggerReference.type` | Field       | Type           |

@@ -12,10 +12,10 @@ export interface CreateKycReviewLinkRequestsRequest {
     /** The profile ID. */
     profileId: number | bigint;
     /**
-     * URL where the user will be redirected when the flow resolves.
-     * This will also include query parameters based on flow completion state and completed KYC review ID.
+     * URL where the user is redirected when the flow resolves.
+     * This also includes query parameters based on flow completion state and completed KYC review ID.
      *
-     * View [Embedded Flows - KYC Review](/guides/product/embedded-flows/flows/kyc-reviews) for more information.
+     * For more information, see our [Embedded Flows - KYC Review guide](/guides/product/embedded-flows/flows/kyc-reviews).
      */
     redirectUrl: string;
     /** The UUID for the KYC review to be completed. */

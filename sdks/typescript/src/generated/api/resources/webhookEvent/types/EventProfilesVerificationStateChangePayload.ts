@@ -7,7 +7,7 @@ export type EventProfilesVerificationStateChangePayload =
     | Wise.EventProfilesVerificationStateChangePayload._200;
 
 export namespace EventProfilesVerificationStateChangePayload {
-    export interface _400 extends Wise.V40016 {
+    export interface _400 extends Wise.V40017 {
         schema_version: "4.0.0";
     }
 

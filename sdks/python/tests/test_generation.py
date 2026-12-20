@@ -1,5 +1,8 @@
 import importlib
+import json
 import pkgutil
+import re
+from pathlib import Path
 
 import httpx
 import pytest
@@ -26,3 +29,19 @@ def test_empty_error_body_is_not_a_successful_simulation():
         with pytest.raises(ApiError) as error:
             client.simulations.change_transfer_state(transfer_id=1, status="processing")
         assert error.value.status_code == 403
+
+async def test_all_mapped_operations_have_sync_and_async_methods():
+    from wise_sdk import WiseClient as SyncClient, AsyncWiseClient
+
+    inventory = Path(__file__).resolve().parents[3] / "openapi" / "operations.json"
+    operations = json.loads(inventory.read_text(encoding="utf-8"))
+    with SyncClient(access_token=False) as sync_client:
+        async with AsyncWiseClient(access_token=False) as async_client:
+            for op in operations:
+                group = op["group"]
+                names = [group] if isinstance(group, str) else group
+                for client in (sync_client, async_client):
+                    obj = client
+                    for name in [*names, op["name"]]:
+                        obj = getattr(obj, re.sub("[A-Z]", lambda m: "_" + m[0].lower(), name))
+                    assert callable(obj), op["operationId"]

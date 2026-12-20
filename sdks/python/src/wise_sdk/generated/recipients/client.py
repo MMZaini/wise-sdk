@@ -157,7 +157,7 @@ class RecipientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Recipient:
         """
-        Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment.
+        Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment. The `id` returned in the response is used as the `targetAccount` value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.
 
         Recipient data includes:
         - The personal details of an individual or basic information about a business.
@@ -183,7 +183,7 @@ class RecipientsClient:
 
         #### Address details
 
-        Recipient address data is required only if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**.
+        Recipient address data is required in the `details.address` object if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**. If target currency is **CHF**, city and country are always required, and the other address fields are optional unless the source currency is **USD or AUD**.
 
         Address fields can include:
         - Country
@@ -191,13 +191,6 @@ class RecipientsClient:
         - City
         - Address line
         - Zip code
-
-        #### accountHolderName rules
-
-        - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
-        - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
-        - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
-
 
         #### Creating a refund recipient account
 
@@ -249,6 +242,11 @@ class RecipientsClient:
 
         account_holder_name : typing.Optional[str]
             Recipient full name.
+
+            Rules:
+              - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
+              - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
+              - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
 
         owned_by_customer : typing.Optional[bool]
             Indicates whether the recipient account is owned by the profile owner.
@@ -537,6 +535,11 @@ class RecipientsClient:
         account_holder_name : typing.Optional[str]
             Recipient full name.
 
+            Rules:
+              - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
+              - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
+              - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
+
         owned_by_customer : typing.Optional[bool]
             Indicates whether the recipient account is owned by the profile owner.
 
@@ -603,7 +606,7 @@ class RecipientsClient:
         This operation is optional, but useful to identify potential issues before transfer creation.
 
         {% admonition type="info" %}
-        The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipient-verification). If absent, only standard validations apply.
+        The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipients/recipient-verification). If absent, only standard validations apply.
         {% /admonition %}
 
         Parameters
@@ -620,7 +623,7 @@ class RecipientsClient:
         Returns
         -------
         CheckCompatibilityRecipientsResponse
-            Returns the compatibility result, including any verification outcomes. See the [Recipient verification guide](/guides/product/send-money/recipient-verification) for details about handling the `confirmations` object.
+            Returns the compatibility result, including any verification outcomes. See the [Recipient verification guide](/guides/product/send-money/recipients/recipient-verification) for details about handling the `confirmations` object.
 
         Examples
         --------
@@ -847,7 +850,7 @@ class AsyncRecipientsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Recipient:
         """
-        Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment.
+        Creates a recipient account. A **recipient** is the person or institution who is the ultimate beneficiary of your payment. The `id` returned in the response is used as the `targetAccount` value for [authenticated quote](/api-reference/quote/quotecreate) and [transfer](/api-reference/transfer) requests.
 
         Recipient data includes:
         - The personal details of an individual or basic information about a business.
@@ -873,7 +876,7 @@ class AsyncRecipientsClient:
 
         #### Address details
 
-        Recipient address data is required only if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**.
+        Recipient address data is required in the `details.address` object if target currency is **USD, PHP, THB or TRY**, or if the source currency is **USD or AUD**. If target currency is **CHF**, city and country are always required, and the other address fields are optional unless the source currency is **USD or AUD**.
 
         Address fields can include:
         - Country
@@ -881,13 +884,6 @@ class AsyncRecipientsClient:
         - City
         - Address line
         - Zip code
-
-        #### accountHolderName rules
-
-        - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
-        - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
-        - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
-
 
         #### Creating a refund recipient account
 
@@ -939,6 +935,11 @@ class AsyncRecipientsClient:
 
         account_holder_name : typing.Optional[str]
             Recipient full name.
+
+            Rules:
+              - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
+              - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
+              - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
 
         owned_by_customer : typing.Optional[bool]
             Indicates whether the recipient account is owned by the profile owner.
@@ -1261,6 +1262,11 @@ class AsyncRecipientsClient:
         account_holder_name : typing.Optional[str]
             Recipient full name.
 
+            Rules:
+              - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
+              - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
+              - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
+
         owned_by_customer : typing.Optional[bool]
             Indicates whether the recipient account is owned by the profile owner.
 
@@ -1335,7 +1341,7 @@ class AsyncRecipientsClient:
         This operation is optional, but useful to identify potential issues before transfer creation.
 
         {% admonition type="info" %}
-        The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipient-verification). If absent, only standard validations apply.
+        The confirmations object is only populated for currencies that support [recipient verification](/guides/product/send-money/recipients/recipient-verification). If absent, only standard validations apply.
         {% /admonition %}
 
         Parameters
@@ -1352,7 +1358,7 @@ class AsyncRecipientsClient:
         Returns
         -------
         CheckCompatibilityRecipientsResponse
-            Returns the compatibility result, including any verification outcomes. See the [Recipient verification guide](/guides/product/send-money/recipient-verification) for details about handling the `confirmations` object.
+            Returns the compatibility result, including any verification outcomes. See the [Recipient verification guide](/guides/product/send-money/recipients/recipient-verification) for details about handling the `confirmations` object.
 
         Examples
         --------

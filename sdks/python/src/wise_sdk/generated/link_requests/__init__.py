@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .types import (
+        CreateDisputeLinkRequestsResponse,
         CreateKycReviewLinkRequestsResponse,
         CreatePaymentInstrumentLinkRequestsRequestMethod,
         CreatePaymentInstrumentLinkRequestsResponse,
@@ -16,6 +17,7 @@ if typing.TYPE_CHECKING:
         GetLinkRequestsResponseType,
     )
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateDisputeLinkRequestsResponse": ".types",
     "CreateKycReviewLinkRequestsResponse": ".types",
     "CreatePaymentInstrumentLinkRequestsRequestMethod": ".types",
     "CreatePaymentInstrumentLinkRequestsResponse": ".types",
@@ -48,6 +50,7 @@ def __dir__():
 
 
 __all__ = [
+    "CreateDisputeLinkRequestsResponse",
     "CreateKycReviewLinkRequestsResponse",
     "CreatePaymentInstrumentLinkRequestsRequestMethod",
     "CreatePaymentInstrumentLinkRequestsResponse",

@@ -7,16 +7,16 @@ import typing
 
 import pydantic
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from ...types.v40028data import V40028Data
-from ...types.v40028event_type import V40028EventType
+from ...types.v40030data import V40030Data
+from ...types.v40030event_type import V40030EventType
 
 
 class EventRecipientsStateChangePayload_400(UniversalBaseModel):
     schema_version: typing.Literal["4.0.0"] = "4.0.0"
     subscription_id: str
-    event_type: V40028EventType
+    event_type: V40030EventType
     sent_at: dt.datetime
-    data: V40028Data
+    data: V40030Data
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

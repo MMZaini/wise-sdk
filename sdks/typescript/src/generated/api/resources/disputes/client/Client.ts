@@ -16,12 +16,12 @@ export declare namespace DisputesClient {
 }
 
 /**
- * Raise and manage card transaction disputes, including submission via Dynamic Flow or direct API, file uploads, and dispute lifecycle tracking.
+ * Raise and manage card transaction disputes, including submission through an embedded flow or direct API, file uploads, and dispute lifecycle tracking.
  *
  * For implementation details, see:
- * - [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow) — build a dispute UI using the Dynamic Flow framework
- * - [Disputes via API](/guides/product/issue-cards/card-disputes-api) — submit disputes directly, with per-reason request body details
- * - [Dispute management](/guides/product/issue-cards/card-disputes-management) — track and withdraw disputes
+ * - [Raise dispute with embedded flow](/guides/product/issue-cards/card-disputes-embedded-flow) — collect dispute details and supporting documents on a Wise-hosted page
+ * - [Raise dispute via API](/guides/product/issue-cards/card-disputes-api) — submit disputes directly, with per-reason request body details
+ * - [Manage disputes](/guides/product/issue-cards/card-disputes-management) — track and withdraw disputes
  *
  * Dispute sub-statuses {% #dispute-sub-status .title-3 .m-t-5 %}
  *
@@ -50,115 +50,6 @@ export class DisputesClient {
 
     constructor(options: DisputesClient.Options) {
         this._options = normalizeClientOptionsWithAuth(options);
-    }
-
-    /**
-     * Retrieves the JSON for initiating the dispute flow. Use this endpoint with Wise's
-     * [Dynamic Flow framework](https://www.npmjs.com/package/@transferwise/dynamic-flows).
-     *
-     * The JSON response must be passed into the Dynamic Flow framework, which handles the multi-step dispute submission including the generation of subsequent pages and the creation of the dispute.
-     *
-     * **Setting up the API**
-     *
-     * You will need to implement a GET API with the following format:
-     * `GET https://{{yourApiUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-     *
-     * This API should forward the call to:
-     * `POST https://{{wiseUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-     *
-     * This is required as the dynamic flow returned by Wise will automatically be configured to call your GET API. Use `baseUrl` or `fetcher` as part of the dynamic flow setup to redirect the Dynamic Flow JavaScript library to your domain.
-     *
-     * For a full integration guide, including example backend implementation and styling, see [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow).
-     *
-     * @param {Wise.SubmitStepDisputesRequest} request
-     * @param {DisputesClient.RequestOptions} requestOptions - Request-specific configuration.
-     *
-     * @throws {@link Wise.TooManyRequestsError}
-     * @throws {@link errors.WiseError}
-     * @throws {@link errors.WiseTimeoutError}
-     *
-     * @example
-     *     await client.disputes.submitStep({
-     *         profileId: BigInt("1000000"),
-     *         scheme: "MASTERCARD",
-     *         reason: "TROUBLE_WITH_GOODS_SERVICES",
-     *         transactionId: "6789",
-     *         email: "support@partner.com"
-     *     })
-     */
-    public submitStep(
-        request: Wise.SubmitStepDisputesRequest,
-        requestOptions?: DisputesClient.RequestOptions,
-    ): core.HttpResponsePromise<Record<string, unknown>> {
-        return core.HttpResponsePromise.fromPromise(this.__submitStep(request, requestOptions));
-    }
-
-    private async __submitStep(
-        request: Wise.SubmitStepDisputesRequest,
-        requestOptions?: DisputesClient.RequestOptions,
-    ): Promise<core.WithRawResponse<Record<string, unknown>>> {
-        const { profileId, scheme, reason, transactionId, ..._body } = request;
-        const _queryParams: Record<string, unknown> = {
-            transactionId,
-        };
-        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
-        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
-            _authRequest.headers,
-            this._options?.headers,
-            mergeOnlyDefinedHeaders({
-                "X-External-Correlation-Id":
-                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
-            }),
-            requestOptions?.headers,
-        );
-        const _response = await (this._options.fetcher ?? core.fetcher)({
-            url: core.url.join(
-                (await core.Supplier.get(this._options.baseUrl)) ??
-                    (await core.Supplier.get(this._options.environment)).api,
-                `spend/profiles/${core.url.encodePathParam(profileId)}/dispute-form/flows/step/${core.url.encodePathParam(scheme)}/${core.url.encodePathParam(reason)}`,
-            ),
-            method: "POST",
-            headers: _headers,
-            contentType: "application/json",
-            queryString: core.url
-                .queryBuilder()
-                .addMany(_queryParams)
-                .mergeAdditional(requestOptions?.queryParams)
-                .build(),
-            requestType: "json",
-            body: mergeAdditionalBodyParameters(_body, requestOptions?.additionalBodyParameters),
-            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
-            maxRetries: 0,
-            abortSignal: requestOptions?.abortSignal,
-            fetchFn: this._options?.fetch,
-            logging: this._options.logging,
-        });
-        if (_response.ok) {
-            return { data: _response.body as Record<string, unknown>, rawResponse: _response.rawResponse };
-        }
-
-        if (_response.error.reason === "status-code") {
-            switch (_response.error.statusCode) {
-                case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
-                default:
-                    throw new errors.WiseError({
-                        statusCode: _response.error.statusCode,
-                        body: _response.error.body,
-                        rawResponse: _response.rawResponse,
-                    });
-            }
-        }
-
-        return handleNonStatusCodeError(
-            _response.error,
-            _response.rawResponse,
-            "POST",
-            "/spend/profiles/{profileId}/dispute-form/flows/step/{scheme}/{reason}",
-        );
     }
 
     /**
@@ -222,10 +113,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -335,10 +223,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -427,10 +312,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -517,10 +399,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -598,10 +477,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -685,10 +561,7 @@ export class DisputesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

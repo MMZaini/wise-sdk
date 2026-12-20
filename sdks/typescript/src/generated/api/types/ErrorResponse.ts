@@ -41,5 +41,5 @@ export interface ErrorResponse {
      * List of field-level validation errors.
      * Only present for validation errors (type `/errors/types/validation`).
      */
-    errors?: Wise.ValidationError[] | undefined;
+    errors?: Wise.ValidationError2[] | undefined;
 }

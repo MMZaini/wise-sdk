@@ -29,7 +29,7 @@ import type * as Wise from "../../../../index.js";
  *         submissionData: {
  *             individual: {
  *                 name: "Maria Garcia Rodriguez",
- *                 dob: "12/05/1988",
+ *                 dob: "1988-05-12",
  *                 nationality: "Spanish"
  *             }
  *         }
@@ -60,7 +60,7 @@ import type * as Wise from "../../../../index.js";
  *             individual: {
  *                 name: "Li Wei Chen",
  *                 countryOfResidenceIso3: "SGP",
- *                 dob: "03/11/1982",
+ *                 dob: "1982-11-03",
  *                 nationality: "Singaporean"
  *             }
  *         }
@@ -90,7 +90,7 @@ import type * as Wise from "../../../../index.js";
  *             individual: {
  *                 name: "Robert Downy Jr",
  *                 countryOfResidenceIso3: "EGY",
- *                 dob: "22/08/1975",
+ *                 dob: "1975-08-22",
  *                 nationality: "Egyptian"
  *             }
  *         }
@@ -152,10 +152,10 @@ import type * as Wise from "../../../../index.js";
  *         type: "REFERENCE_LOCATION_HIT_SUBMISSION",
  *         submissionData: {
  *             other: {
- *                 relatedToLocation: "The payment reference mentions Crimea due to historical business operations that were fully wound down in 2014.",
+ *                 relatedToLocation: "NO",
  *                 paymentExplanation: "Current payment is for consulting services rendered in London, UK.",
  *                 location: "Crimea, Ukraine",
- *                 referenceDescription: "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
+ *                 referenceExplanation: "Invoice CRM-2026-0042 - Consulting services for Q2 2026."
  *             }
  *         }
  *     }
@@ -166,7 +166,7 @@ import type * as Wise from "../../../../index.js";
  *         type: "RECIPIENT_LOCATION_HIT_SUBMISSION",
  *         submissionData: {
  *             other: {
- *                 relatedToLocation: "Recipient company has a branch registration in the flagged jurisdiction for administrative purposes only.",
+ *                 relatedToLocation: "YES",
  *                 paymentExplanation: "Payment for software licenses delivered electronically.",
  *                 location: "Minsk, Belarus",
  *                 businessWebsite: "https://www.recipient-software.ie"

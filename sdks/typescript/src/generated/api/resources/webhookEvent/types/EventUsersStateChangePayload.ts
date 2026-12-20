@@ -7,7 +7,7 @@ export type EventUsersStateChangePayload =
     | Wise.EventUsersStateChangePayload._200;
 
 export namespace EventUsersStateChangePayload {
-    export interface _400 extends Wise.V40018 {
+    export interface _400 extends Wise.V40019 {
         schema_version: "4.0.0";
     }
 

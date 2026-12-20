@@ -5,20 +5,28 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40016data_current_state import V40016DataCurrentState
 from .v40016data_resource import V40016DataResource
 
 
 class V40016Data(UniversalBaseModel):
     resource: typing.Optional[V40016DataResource] = None
-    current_state: typing.Optional[V40016DataCurrentState] = pydantic.Field(default=None)
+    current_state: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Current verification state of the profile.
+    The current state of the profile. Possible values:
+    - `ACTIVE` - The profile is active.
+    - `WITHDRAW_ONLY` - The profile has 90 calendar days to remove their money from their balance before Wise fully deactivates their account. This can be done through sending from their balance to themselves and others or spending with their card. They cannot receive money to their balances and fund transfers from external bank accounts. They can still order new cards, convert between balances, open and close balances, and download balance statements. After 90 calendar days, the profile will move into a `DEACTIVATED` state.
+    - `VIEW_ONLY` - The profile can access and view balances and account activities such as transfer history and balance statements. However, they can no longer perform actions such as moving money with Wise in any way. All transfers sent to the account after it is set to `VIEW_ONLY` mode will also bounce back to the sender. Cards will also be suspended.
+    - `DEACTIVATED` - The profile's account is deactivated and no actions can be performed on the account. The end-user tokens will be revoked and you will receive a `401 Unauthorized` response for API calls.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the verification state change occurred.
+    When the profile state change occurred.
+    """
+
+    requested_by_customer: typing.Optional[bool] = pydantic.Field(default=None)
+    """
+    Whether the state change was requested by the customer. Not applicable for `current_state` in `ACTIVE`.
     """
 
     if IS_PYDANTIC_V2:

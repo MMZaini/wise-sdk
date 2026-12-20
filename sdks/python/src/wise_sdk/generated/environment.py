@@ -15,14 +15,14 @@ class WiseClientEnvironment:
 
 
 WiseClientEnvironment.SANDBOX = WiseClientEnvironment(
-    api="https://api.wise-sandbox.com/2026Q3", cards="https://twcard.wise-sandbox.com"
+    api="https://api.wise-sandbox.com/2026Q4", cards="https://twcard.wise-sandbox.com"
 )
 WiseClientEnvironment.PRODUCTION = WiseClientEnvironment(
-    api="https://api.wise.com/2026Q3", cards="https://twcard.wise.com"
+    api="https://api.wise.com/2026Q4", cards="https://twcard.wise.com"
 )
 WiseClientEnvironment.SANDBOX_MTLS = WiseClientEnvironment(
-    api="https://api-mtls.wise-sandbox.com/2026Q3", cards="https://twcard.wise-sandbox.com"
+    api="https://api-mtls.wise-sandbox.com/2026Q4", cards="https://twcard.wise-sandbox.com"
 )
 WiseClientEnvironment.PRODUCTION_MTLS = WiseClientEnvironment(
-    api="https://api-mtls.transferwise.com/2026Q3", cards="https://twcard.wise.com"
+    api="https://api-mtls.transferwise.com/2026Q4", cards="https://twcard.wise.com"
 )

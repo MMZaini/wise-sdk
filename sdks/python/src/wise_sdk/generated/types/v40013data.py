@@ -5,48 +5,46 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40013data_closing_reason import V40013DataClosingReason
 from .v40013data_resource import V40013DataResource
+from .v40013data_state import V40013DataState
 
 
 class V40013Data(UniversalBaseModel):
     resource: typing.Optional[V40013DataResource] = None
-    current_state: typing.Optional[str] = pydantic.Field(default=None)
+    amount: typing.Optional[float] = pydantic.Field(default=None)
     """
-    Current verification state of the profile (see table above).
-    """
-
-    review_outcome: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    *Optional*
-
-    Reason the verification review did not pass.
-    Refer to the table above for reason descriptions.
+    Amount that exceeded the hold limit.
     """
 
-    required_evidences: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
+    currency: typing.Optional[str] = pydantic.Field(default=None)
     """
-    List of required evidences for verification. See the [list of evidences](/guides/product/kyc/partner-kyc/supported-evidences) to find all possible values.
+    Currency code (ISO 4217) of the breach amount.
+    """
+
+    state: typing.Optional[V40013DataState] = pydantic.Field(default=None)
+    """
+    Current state of the breach.
+    """
+
+    closing_reason: typing.Optional[V40013DataClosingReason] = pydantic.Field(default=None)
+    """
+    Reason the breach was closed. Null if state is `OPEN`.
+    """
+
+    created_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Timestamp when the breach was created (ISO 8601).
+    """
+
+    updated_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
+    """
+    Timestamp when the breach was last updated (ISO 8601).
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the CDD check state change occurred.
-    """
-
-    source_of_income: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    *Optional*
-
-    Source of income for a personal profile submitted via the [/upload-evidences endpoint](/api-reference/verification/verificationuploadevidences).
-    Use this to upload the correct Source of Wealth document.
-    """
-
-    source_of_funding: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    *Optional*
-
-    Source of funding for a business profile submitted via the [/upload-evidences endpoint](/api-reference/verification/verificationuploadevidences).
-    Use this to upload the correct Source of Wealth document.
+    Timestamp when the event occurred (ISO 8601). Use this field to reconcile out-of-order events.
     """
 
     if IS_PYDANTIC_V2:

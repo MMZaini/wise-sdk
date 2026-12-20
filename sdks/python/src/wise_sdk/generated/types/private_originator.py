@@ -7,19 +7,23 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .address4 import Address4
+from .address5 import Address5
 from .name import Name
 
 
 class PrivateOriginator(UniversalBaseModel):
     reference: str = pydantic.Field()
     """
-    Unique customer ID in your system. This allows us to uniquely identify each originator
+    Unique customer ID in your system. This allows Wise to identify each originator for compliance purposes. All transfers sent by the same originator must use the same `originator.reference` value.
     """
 
     name: Name = pydantic.Field()
     """
-    Data block to capture the originator name details
+    Data block to capture the originator name details.
+
+    For `PRIVATE` entities, include both `givenName` and `familyName` (`middleNames` optional). If a `PRIVATE` originator has a one-word name (mononym), send it as `givenName` and leave `familyName` empty. Do not repeat the name or use placeholder values.
+
+    If you expect other special cases, such as joint account names, consult your Wise implementation team.
     """
 
     date_of_birth: typing_extensions.Annotated[
@@ -39,13 +43,21 @@ class PrivateOriginator(UniversalBaseModel):
     account_details: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="accountDetails"),
-        pydantic.Field(alias="accountDetails", description="Payment originator account number"),
+        pydantic.Field(
+            alias="accountDetails",
+            description="Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:\n- The originator account IBAN\n- If IBAN is not available, BBAN, or\n- If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)\n\nIf payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.",
+        ),
     ] = None
     """
-    Payment originator account number
+    Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:
+    - The originator account IBAN
+    - If IBAN is not available, BBAN, or
+    - If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)
+
+    If payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.
     """
 
-    address: Address4 = pydantic.Field()
+    address: Address5 = pydantic.Field()
     """
     Payment originator address
     """

@@ -23,8 +23,12 @@ if typing.TYPE_CHECKING:
     from .create_business_profiles_request_business_representative_contact_details import (
         CreateBusinessProfilesRequestBusinessRepresentativeContactDetails,
     )
+    from .create_business_profiles_request_business_representative_localized_information_item import (
+        CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem,
+    )
     from .create_business_profiles_request_company_role import CreateBusinessProfilesRequestCompanyRole
     from .create_business_profiles_request_company_type import CreateBusinessProfilesRequestCompanyType
+    from .create_business_profiles_request_contact_details import CreateBusinessProfilesRequestContactDetails
     from .create_business_profiles_request_operational_addresses_item import (
         CreateBusinessProfilesRequestOperationalAddressesItem,
     )
@@ -46,6 +50,7 @@ if typing.TYPE_CHECKING:
     from .update_business_profiles_request_address import UpdateBusinessProfilesRequestAddress
     from .update_business_profiles_request_company_role import UpdateBusinessProfilesRequestCompanyRole
     from .update_business_profiles_request_company_type import UpdateBusinessProfilesRequestCompanyType
+    from .update_business_profiles_request_contact_details import UpdateBusinessProfilesRequestContactDetails
     from .update_business_profiles_request_operational_addresses_item import (
         UpdateBusinessProfilesRequestOperationalAddressesItem,
     )
@@ -54,6 +59,9 @@ if typing.TYPE_CHECKING:
     )
     from .update_business_representative_profiles_request_contact_details import (
         UpdateBusinessRepresentativeProfilesRequestContactDetails,
+    )
+    from .update_business_representative_profiles_request_localized_information_item import (
+        UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem,
     )
     from .update_business_representative_profiles_request_update_context import (
         UpdateBusinessRepresentativeProfilesRequestUpdateContext,
@@ -72,8 +80,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateBusinessProfilesRequestBusinessRepresentative": ".create_business_profiles_request_business_representative",
     "CreateBusinessProfilesRequestBusinessRepresentativeAddress": ".create_business_profiles_request_business_representative_address",
     "CreateBusinessProfilesRequestBusinessRepresentativeContactDetails": ".create_business_profiles_request_business_representative_contact_details",
+    "CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem": ".create_business_profiles_request_business_representative_localized_information_item",
     "CreateBusinessProfilesRequestCompanyRole": ".create_business_profiles_request_company_role",
     "CreateBusinessProfilesRequestCompanyType": ".create_business_profiles_request_company_type",
+    "CreateBusinessProfilesRequestContactDetails": ".create_business_profiles_request_contact_details",
     "CreateBusinessProfilesRequestOperationalAddressesItem": ".create_business_profiles_request_operational_addresses_item",
     "CreatePersonalProfilesRequestAddress": ".create_personal_profiles_request_address",
     "CreatePersonalProfilesRequestContactDetails": ".create_personal_profiles_request_contact_details",
@@ -89,9 +99,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateBusinessProfilesRequestAddress": ".update_business_profiles_request_address",
     "UpdateBusinessProfilesRequestCompanyRole": ".update_business_profiles_request_company_role",
     "UpdateBusinessProfilesRequestCompanyType": ".update_business_profiles_request_company_type",
+    "UpdateBusinessProfilesRequestContactDetails": ".update_business_profiles_request_contact_details",
     "UpdateBusinessProfilesRequestOperationalAddressesItem": ".update_business_profiles_request_operational_addresses_item",
     "UpdateBusinessRepresentativeProfilesRequestAddress": ".update_business_representative_profiles_request_address",
     "UpdateBusinessRepresentativeProfilesRequestContactDetails": ".update_business_representative_profiles_request_contact_details",
+    "UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem": ".update_business_representative_profiles_request_localized_information_item",
     "UpdateBusinessRepresentativeProfilesRequestUpdateContext": ".update_business_representative_profiles_request_update_context",
     "UpdatePersonalProfilesRequestAddress": ".update_personal_profiles_request_address",
     "UpdatePersonalProfilesRequestContactDetails": ".update_personal_profiles_request_contact_details",
@@ -131,8 +143,10 @@ __all__ = [
     "CreateBusinessProfilesRequestBusinessRepresentative",
     "CreateBusinessProfilesRequestBusinessRepresentativeAddress",
     "CreateBusinessProfilesRequestBusinessRepresentativeContactDetails",
+    "CreateBusinessProfilesRequestBusinessRepresentativeLocalizedInformationItem",
     "CreateBusinessProfilesRequestCompanyRole",
     "CreateBusinessProfilesRequestCompanyType",
+    "CreateBusinessProfilesRequestContactDetails",
     "CreateBusinessProfilesRequestOperationalAddressesItem",
     "CreatePersonalProfilesRequestAddress",
     "CreatePersonalProfilesRequestContactDetails",
@@ -148,9 +162,11 @@ __all__ = [
     "UpdateBusinessProfilesRequestAddress",
     "UpdateBusinessProfilesRequestCompanyRole",
     "UpdateBusinessProfilesRequestCompanyType",
+    "UpdateBusinessProfilesRequestContactDetails",
     "UpdateBusinessProfilesRequestOperationalAddressesItem",
     "UpdateBusinessRepresentativeProfilesRequestAddress",
     "UpdateBusinessRepresentativeProfilesRequestContactDetails",
+    "UpdateBusinessRepresentativeProfilesRequestLocalizedInformationItem",
     "UpdateBusinessRepresentativeProfilesRequestUpdateContext",
     "UpdatePersonalProfilesRequestAddress",
     "UpdatePersonalProfilesRequestContactDetails",

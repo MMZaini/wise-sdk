@@ -4,6 +4,8 @@ export * from "./GetResponsePublicKeysJoseRequestScope.js";
 export * from "./GetResponsePublicKeysJoseResponse.js";
 export * from "./GetTestJweJoseRequestAccept.js";
 export * from "./GetTestJweJoseRequestXTwJoseMethod.js";
+export * from "./GetTestJwsJweJoseRequestAccept.js";
+export * from "./GetTestJwsJweJoseRequestXTwJoseMethod.js";
 export * from "./PostTestJweJoseRequestAccept.js";
 export * from "./PostTestJweJoseRequestXTwJoseMethod.js";
 export * from "./TestDirectEncryptionJoseRequestAccept.js";

@@ -2,10 +2,13 @@
 
 import typing
 
+from .. import core
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.case import Case
 from ..types.case2 import Case2
+from ..types.file_upload_request import FileUploadRequest
+from ..types.file_upload_response import FileUploadResponse
 from ..types.message_submission_response import MessageSubmissionResponse
 from ..types.message_submission_type import MessageSubmissionType
 from .raw_client import AsyncRawCasesClient, RawCasesClient
@@ -208,6 +211,56 @@ class CasesClient:
         """
         _response = self._raw_client.submit_message(
             case_id=case_id, type=type, submission_data=submission_data, request_options=request_options
+        )
+        return _response.data
+
+    def upload_file(
+        self,
+        *,
+        file: core.File,
+        submission_data: FileUploadRequest,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> FileUploadResponse:
+        """
+        Uploads a file that can be used as supporting documentation for cases.
+        All files are scanned for malware before being accepted.
+
+        Parameters
+        ----------
+        file : core.File
+            See core.File for more documentation
+
+        submission_data : FileUploadRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        FileUploadResponse
+            File uploaded successfully
+
+        Examples
+        --------
+        from wise_sdk.generated import FileUploadRequest, WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.cases.upload_file(
+            submission_data=FileUploadRequest(
+                profile_id=14556049,
+                purpose="GENERAL",
+            ),
+        )
+        """
+        _response = self._raw_client.upload_file(
+            file=file, submission_data=submission_data, request_options=request_options
         )
         return _response.data
 
@@ -428,5 +481,63 @@ class AsyncCasesClient:
         """
         _response = await self._raw_client.submit_message(
             case_id=case_id, type=type, submission_data=submission_data, request_options=request_options
+        )
+        return _response.data
+
+    async def upload_file(
+        self,
+        *,
+        file: core.File,
+        submission_data: FileUploadRequest,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> FileUploadResponse:
+        """
+        Uploads a file that can be used as supporting documentation for cases.
+        All files are scanned for malware before being accepted.
+
+        Parameters
+        ----------
+        file : core.File
+            See core.File for more documentation
+
+        submission_data : FileUploadRequest
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        FileUploadResponse
+            File uploaded successfully
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient, FileUploadRequest
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.cases.upload_file(
+                submission_data=FileUploadRequest(
+                    profile_id=14556049,
+                    purpose="GENERAL",
+                ),
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.upload_file(
+            file=file, submission_data=submission_data, request_options=request_options
         )
         return _response.data

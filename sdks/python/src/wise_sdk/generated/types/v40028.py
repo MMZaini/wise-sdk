@@ -6,26 +6,25 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .v40028data import V40028Data
-from .v40028event_type import V40028EventType
 
 
 class V40028(UniversalBaseModel):
-    subscription_id: str = pydantic.Field()
+    subscription_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     ID of the webhook subscription that triggered this event.
     """
 
-    event_type: V40028EventType = pydantic.Field()
+    event_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Event type identifier.
+    Event type identifier
     """
 
-    sent_at: dt.datetime = pydantic.Field()
+    sent_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
     Timestamp when the event was sent.
     """
 
-    data: V40028Data
+    data: typing.Optional[V40028Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

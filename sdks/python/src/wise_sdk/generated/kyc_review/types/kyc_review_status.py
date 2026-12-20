@@ -3,5 +3,6 @@
 import typing
 
 KycReviewStatus = typing.Union[
-    typing.Literal["NEW", "PASSED", "PASSED_WITH_REQUIREMENTS", "WAITING_CUSTOMER_INPUT", "PROCESSING"], typing.Any
+    typing.Literal["NEW", "PASSED", "PASSED_WITH_REQUIREMENTS", "WAITING_CUSTOMER_INPUT", "PROCESSING", "EXPIRED"],
+    typing.Any,
 ]

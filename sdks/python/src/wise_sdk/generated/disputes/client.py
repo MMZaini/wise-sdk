@@ -13,7 +13,6 @@ from .types.list_disputes_response import ListDisputesResponse
 from .types.submit_disputes_request_disclaimer import SubmitDisputesRequestDisclaimer
 from .types.submit_disputes_request_scheme import SubmitDisputesRequestScheme
 from .types.submit_disputes_request_transaction import SubmitDisputesRequestTransaction
-from .types.submit_step_disputes_request_scheme import SubmitStepDisputesRequestScheme
 from .types.withdraw_disputes_request_status import WithdrawDisputesRequestStatus
 
 # this is used as the default value for optional parameters
@@ -34,89 +33,6 @@ class DisputesClient:
         RawDisputesClient
         """
         return self._raw_client
-
-    def submit_step(
-        self,
-        *,
-        profile_id: int,
-        scheme: SubmitStepDisputesRequestScheme,
-        reason: str,
-        transaction_id: str,
-        email: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> typing.Dict[str, typing.Any]:
-        """
-        Retrieves the JSON for initiating the dispute flow. Use this endpoint with Wise's
-        [Dynamic Flow framework](https://www.npmjs.com/package/@transferwise/dynamic-flows).
-
-        The JSON response must be passed into the Dynamic Flow framework, which handles the multi-step dispute submission including the generation of subsequent pages and the creation of the dispute.
-
-        **Setting up the API**
-
-        You will need to implement a GET API with the following format:
-        `GET https://{{yourApiUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This API should forward the call to:
-        `POST https://{{wiseUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This is required as the dynamic flow returned by Wise will automatically be configured to call your GET API. Use `baseUrl` or `fetcher` as part of the dynamic flow setup to redirect the Dynamic Flow JavaScript library to your domain.
-
-        For a full integration guide, including example backend implementation and styling, see [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow).
-
-        Parameters
-        ----------
-        profile_id : int
-            Your profile ID.
-
-        scheme : SubmitStepDisputesRequestScheme
-            The network of the card that was used to make this transaction.
-
-        reason : str
-            Dispute reason code supplied by the [dispute reasons endpoint](/api-reference/disputes/disputereasonsget).
-
-        transaction_id : str
-            The ID of the transaction being disputed. Can be a comma-separated list of IDs if the reason code has the `supportsMultipleTransactions` flag.
-
-        email : typing.Optional[str]
-            Email used to receive communications regarding the dispute from Wise (e.g. your support team's email).
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        typing.Dict[str, typing.Any]
-            Returns information required to populate the form with the correct information. Note how the `action` field contains the URL and method to the next step.
-
-        Examples
-        --------
-        from wise_sdk.generated import WiseClient
-        from wise_sdk.generated.environment import WiseClientEnvironment
-
-        client = WiseClient(
-            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
-            client_id="YOUR_CLIENT_ID",
-            client_secret="YOUR_CLIENT_SECRET",
-            access_token="YOUR_ACCESS_TOKEN",
-            environment=WiseClientEnvironment.SANDBOX,
-        )
-        client.disputes.submit_step(
-            profile_id=1000000,
-            scheme="MASTERCARD",
-            reason="TROUBLE_WITH_GOODS_SERVICES",
-            transaction_id="6789",
-            email="support@partner.com",
-        )
-        """
-        _response = self._raw_client.submit_step(
-            profile_id=profile_id,
-            scheme=scheme,
-            reason=reason,
-            transaction_id=transaction_id,
-            email=email,
-            request_options=request_options,
-        )
-        return _response.data
 
     def get_reasons(
         self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
@@ -484,97 +400,6 @@ class AsyncDisputesClient:
         AsyncRawDisputesClient
         """
         return self._raw_client
-
-    async def submit_step(
-        self,
-        *,
-        profile_id: int,
-        scheme: SubmitStepDisputesRequestScheme,
-        reason: str,
-        transaction_id: str,
-        email: typing.Optional[str] = OMIT,
-        request_options: typing.Optional[RequestOptions] = None,
-    ) -> typing.Dict[str, typing.Any]:
-        """
-        Retrieves the JSON for initiating the dispute flow. Use this endpoint with Wise's
-        [Dynamic Flow framework](https://www.npmjs.com/package/@transferwise/dynamic-flows).
-
-        The JSON response must be passed into the Dynamic Flow framework, which handles the multi-step dispute submission including the generation of subsequent pages and the creation of the dispute.
-
-        **Setting up the API**
-
-        You will need to implement a GET API with the following format:
-        `GET https://{{yourApiUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This API should forward the call to:
-        `POST https://{{wiseUrl}}/v3/spend/profiles/{{profileId}}/dispute-form/flows/step/{{scheme}}/{{reason}}?transactionId={{transactionId}}`
-
-        This is required as the dynamic flow returned by Wise will automatically be configured to call your GET API. Use `baseUrl` or `fetcher` as part of the dynamic flow setup to redirect the Dynamic Flow JavaScript library to your domain.
-
-        For a full integration guide, including example backend implementation and styling, see [Disputes via Dynamic Flow](/guides/product/issue-cards/card-disputes-dynamic-flow).
-
-        Parameters
-        ----------
-        profile_id : int
-            Your profile ID.
-
-        scheme : SubmitStepDisputesRequestScheme
-            The network of the card that was used to make this transaction.
-
-        reason : str
-            Dispute reason code supplied by the [dispute reasons endpoint](/api-reference/disputes/disputereasonsget).
-
-        transaction_id : str
-            The ID of the transaction being disputed. Can be a comma-separated list of IDs if the reason code has the `supportsMultipleTransactions` flag.
-
-        email : typing.Optional[str]
-            Email used to receive communications regarding the dispute from Wise (e.g. your support team's email).
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        typing.Dict[str, typing.Any]
-            Returns information required to populate the form with the correct information. Note how the `action` field contains the URL and method to the next step.
-
-        Examples
-        --------
-        import asyncio
-
-        from wise_sdk.generated import AsyncWiseClient
-        from wise_sdk.generated.environment import WiseClientEnvironment
-
-        client = AsyncWiseClient(
-            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
-            client_id="YOUR_CLIENT_ID",
-            client_secret="YOUR_CLIENT_SECRET",
-            access_token="YOUR_ACCESS_TOKEN",
-            environment=WiseClientEnvironment.SANDBOX,
-        )
-
-
-        async def main() -> None:
-            await client.disputes.submit_step(
-                profile_id=1000000,
-                scheme="MASTERCARD",
-                reason="TROUBLE_WITH_GOODS_SERVICES",
-                transaction_id="6789",
-                email="support@partner.com",
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.submit_step(
-            profile_id=profile_id,
-            scheme=scheme,
-            reason=reason,
-            transaction_id=transaction_id,
-            email=email,
-            request_options=request_options,
-        )
-        return _response.data
 
     async def get_reasons(
         self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None

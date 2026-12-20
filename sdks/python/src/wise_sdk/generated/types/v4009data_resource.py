@@ -7,24 +7,24 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V4009DataResource(UniversalBaseModel):
-    client_id: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Your `api_client_id`
-    """
-
-    card_token: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Card token
-    """
-
     profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Profile ID
+    ID of the profile that owns the card.
     """
 
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Resource type (always `card`).
+    Webhook notification of type 'card'.
+    """
+
+    client_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    API `client_id`
+    """
+
+    card_token: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Unique identifier of the card.
     """
 
     if IS_PYDANTIC_V2:

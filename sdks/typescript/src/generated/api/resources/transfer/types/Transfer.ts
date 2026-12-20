@@ -13,7 +13,10 @@ export interface Transfer {
     quote?: ((number | bigint) | null) | undefined;
     /** V2 quote ID */
     quoteUuid?: string | undefined;
-    /** Transfer current status. See [Tracking Transfers](/guides/product/send-money/tracking-transfers) for all possible statuses. */
+    /**
+     * Transfer current status.
+     * See [Transfer statuses](/guides/product/send-money/tracking/transfer-statuses) for all possible statuses.
+     */
     status?: string | undefined;
     /** Deprecated, use `details.reference` instead */
     reference?: string | undefined;
@@ -40,6 +43,14 @@ export interface Transfer {
     customerTransactionId?: string | undefined;
     /** ID of the Payin Session generated for the transfer, which can be used for certain payin methods when funding the transfer */
     payinSessionId?: string | undefined;
+    /**
+     * Type of transfer.
+     *
+     * - `standard`: A [standard transfer](/guides/product/send-money/transfers/standard-api-transfers).
+     * - `third_party`: A [third party transfer](/guides/product/send-money/transfers/correspondent-create-transfer), also called an originator transfer.
+     * - `charge`: A Charge, which moves funds from your customer's balance to your Enterprise Account for fees such as subscriptions.
+     */
+    type?: Transfer.Type | undefined;
 }
 
 export namespace Transfer {
@@ -47,4 +58,18 @@ export namespace Transfer {
         /** Payment reference text */
         reference?: string | undefined;
     }
+
+    /**
+     * Type of transfer.
+     *
+     * - `standard`: A [standard transfer](/guides/product/send-money/transfers/standard-api-transfers).
+     * - `third_party`: A [third party transfer](/guides/product/send-money/transfers/correspondent-create-transfer), also called an originator transfer.
+     * - `charge`: A Charge, which moves funds from your customer's balance to your Enterprise Account for fees such as subscriptions.
+     */
+    export const Type = {
+        Standard: "standard",
+        ThirdParty: "third_party",
+        Charge: "charge",
+    } as const;
+    export type Type = (typeof Type)[keyof typeof Type];
 }

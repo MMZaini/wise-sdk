@@ -16,6 +16,7 @@ class SubmissionIndividual(UniversalBaseModel):
     - `countryOfResidenceIso3` is REQUIRED for:
       - RECIPIENT_SANCTION_HIT_SUBMISSION
       - REFERENCE_SANCTION_HIT_SUBMISSION
+    - `countryOfResidenceIso3` is optional for DEPOSIT_SANCTION_HIT_SUBMISSION
     """
 
     individual: SubmissionIndividualIndividual

@@ -81,10 +81,7 @@ export class BeneficialOwnersClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -109,6 +106,7 @@ export class BeneficialOwnersClient {
      * @param {Wise.profiles.CreateBeneficialOwnersRequest} request
      * @param {BeneficialOwnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Wise.BadRequestError}
      * @throws {@link Wise.TooManyRequestsError}
      * @throws {@link errors.WiseError}
      * @throws {@link errors.WiseTimeoutError}
@@ -122,6 +120,15 @@ export class BeneficialOwnersClient {
      *                 countryOfResidenceIso3Code: "usa",
      *                 addressFirstLine: "123 Fake St",
      *                 postCode: "FK 12345",
+     *                 documentType: "PASSPORT",
+     *                 documentId: "AA299822313",
+     *                 documentCountryIso3Code: "usa",
+     *                 nationality: "usa",
+     *                 email: "john.doe@example.com",
+     *                 placeOfBirthCity: "London",
+     *                 placeOfBirthCountryIso3Code: "gbr",
+     *                 city: "Phoenix",
+     *                 state: "AZ",
      *                 ownershipPercentage: 30
      *             }, {
      *                 name: "Jane Doe",
@@ -129,6 +136,15 @@ export class BeneficialOwnersClient {
      *                 countryOfResidenceIso3Code: "usa",
      *                 addressFirstLine: "125 Fake St",
      *                 postCode: "FK 12545",
+     *                 documentType: "DRIVING_LICENSE",
+     *                 documentId: "DL12345",
+     *                 documentCountryIso3Code: "usa",
+     *                 nationality: "usa",
+     *                 email: "jane.doe@example.com",
+     *                 placeOfBirthCity: "London",
+     *                 placeOfBirthCountryIso3Code: "gbr",
+     *                 city: "Phoenix",
+     *                 state: "AZ",
      *                 ownershipPercentage: 70
      *             }]
      *     })
@@ -179,11 +195,10 @@ export class BeneficialOwnersClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -197,13 +212,16 @@ export class BeneficialOwnersClient {
     }
 
     /**
-     * Overrides ultimate beneficial owners in the business profile.
+     * Replaces the entire collection of ultimate beneficial owners in the business profile.
      *
      * Returns the list of all ultimate beneficial owners associated with the business profile.
+     *
+     * If the business profile's registered address is in the EU, EEA or US, each owner's residential address is required: `addressFirstLine` and `city`, plus `postCode` and `state` where the owner's country of residence (`countryOfResidenceIso3Code`) uses them. Because this request replaces the whole collection, owners that were created earlier without an address must be resent with one.
      *
      * @param {Wise.profiles.UpdateBeneficialOwnersRequest} request
      * @param {BeneficialOwnersClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Wise.BadRequestError}
      * @throws {@link Wise.TooManyRequestsError}
      * @throws {@link errors.WiseError}
      * @throws {@link errors.WiseTimeoutError}
@@ -217,6 +235,15 @@ export class BeneficialOwnersClient {
      *                 countryOfResidenceIso3Code: "usa",
      *                 addressFirstLine: "123 Fake St",
      *                 postCode: "FK 12345",
+     *                 documentType: "PASSPORT",
+     *                 documentId: "AA299822313",
+     *                 documentCountryIso3Code: "usa",
+     *                 nationality: "usa",
+     *                 email: "john.doe@example.com",
+     *                 placeOfBirthCity: "London",
+     *                 placeOfBirthCountryIso3Code: "gbr",
+     *                 city: "Phoenix",
+     *                 state: "AZ",
      *                 ownershipPercentage: 30
      *             }, {
      *                 name: "Jane Doe",
@@ -224,6 +251,15 @@ export class BeneficialOwnersClient {
      *                 countryOfResidenceIso3Code: "usa",
      *                 addressFirstLine: "125 Fake St",
      *                 postCode: "FK 12545",
+     *                 documentType: "DRIVING_LICENSE",
+     *                 documentId: "DL12345",
+     *                 documentCountryIso3Code: "usa",
+     *                 nationality: "usa",
+     *                 email: "jane.doe@example.com",
+     *                 placeOfBirthCity: "London",
+     *                 placeOfBirthCountryIso3Code: "gbr",
+     *                 city: "Phoenix",
+     *                 state: "AZ",
      *                 ownershipPercentage: 70
      *             }]
      *     })
@@ -274,11 +310,10 @@ export class BeneficialOwnersClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 400:
+                    throw new Wise.BadRequestError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

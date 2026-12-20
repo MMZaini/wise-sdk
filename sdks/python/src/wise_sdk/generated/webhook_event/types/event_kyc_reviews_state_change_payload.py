@@ -10,7 +10,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.v5002data import V5002Data
 from ...types.v20017data import V20017Data
-from ...types.v40017data import V40017Data
+from ...types.v40018data import V40018Data
 
 
 class EventKycReviewsStateChangePayload_500(UniversalBaseModel):
@@ -35,7 +35,7 @@ class EventKycReviewsStateChangePayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40017Data] = None
+    data: typing.Optional[V40018Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

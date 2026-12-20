@@ -97,10 +97,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -188,10 +185,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -269,10 +263,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -352,10 +343,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -460,10 +448,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -550,10 +535,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -641,10 +623,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -732,10 +711,7 @@ export class BalancesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -750,6 +726,91 @@ export class BalancesClient {
             _response.rawResponse,
             "GET",
             "/profiles/{profileId}/total-funds/{currency}",
+        );
+    }
+
+    /**
+     * Retrieves account details by ID.
+     *
+     * Account details identify an account that can receive funds
+     * (e.g. an IBAN, or a sort code and account number). GB, US and BE account details are supported.
+     * Requesting account details for an unsupported country returns `404 Not Found`. For coverage across
+     * all countries, use the [2026Q3 account details API](/api-reference/2026q3/bank-account-details/bankaccountdetailsget).
+     *
+     * @param {Wise.GetAccountDetailsBalancesRequest} request
+     * @param {BalancesClient.RequestOptions} requestOptions - Request-specific configuration.
+     *
+     * @throws {@link Wise.NotFoundError}
+     * @throws {@link Wise.TooManyRequestsError}
+     * @throws {@link errors.WiseError}
+     * @throws {@link errors.WiseTimeoutError}
+     *
+     * @example
+     *     await client.balances.getAccountDetails({
+     *         id: BigInt("12345678")
+     *     })
+     */
+    public getAccountDetails(
+        request: Wise.GetAccountDetailsBalancesRequest,
+        requestOptions?: BalancesClient.RequestOptions,
+    ): core.HttpResponsePromise<Wise.AccountDetails> {
+        return core.HttpResponsePromise.fromPromise(this.__getAccountDetails(request, requestOptions));
+    }
+
+    private async __getAccountDetails(
+        request: Wise.GetAccountDetailsBalancesRequest,
+        requestOptions?: BalancesClient.RequestOptions,
+    ): Promise<core.WithRawResponse<Wise.AccountDetails>> {
+        const { id } = request;
+        const _authRequest: core.AuthRequest = await this._options.authProvider.getAuthRequest();
+        const _headers: core.Fetcher.Args["headers"] = mergeHeaders(
+            _authRequest.headers,
+            this._options?.headers,
+            mergeOnlyDefinedHeaders({
+                "X-External-Correlation-Id":
+                    requestOptions?.externalCorrelationId ?? this._options?.externalCorrelationId,
+            }),
+            requestOptions?.headers,
+        );
+        const _response = await (this._options.fetcher ?? core.fetcher)({
+            url: core.url.join(
+                (await core.Supplier.get(this._options.baseUrl)) ??
+                    (await core.Supplier.get(this._options.environment)).api,
+                `balances/account-details/${core.url.encodePathParam(id)}`,
+            ),
+            method: "GET",
+            headers: _headers,
+            queryString: core.url.queryBuilder().mergeAdditional(requestOptions?.queryParams).build(),
+            timeoutMs: (requestOptions?.timeoutInSeconds ?? this._options?.timeoutInSeconds ?? 60) * 1000,
+            maxRetries: requestOptions?.maxRetries ?? this._options?.maxRetries,
+            abortSignal: requestOptions?.abortSignal,
+            fetchFn: this._options?.fetch,
+            logging: this._options.logging,
+        });
+        if (_response.ok) {
+            return { data: _response.body as Wise.AccountDetails, rawResponse: _response.rawResponse };
+        }
+
+        if (_response.error.reason === "status-code") {
+            switch (_response.error.statusCode) {
+                case 404:
+                    throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
+                case 429:
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
+                default:
+                    throw new errors.WiseError({
+                        statusCode: _response.error.statusCode,
+                        body: _response.error.body,
+                        rawResponse: _response.rawResponse,
+                    });
+            }
+        }
+
+        return handleNonStatusCodeError(
+            _response.error,
+            _response.rawResponse,
+            "GET",
+            "/balances/account-details/{id}",
         );
     }
 }

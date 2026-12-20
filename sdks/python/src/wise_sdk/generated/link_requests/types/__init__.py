@@ -6,6 +6,7 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .create_dispute_link_requests_response import CreateDisputeLinkRequestsResponse
     from .create_kyc_review_link_requests_response import CreateKycReviewLinkRequestsResponse
     from .create_payment_instrument_link_requests_request_method import CreatePaymentInstrumentLinkRequestsRequestMethod
     from .create_payment_instrument_link_requests_response import CreatePaymentInstrumentLinkRequestsResponse
@@ -14,6 +15,7 @@ if typing.TYPE_CHECKING:
     from .get_link_requests_response_metadata import GetLinkRequestsResponseMetadata
     from .get_link_requests_response_type import GetLinkRequestsResponseType
 _dynamic_imports: typing.Dict[str, str] = {
+    "CreateDisputeLinkRequestsResponse": ".create_dispute_link_requests_response",
     "CreateKycReviewLinkRequestsResponse": ".create_kyc_review_link_requests_response",
     "CreatePaymentInstrumentLinkRequestsRequestMethod": ".create_payment_instrument_link_requests_request_method",
     "CreatePaymentInstrumentLinkRequestsResponse": ".create_payment_instrument_link_requests_response",
@@ -46,6 +48,7 @@ def __dir__():
 
 
 __all__ = [
+    "CreateDisputeLinkRequestsResponse",
     "CreateKycReviewLinkRequestsResponse",
     "CreatePaymentInstrumentLinkRequestsRequestMethod",
     "CreatePaymentInstrumentLinkRequestsResponse",

@@ -10,7 +10,6 @@ from ..core.parse_error import ParsingError
 from ..core.pydantic_utilities import parse_obj_as
 from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
-from ..errors.bad_request_error import BadRequestError
 from ..errors.internal_server_error import InternalServerError
 from ..errors.too_many_requests_error import TooManyRequestsError
 from .types.create_request_public_keys_jose_request_public_key_material import (
@@ -23,6 +22,8 @@ from .types.get_response_public_keys_jose_request_scope import GetResponsePublic
 from .types.get_response_public_keys_jose_response import GetResponsePublicKeysJoseResponse
 from .types.get_test_jwe_jose_request_accept import GetTestJweJoseRequestAccept
 from .types.get_test_jwe_jose_request_x_tw_jose_method import GetTestJweJoseRequestXTwJoseMethod
+from .types.get_test_jws_jwe_jose_request_accept import GetTestJwsJweJoseRequestAccept
+from .types.get_test_jws_jwe_jose_request_x_tw_jose_method import GetTestJwsJweJoseRequestXTwJoseMethod
 from .types.post_test_jwe_jose_request_accept import PostTestJweJoseRequestAccept
 from .types.post_test_jwe_jose_request_x_tw_jose_method import PostTestJweJoseRequestXTwJoseMethod
 from .types.test_direct_encryption_jose_request_accept import TestDirectEncryptionJoseRequestAccept
@@ -110,9 +111,9 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -205,9 +206,9 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -279,9 +280,9 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -349,9 +350,9 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -423,9 +424,9 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -497,9 +498,100 @@ class RawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    def get_test_jws_jwe(
+        self,
+        *,
+        accept: GetTestJwsJweJoseRequestAccept,
+        tw_jose_method: GetTestJwsJweJoseRequestXTwJoseMethod,
+        tw_jose_encryption_kid: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> HttpResponse[str]:
+        """
+        Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
+
+        The flow combines both JWS and JWE:
+        1. **Request**: Send request to Wise, setting the correct jose method header and setting a valid Encryption Key ID in the relevant header.
+        2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
+
+        {% admonition type="warning" name="" %}
+        Currently, the Wise API returns a generic 500 Internal Server Error for decryption failures across endpoints using JWE and JWS+JWE. For example, an invalid key can cause a decryption failure.
+
+        Our team is currently planning improvements for these types of error messages to make them more specific and clear. Thank you for your patience.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        accept : GetTestJwsJweJoseRequestAccept
+
+        tw_jose_method : GetTestJwsJweJoseRequestXTwJoseMethod
+            JOSE method identifier.
+
+        tw_jose_encryption_kid : str
+            ID of the public JWE key uploaded to Wise for encrypting the response.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        HttpResponse[str]
+            Signed and encrypted response.
+        """
+        _response = self._client_wrapper.httpx_client.request(
+            "auth/jose/playground/jwsjwe",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            headers={
+                "Accept": str(accept) if accept is not None else None,
+                "x-tw-jose-method": str(tw_jose_method) if tw_jose_method is not None else None,
+                "X-TW-JOSE-Encryption-kid": str(tw_jose_encryption_kid) if tw_jose_encryption_kid is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    str,
+                    parse_obj_as(
+                        type_=str,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return HttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -587,24 +679,13 @@ class RawJoseClient:
                     ),
                 )
                 return HttpResponse(response=_response, data=_data)
-            if _response.status_code == 400:
-                raise BadRequestError(
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Dict[str, typing.Any],
-                        parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -702,9 +783,9 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -797,9 +878,9 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -871,9 +952,9 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -941,9 +1022,9 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1015,9 +1096,9 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1089,9 +1170,100 @@ class AsyncRawJoseClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            _response_json = _response.json()
+        except JSONDecodeError:
+            raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response.text)
+        except ValidationError as e:
+            raise ParsingError(
+                status_code=_response.status_code, headers=dict(_response.headers), body=_response.json(), cause=e
+            )
+        raise ApiError(status_code=_response.status_code, headers=dict(_response.headers), body=_response_json)
+
+    async def get_test_jws_jwe(
+        self,
+        *,
+        accept: GetTestJwsJweJoseRequestAccept,
+        tw_jose_method: GetTestJwsJweJoseRequestXTwJoseMethod,
+        tw_jose_encryption_kid: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncHttpResponse[str]:
+        """
+        Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
+
+        The flow combines both JWS and JWE:
+        1. **Request**: Send request to Wise, setting the correct jose method header and setting a valid Encryption Key ID in the relevant header.
+        2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
+
+        {% admonition type="warning" name="" %}
+        Currently, the Wise API returns a generic 500 Internal Server Error for decryption failures across endpoints using JWE and JWS+JWE. For example, an invalid key can cause a decryption failure.
+
+        Our team is currently planning improvements for these types of error messages to make them more specific and clear. Thank you for your patience.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        accept : GetTestJwsJweJoseRequestAccept
+
+        tw_jose_method : GetTestJwsJweJoseRequestXTwJoseMethod
+            JOSE method identifier.
+
+        tw_jose_encryption_kid : str
+            ID of the public JWE key uploaded to Wise for encrypting the response.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncHttpResponse[str]
+            Signed and encrypted response.
+        """
+        _response = await self._client_wrapper.httpx_client.request(
+            "auth/jose/playground/jwsjwe",
+            base_url=self._client_wrapper.get_environment().api,
+            method="GET",
+            headers={
+                "Accept": str(accept) if accept is not None else None,
+                "x-tw-jose-method": str(tw_jose_method) if tw_jose_method is not None else None,
+                "X-TW-JOSE-Encryption-kid": str(tw_jose_encryption_kid) if tw_jose_encryption_kid is not None else None,
+            },
+            request_options=request_options,
+        )
+        try:
+            if 200 <= _response.status_code < 300:
+                _data = typing.cast(
+                    str,
+                    parse_obj_as(
+                        type_=str,  # type: ignore
+                        object_=_response.json(),
+                    ),
+                )
+                return AsyncHttpResponse(response=_response, data=_data)
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
+                            object_=_response.json(),
+                        ),
+                    ),
+                )
+            if _response.status_code == 500:
+                raise InternalServerError(
+                    headers=dict(_response.headers),
+                    body=typing.cast(
+                        typing.Any,
+                        parse_obj_as(
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1179,24 +1351,13 @@ class AsyncRawJoseClient:
                     ),
                 )
                 return AsyncHttpResponse(response=_response, data=_data)
-            if _response.status_code == 400:
-                raise BadRequestError(
+            if _response.status_code == 429:
+                raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
                         typing.Any,
                         parse_obj_as(
                             type_=typing.Any,  # type: ignore
-                            object_=_response.json(),
-                        ),
-                    ),
-                )
-            if _response.status_code == 429:
-                raise TooManyRequestsError(
-                    headers=dict(_response.headers),
-                    body=typing.cast(
-                        typing.Dict[str, typing.Any],
-                        parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

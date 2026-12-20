@@ -55,6 +55,16 @@ class Ubo(UniversalBaseModel):
     Address post code.
     """
 
+    city: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City of residential address.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State or region of residential address.
+    """
+
     ownership_percentage: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="ownershipPercentage"),

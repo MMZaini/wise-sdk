@@ -3,6 +3,17 @@
 export interface GetProgramsOrdersResponse {
     /** List of available card programs. A Card Program is what Wise refers to all the cards that you will be issuing with us, grouped by product type and by issuing country. */
     cardPrograms?: GetProgramsOrdersResponse.CardPrograms.Item[] | undefined;
+    /**
+     * List of reasons why no card program is available for the profile. Only returned when `cardPrograms` is empty. Currently, the list contains only one of the following reasons.
+     *
+     * - `CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has the maximum number of cards on their profile, including card orders that are in progress. To order a new card, the customer must cancel an existing card or card order.
+     * - `DAILY_DIGITAL_CARD_LIMIT_REACHED`: Only applies to personal profiles. The customer has ordered the maximum number of digital cards today, including digital card orders that are in progress. The limit resets at 00:00 UTC each day.
+     * - `LOCATION_NOT_SUPPORTED`: Cards are not available in the country of the profile address. To see the address, [retrieve the profile](/api-reference/profile/profileget). If the customer's address has changed, they can update it and try again.
+     * - `NOT_AVAILABLE`: Cards are not available for another reason, which can include risk or compliance reasons. Do not share the reason with the customer. Show a general message instead, for example: "This service is not available. Contact [partner_name] for more details."
+     *
+     * Wise can add new reasons within the same API version. Treat any value that you do not recognise as `NOT_AVAILABLE`.
+     */
+    declineReasons?: GetProgramsOrdersResponse.DeclineReasons.Item[] | undefined;
 }
 
 export namespace GetProgramsOrdersResponse {
@@ -50,5 +61,17 @@ export namespace GetProgramsOrdersResponse {
             } as const;
             export type CardType = (typeof CardType)[keyof typeof CardType];
         }
+    }
+
+    export type DeclineReasons = DeclineReasons.Item[];
+
+    export namespace DeclineReasons {
+        export const Item = {
+            CardLimitReached: "CARD_LIMIT_REACHED",
+            DailyDigitalCardLimitReached: "DAILY_DIGITAL_CARD_LIMIT_REACHED",
+            LocationNotSupported: "LOCATION_NOT_SUPPORTED",
+            NotAvailable: "NOT_AVAILABLE",
+        } as const;
+        export type Item = (typeof Item)[keyof typeof Item];
     }
 }

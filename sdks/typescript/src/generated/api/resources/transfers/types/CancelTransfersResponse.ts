@@ -2,4 +2,14 @@
 
 import type * as Wise from "../../../index.js";
 
-export type CancelTransfersResponse = Wise.Transfer | Wise.OriginatorTransfer;
+export type CancelTransfersResponse = Wise.CancelTransfersResponse.Standard | Wise.CancelTransfersResponse.ThirdParty;
+
+export namespace CancelTransfersResponse {
+    export interface Standard extends Wise.Transfer {
+        type: "standard";
+    }
+
+    export interface ThirdParty extends Wise.OriginatorTransfer {
+        type: "third_party";
+    }
+}

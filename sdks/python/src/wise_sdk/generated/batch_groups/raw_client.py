@@ -14,7 +14,7 @@ from ..core.request_options import RequestOptions
 from ..core.serialization import convert_and_respect_annotation_metadata
 from ..errors.too_many_requests_error import TooManyRequestsError
 from ..types.payment_initiation import PaymentInitiation
-from .types.create_payment_initiation_batch_groups_request_type import CreatePaymentInitiationBatchGroupsRequestType
+from .types.create_payment_initiation_batch_groups_request_body import CreatePaymentInitiationBatchGroupsRequestBody
 from .types.create_transfer_batch_groups_request_details import CreateTransferBatchGroupsRequestDetails
 from .types.fund_batch_groups_request_type import FundBatchGroupsRequestType
 from .types.fund_batch_groups_response import FundBatchGroupsResponse
@@ -94,9 +94,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -152,9 +152,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -241,9 +241,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -340,9 +340,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -424,9 +424,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -445,15 +445,15 @@ class RawBatchGroupsClient:
         *,
         profile_id: int,
         batch_group_id: str,
-        type: CreatePaymentInitiationBatchGroupsRequestType,
-        account_id: int,
-        reference: typing.Optional[str] = OMIT,
+        request: CreatePaymentInitiationBatchGroupsRequestBody,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PaymentInitiation]:
         """
-        Funds all transfers in a batch group via direct debit. The batch group must be in the `COMPLETED` state.
+        Funds all transfers in a batch group. The batch group must be in the `COMPLETED` state.
 
-        To use this funding method, you must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        The `type` field determines the funding method and which fields are required:
+        - `DIRECT_DEBIT` — Funds the batch group via direct debit. You must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        - `PAYIN_SESSION` — Funds the batch group using the payin session associated with the batch group.
 
         {% admonition type="warning" name="SCA protected endpoint" %}
         This endpoint is SCA protected. SCA requirements apply to profiles registered outside of the following regions: US, AU, NZ, SG, CA, MY.
@@ -469,14 +469,7 @@ class RawBatchGroupsClient:
         batch_group_id : str
             The batch group ID.
 
-        type : CreatePaymentInitiationBatchGroupsRequestType
-            The method of payment to use.
-
-        account_id : int
-            Direct debit account ID. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate).
-
-        reference : typing.Optional[str]
-            Optional payment initiation reference. Maximum 10 characters. If not provided, a reference will be generated automatically.
+        request : CreatePaymentInitiationBatchGroupsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -493,11 +486,9 @@ class RawBatchGroupsClient:
             f"profiles/{quote_path_param(profile_id)}/batch-groups/{quote_path_param(batch_group_id)}/payment-initiations",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            json={
-                "type": type,
-                "accountId": account_id,
-                "reference": reference,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreatePaymentInitiationBatchGroupsRequestBody, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -518,9 +509,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -584,9 +575,9 @@ class RawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -670,9 +661,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -728,9 +719,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -817,9 +808,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -916,9 +907,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1000,9 +991,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1021,15 +1012,15 @@ class AsyncRawBatchGroupsClient:
         *,
         profile_id: int,
         batch_group_id: str,
-        type: CreatePaymentInitiationBatchGroupsRequestType,
-        account_id: int,
-        reference: typing.Optional[str] = OMIT,
+        request: CreatePaymentInitiationBatchGroupsRequestBody,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PaymentInitiation]:
         """
-        Funds all transfers in a batch group via direct debit. The batch group must be in the `COMPLETED` state.
+        Funds all transfers in a batch group. The batch group must be in the `COMPLETED` state.
 
-        To use this funding method, you must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        The `type` field determines the funding method and which fields are required:
+        - `DIRECT_DEBIT` — Funds the batch group via direct debit. You must link an external bank account first. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate) for more information.
+        - `PAYIN_SESSION` — Funds the batch group using the payin session associated with the batch group.
 
         {% admonition type="warning" name="SCA protected endpoint" %}
         This endpoint is SCA protected. SCA requirements apply to profiles registered outside of the following regions: US, AU, NZ, SG, CA, MY.
@@ -1045,14 +1036,7 @@ class AsyncRawBatchGroupsClient:
         batch_group_id : str
             The batch group ID.
 
-        type : CreatePaymentInitiationBatchGroupsRequestType
-            The method of payment to use.
-
-        account_id : int
-            Direct debit account ID. See [direct debit account creation](/api-reference/direct-debit-account/directdebitaccountcreate).
-
-        reference : typing.Optional[str]
-            Optional payment initiation reference. Maximum 10 characters. If not provided, a reference will be generated automatically.
+        request : CreatePaymentInitiationBatchGroupsRequestBody
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1069,11 +1053,9 @@ class AsyncRawBatchGroupsClient:
             f"profiles/{quote_path_param(profile_id)}/batch-groups/{quote_path_param(batch_group_id)}/payment-initiations",
             base_url=self._client_wrapper.get_environment().api,
             method="POST",
-            json={
-                "type": type,
-                "accountId": account_id,
-                "reference": reference,
-            },
+            json=convert_and_respect_annotation_metadata(
+                object_=request, annotation=CreatePaymentInitiationBatchGroupsRequestBody, direction="write"
+            ),
             headers={
                 "content-type": "application/json",
             },
@@ -1094,9 +1076,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),
@@ -1160,9 +1142,9 @@ class AsyncRawBatchGroupsClient:
                 raise TooManyRequestsError(
                     headers=dict(_response.headers),
                     body=typing.cast(
-                        typing.Dict[str, typing.Any],
+                        typing.Any,
                         parse_obj_as(
-                            type_=typing.Dict[str, typing.Any],  # type: ignore
+                            type_=typing.Any,  # type: ignore
                             object_=_response.json(),
                         ),
                     ),

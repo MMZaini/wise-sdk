@@ -5,31 +5,28 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40010data_order_status import V40010DataOrderStatus
 from .v40010data_resource import V40010DataResource
+from .v40010data_transaction import V40010DataTransaction
 
 
 class V40010Data(UniversalBaseModel):
     resource: typing.Optional[V40010DataResource] = None
-    order_id: typing.Optional[str] = pydantic.Field(default=None)
+    challenge_expires_after: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Card order ID associated with the status change.
-    """
-
-    order_status: typing.Optional[V40010DataOrderStatus] = pydantic.Field(default=None)
-    """
-    Updated card order status
-    """
-
-    delivery_vendor: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Delivery vendor used to dispatch the order (physical card only).
+    The number of seconds before the challenge expires.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the card order status change occurred.
+    When the challenge is triggered.
     """
+
+    challenge_method: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The challenge method chosen by customer (always `PUSH`).
+    """
+
+    transaction: typing.Optional[V40010DataTransaction] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

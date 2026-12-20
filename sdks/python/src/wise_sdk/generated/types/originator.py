@@ -9,7 +9,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .address4 import Address4
+from .address5 import Address5
 from .name import Name
 
 
@@ -26,7 +26,7 @@ class Originator_Private(UniversalBaseModel):
     account_details: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="accountDetails"), pydantic.Field(alias="accountDetails")
     ] = None
-    address: Address4
+    address: Address5
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -57,7 +57,7 @@ class Originator_Business(UniversalBaseModel):
     account_details: typing_extensions.Annotated[
         typing.Optional[str], FieldMetadata(alias="accountDetails"), pydantic.Field(alias="accountDetails")
     ] = None
-    address: Address4
+    address: Address5
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

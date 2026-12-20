@@ -14,6 +14,7 @@ import type * as Wise from "../index.js";
  *
  * **DEPOSIT_SANCTION_HIT_SUBMISSION**:
  * - Must contain either `individual` OR `organisation` (exactly one)
+ * - If `individual`, `countryOfResidenceIso3` is optional
  *
  * **RECIPIENT_SANCTION_HIT_SUBMISSION**:
  * - Must contain either `individual` OR `organisation` (exactly one)

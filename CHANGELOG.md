@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0
+
+- Migrate both clients to Wise 2026Q4. See the [migration guide](docs/migration.md#upgrading-to-030) for breaking changes.
+- Add twenty operations including payment instruments, settlement allocations, SAML, case files and new simulations. Remove the old account details list and dispute step endpoints.
+- Use the account details ID to retrieve GB, US and BE identifiers. React accepts the new response and retains support for 2026Q3 receive options.
+- Add settlement signing helpers for both clients, redact the signatures from HTTP logs and omit credentials from public SAML requests.
+- Update Undici and the preview build dependencies. Restore the locked Playwright version in React 18 CI.
+
 ## 0.2.0
 
 - Add `simulations.changeSanctionCaseState` for Wise's new sanction case simulation endpoint.

@@ -18,11 +18,14 @@ if typing.TYPE_CHECKING:
         KycRequirementAdditionalRequirementsItemAttributesIssuesItem,
     )
     from .kyc_requirement_additional_requirements_item_key import KycRequirementAdditionalRequirementsItemKey
-    from .kyc_requirement_additional_requirements_item_reasons import KycRequirementAdditionalRequirementsItemReasons
-    from .kyc_requirement_additional_requirements_item_reasons_error_code import (
-        KycRequirementAdditionalRequirementsItemReasonsErrorCode,
+    from .kyc_requirement_additional_requirements_item_reasons_item import (
+        KycRequirementAdditionalRequirementsItemReasonsItem,
+    )
+    from .kyc_requirement_additional_requirements_item_reasons_item_error_code import (
+        KycRequirementAdditionalRequirementsItemReasonsItemErrorCode,
     )
     from .kyc_requirement_additional_requirements_item_state import KycRequirementAdditionalRequirementsItemState
+    from .kyc_requirement_attributes import KycRequirementAttributes
     from .kyc_requirement_state import KycRequirementState
     from .kyc_requirement_versions_item import KycRequirementVersionsItem
     from .kyc_review import KycReview
@@ -39,9 +42,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "KycRequirementAdditionalRequirementsItemAttributesFields": ".kyc_requirement_additional_requirements_item_attributes_fields",
     "KycRequirementAdditionalRequirementsItemAttributesIssuesItem": ".kyc_requirement_additional_requirements_item_attributes_issues_item",
     "KycRequirementAdditionalRequirementsItemKey": ".kyc_requirement_additional_requirements_item_key",
-    "KycRequirementAdditionalRequirementsItemReasons": ".kyc_requirement_additional_requirements_item_reasons",
-    "KycRequirementAdditionalRequirementsItemReasonsErrorCode": ".kyc_requirement_additional_requirements_item_reasons_error_code",
+    "KycRequirementAdditionalRequirementsItemReasonsItem": ".kyc_requirement_additional_requirements_item_reasons_item",
+    "KycRequirementAdditionalRequirementsItemReasonsItemErrorCode": ".kyc_requirement_additional_requirements_item_reasons_item_error_code",
     "KycRequirementAdditionalRequirementsItemState": ".kyc_requirement_additional_requirements_item_state",
+    "KycRequirementAttributes": ".kyc_requirement_attributes",
     "KycRequirementState": ".kyc_requirement_state",
     "KycRequirementVersionsItem": ".kyc_requirement_versions_item",
     "KycReview": ".kyc_review",
@@ -82,9 +86,10 @@ __all__ = [
     "KycRequirementAdditionalRequirementsItemAttributesFields",
     "KycRequirementAdditionalRequirementsItemAttributesIssuesItem",
     "KycRequirementAdditionalRequirementsItemKey",
-    "KycRequirementAdditionalRequirementsItemReasons",
-    "KycRequirementAdditionalRequirementsItemReasonsErrorCode",
+    "KycRequirementAdditionalRequirementsItemReasonsItem",
+    "KycRequirementAdditionalRequirementsItemReasonsItemErrorCode",
     "KycRequirementAdditionalRequirementsItemState",
+    "KycRequirementAttributes",
     "KycRequirementState",
     "KycRequirementVersionsItem",
     "KycReview",

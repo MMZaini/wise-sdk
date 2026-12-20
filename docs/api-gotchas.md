@@ -3,11 +3,11 @@
 ## Coverage and versions
 
 The [endpoint map](naming-map.md) lists every operation in Wise's official
-2026Q3 specification, plus a generated statement-download method for formats
+2026Q4 specification, plus a generated statement-download method for formats
 documented in the statement endpoint's description. SDK coverage does not imply
 that every account can use every endpoint.
 
-API URLs pin `2026Q3`. Moving to another quarter requires reviewing Wise's changes
+API URLs pin `2026Q4`. Moving to another quarter requires reviewing Wise's changes
 and regenerating both SDKs. Card-sensitive-data and digital-wallet operations use
 their separate `twcard` hosts. Custom environments must provide both `api` and
 `cards` HTTPS URLs.

@@ -93,7 +93,7 @@ class ThirdPartyClient:
         import datetime
 
         from wise_sdk.generated import (
-            Address4,
+            Address5,
             Details,
             Name,
             Originator_Private,
@@ -122,7 +122,7 @@ class ThirdPartyClient:
                 date_of_birth=datetime.date.fromisoformat(
                     "1977-07-01",
                 ),
-                address=Address4(
+                address=Address5(
                     first_line="Salu tee 14",
                     country_code="EE",
                 ),
@@ -267,7 +267,7 @@ class AsyncThirdPartyClient:
         import datetime
 
         from wise_sdk.generated import (
-            Address4,
+            Address5,
             AsyncWiseClient,
             Details,
             Name,
@@ -299,7 +299,7 @@ class AsyncThirdPartyClient:
                     date_of_birth=datetime.date.fromisoformat(
                         "1977-07-01",
                     ),
-                    address=Address4(
+                    address=Address5(
                         first_line="Salu tee 14",
                         country_code="EE",
                     ),

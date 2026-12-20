@@ -6,9 +6,15 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .v40013data import V40013Data
+from .v40013schema_version import V40013SchemaVersion
 
 
 class V40013(UniversalBaseModel):
+    schema_version: typing.Optional[V40013SchemaVersion] = pydantic.Field(default=None)
+    """
+    Version of the event schema. Determined by the `schema_version` on your [webhook subscription](/api-reference/webhook).
+    """
+
     subscription_id: typing.Optional[str] = pydantic.Field(default=None)
     """
     ID of the webhook subscription that triggered this event.

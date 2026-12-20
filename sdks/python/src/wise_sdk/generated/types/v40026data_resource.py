@@ -7,29 +7,24 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V40026DataResource(UniversalBaseModel):
-    settlement_reference: typing.Optional[str] = pydantic.Field(default=None)
+    id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Reference on settlement journal
-    """
-
-    source_currency: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Settlement currency
+    Identifier of the SWIFT message.
     """
 
-    source_amount: typing.Optional[float] = pydantic.Field(default=None)
+    message_type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The amount Wise paid out on behalf of partner.
-    """
-
-    target_amount: typing.Optional[float] = pydantic.Field(default=None)
-    """
-    Total settlement fund received for this settlement journal.
+    Type of SWIFT message contained in the content field (e.g., `pacs.008.001.08`). Extensible for future message types.
     """
 
-    amount_matched: typing.Optional[bool] = pydantic.Field(default=None)
+    content: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Whether amount received matches what is expected.
+    The raw SWIFT message data, encoded as specified by `content_encoding`.
+    """
+
+    content_encoding: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The encoding applied to the content field. Always `base64`.
     """
 
     if IS_PYDANTIC_V2:

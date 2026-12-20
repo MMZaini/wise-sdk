@@ -31,6 +31,8 @@ export interface CreateQuotesRequest {
     payOut?: string | null;
     /** _Optional_. Preferred payin method. Use `BANK_TRANSFER` to return this method at the top of the response's results. */
     preferredPayIn?: string | null;
+    /** Used to pass additional metadata about the intended transfer. */
+    creationContext?: CreateQuotesRequest.CreationContext;
     /** _Optional_. Used to pass additional metadata about the intended transfer. */
     paymentMetadata?: CreateQuotesRequest.PaymentMetadata;
     /** Required when configured for your client ID. Includes a `pricingConfiguration` to be used for pricing calculations with the quote. */
@@ -38,6 +40,14 @@ export interface CreateQuotesRequest {
 }
 
 export namespace CreateQuotesRequest {
+    /**
+     * Used to pass additional metadata about the intended transfer.
+     */
+    export interface CreationContext {
+        /** _Optional_. Used to pass flow type for the creation flow on the quote. It should always be `MASS_PAY` for batch transfers funded via payin sessions. */
+        flow?: string | undefined;
+    }
+
     /**
      * _Optional_. Used to pass additional metadata about the intended transfer.
      */

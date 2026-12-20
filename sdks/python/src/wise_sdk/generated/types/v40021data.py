@@ -5,31 +5,14 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40021data_current_status import V40021DataCurrentStatus
-from .v40021data_previous_status import V40021DataPreviousStatus
 from .v40021data_resource import V40021DataResource
 
 
 class V40021Data(UniversalBaseModel):
     resource: typing.Optional[V40021DataResource] = None
-    previous_status: typing.Optional[V40021DataPreviousStatus] = pydantic.Field(default=None)
-    """
-    Previous payment initiation state.
-    """
-
-    current_status: typing.Optional[V40021DataCurrentStatus] = pydantic.Field(default=None)
-    """
-    Current payment initiation state.
-    """
-
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the payment initiation state change occurred.
-    """
-
-    return_code: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Return code of the underlying payment system.
+    Timestamp when the event occurred.
     """
 
     if IS_PYDANTIC_V2:

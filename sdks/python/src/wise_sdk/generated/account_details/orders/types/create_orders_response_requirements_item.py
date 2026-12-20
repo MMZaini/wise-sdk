@@ -12,11 +12,19 @@ class CreateOrdersResponseRequirementsItem(UniversalBaseModel):
     type: typing.Optional[CreateOrdersResponseRequirementsItemType] = pydantic.Field(default=None)
     """
     Requirement type.
+
+    The most common requirements types:
+    - `VERIFICATION`: The user needs to be fully verified before account details can be issued.
+    - `TOP_UP`: A fee will be charged and must be paid through wise.com before account details can be issued.
     """
 
     status: typing.Optional[CreateOrdersResponseRequirementsItemStatus] = pydantic.Field(default=None)
     """
     Requirement status.
+
+    The following values indicate pending actions:
+    - `PENDING_USER`: The requirement has some pending action from the user.
+    - `PENDING_TW`: The requirement has some pending action from Wise.
     """
 
     if IS_PYDANTIC_V2:

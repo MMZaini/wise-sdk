@@ -24,6 +24,25 @@ class IncomingTransfer(UniversalBaseModel):
     Unique identifier for the incoming transfer. UUID-formatted string.
     """
 
+    reconciliation_reference: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="reconciliationReference"),
+        pydantic.Field(
+            alias="reconciliationReference",
+            description="Wise-generated reference that links this incoming transfer to a balance statement transaction.\nThe value matches the transaction's `referenceNumber`.\n\nTreat this value as an opaque string and preserve it unchanged for reconciliation.\nDo not parse it, extract a numeric ID, or depend on a prefix or format.\nThe format can change. `TRANSFER-123456789` is an example, not a guaranteed format.\n\nThe field is omitted when no reconciliation reference is available.",
+        ),
+    ] = None
+    """
+    Wise-generated reference that links this incoming transfer to a balance statement transaction.
+    The value matches the transaction's `referenceNumber`.
+
+    Treat this value as an opaque string and preserve it unchanged for reconciliation.
+    Do not parse it, extract a numeric ID, or depend on a prefix or format.
+    The format can change. `TRANSFER-123456789` is an example, not a guaranteed format.
+
+    The field is omitted when no reconciliation reference is available.
+    """
+
     profile_id: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="profileId"),

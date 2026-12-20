@@ -17,16 +17,15 @@ export declare namespace VerificationClient {
 
 /**
  * {% admonition type="warning" %}
- *     This endpoint is being deprecated. Use [KYC review endpoints](/guides/product/kyc/wise-kyc/api-hybrid-kyc) to verify your customers.
+ *     This endpoint is being deprecated. Use [KYC review endpoints](/guides/product/account-setup/customer-onboarding/api-hybrid-kyc) to verify your customers.
  *     {% /admonition %}
  *
  * In certain situations, additional evidence is required to verify customers and ensure we’re compliant with the KYC regulations.
  *
- * Additional Verification APIs support a list of evidences that can be found in the [Supported Evidences guide](/guides/product/kyc/partner-kyc/supported-evidences).
+ * Additional Verification APIs support a list of evidences that can be found in the [Supported Evidences guide](/guides/product/account-setup/customer-onboarding/supported-evidences).
  *
- * If you use the [Customer Account with Partner KYC](/guides/product/kyc/partner-kyc) model and your customers are primarily based in the EU,
- * refer to this [Onboarding EU customers](/guides/product/kyc/partner-kyc/additional-verification#onboarding-eu-customers) guide
- * for instructions on how to use these APIs.
+ * If you perform your own KYC and your customers are primarily based in the EU,
+ * refer to this [Onboarding EU-based customers guide](/guides/product/account-setup/customer-onboarding/region/eu-onboarding) for instructions on how to use these endpoints.
  *
  */
 export class VerificationClient {
@@ -113,10 +112,7 @@ export class VerificationClient {
                 case 403:
                     throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -223,10 +219,7 @@ export class VerificationClient {
                 case 415:
                     throw new Wise.UnsupportedMediaTypeError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -313,10 +306,7 @@ export class VerificationClient {
                 case 403:
                     throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

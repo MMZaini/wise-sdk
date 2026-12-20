@@ -85,10 +85,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -185,10 +182,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -208,7 +202,7 @@ export class ProfilesClient {
      * This request accepts an optional field in the header, `X-idempotence-uuid`. This should be unique for each Profile you create. In the event that the request fails, you should use the same value again when retrying. If the `X-idempotence-uuid` header is not provided and a Profile already exists, then you will receive a response with an HTTP status code `409`.
      * {% /admonition %}
      *
-     * See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair - supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
+     * See [Business Categories](/guides/product/kyc/business-categories) for the list of valid `industryCategories` values. Send either `industryCategories` or the deprecated `firstLevelCategory`/`secondLevelCategory` pair, supplying both in one request returns a `400`. If you currently send the legacy fields, see [Migrating to industry categories](/guides/product/kyc/migrate-business-profile-industry-categories).
      *
      * @param {Wise.CreateBusinessProfilesRequest} request
      * @param {ProfilesClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -230,6 +224,10 @@ export class ProfilesClient {
      *             countryIso2Code: "gb",
      *             countryIso3Code: "gbr",
      *             postCode: "11111"
+     *         },
+     *         contactDetails: {
+     *             email: "contact@innovate-solutions.co.uk",
+     *             phoneNumber: "+441617891234"
      *         },
      *         externalCustomerId: "67890-biz-acct",
      *         actorEmail: "biz-acct@abcl.com",
@@ -257,7 +255,16 @@ export class ProfilesClient {
      *                 email: "o.wilson@example.com",
      *                 phoneNumber: "+3725064992"
      *             },
-     *             dateOfBirth: "1977-07-01"
+     *             dateOfBirth: "1977-07-01",
+     *             localizedInformation: [{
+     *                     key: "firstName",
+     *                     value: "\u30AA\u30EA\u30D0\u30FC",
+     *                     localeScriptCode: "Kana"
+     *                 }, {
+     *                     key: "lastName",
+     *                     value: "\u30A6\u30A3\u30EB\u30BD\u30F3",
+     *                     localeScriptCode: "Kana"
+     *                 }]
      *         }
      *     })
      *
@@ -274,6 +281,10 @@ export class ProfilesClient {
      *             countryIso2Code: "gb",
      *             countryIso3Code: "gbr",
      *             postCode: "11111"
+     *         },
+     *         contactDetails: {
+     *             email: "contact@innovate-solutions.co.uk",
+     *             phoneNumber: "+441617891234"
      *         },
      *         externalCustomerId: "67890-biz-acct",
      *         actorEmail: "biz-acct@abcl.com",
@@ -339,10 +350,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -414,10 +422,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -496,10 +501,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -587,10 +589,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -667,10 +666,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -717,7 +713,16 @@ export class ProfilesClient {
      *         contactDetails: {
      *             email: "o.wilson@example.com",
      *             phoneNumber: "+3725064992"
-     *         }
+     *         },
+     *         localizedInformation: [{
+     *                 key: "firstName",
+     *                 value: "\u30BF\u30ED\u30A6",
+     *                 localeScriptCode: "Kana"
+     *             }, {
+     *                 key: "lastName",
+     *                 value: "\u30E4\u30DE\u30C0",
+     *                 localeScriptCode: "Kana"
+     *             }]
      *     })
      *
      * @example
@@ -788,10 +793,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -901,10 +903,7 @@ export class ProfilesClient {
                 case 422:
                     throw new Wise.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1026,10 +1025,7 @@ export class ProfilesClient {
                 case 422:
                     throw new Wise.UnprocessableEntityError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1106,10 +1102,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1186,10 +1179,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -1279,10 +1269,7 @@ export class ProfilesClient {
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

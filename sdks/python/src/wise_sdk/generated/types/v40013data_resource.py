@@ -9,12 +9,17 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class V40013DataResource(UniversalBaseModel):
     type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Profile resource type (always set to `profile`).
+    Resource type. Always `hold-limit-breach`.
     """
 
-    id: typing.Optional[int] = pydantic.Field(default=None)
+    hold_limit_breach_id: typing.Optional[int] = pydantic.Field(default=None)
     """
-    ID of the profile.
+    ID of the hold limit breach.
+    """
+
+    profile_id: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    ID of the profile that owns the breach.
     """
 
     if IS_PYDANTIC_V2:

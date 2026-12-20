@@ -10,6 +10,6 @@
 export interface CreateOrdersRequest {
     /** The ID of the profile to create the bank account details order for. */
     profileId: number | bigint;
-    /** Balance currency (ISO 4217 Alphabetic Code). */
+    /** Balance currency (ISO 4217 Alphabetic Code) for the requested bank account details. */
     currency: string;
 }

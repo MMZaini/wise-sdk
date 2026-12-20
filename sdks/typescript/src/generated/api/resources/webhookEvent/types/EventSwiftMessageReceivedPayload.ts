@@ -5,7 +5,7 @@ import type * as Wise from "../../../index.js";
 export type EventSwiftMessageReceivedPayload = Wise.EventSwiftMessageReceivedPayload._400;
 
 export namespace EventSwiftMessageReceivedPayload {
-    export interface _400 extends Wise.V40024 {
+    export interface _400 extends Wise.V40026 {
         schema_version: "4.0.0";
     }
 }

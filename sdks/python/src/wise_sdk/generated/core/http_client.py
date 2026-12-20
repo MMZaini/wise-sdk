@@ -180,6 +180,8 @@ _SENSITIVE_HEADERS = frozenset(
         "x-xsrf-token",
         "x-session-token",
         "x-access-token",
+        "x-signature",
+        "x-signature-timestamp",
         "x-2fa-approval",
         "one-time-token",
         "x-tw-twcard-card-token",

@@ -151,6 +151,33 @@ class Quote(UniversalBaseModel):
     Indicates whether the target amount is guaranteed.
     """
 
+    guaranteed_target_rate_fluctuation_buffer: typing_extensions.Annotated[
+        typing.Optional[float],
+        FieldMetadata(alias="guaranteedTargetRateFluctuationBuffer"),
+        pydantic.Field(
+            alias="guaranteedTargetRateFluctuationBuffer",
+            description="This field is present only when `guaranteedTargetAmount` is `true`.\n\nThis value represents the amount in `sourceCurrency` that covers a potential drop in\nthe floating exchange rate so the recipient gets the specified `targetAmount`.\n\nFor floating-rate quotes with a specified `targetAmount`, the buffer applies when that\namount is worth more than GBP 1,000,000 at the current exchange rate and the source\nand target currencies differ. Both currencies must be supported for this buffer.\n\n- Supported source currencies are `AUD`, `CAD`, `CHF`, `CZK`, `DKK`, `EUR`, `GBP`, `HUF`,\n  `JPY`, `MXN`, `NOK`, `NZD`, `PLN`, `SEK`, `SGD`, and `USD`.\n- Supported target currencies are `CAD`, `EUR`, `GBP`, and `USD`.\n\nEach payment option's `sourceAmount` already includes this buffer. Use the selected\npayment option's `sourceAmount` to fund the transfer. Wise refunds any unused portion\nof the buffer in `sourceCurrency` after conversion.",
+        ),
+    ] = None
+    """
+    This field is present only when `guaranteedTargetAmount` is `true`.
+
+    This value represents the amount in `sourceCurrency` that covers a potential drop in
+    the floating exchange rate so the recipient gets the specified `targetAmount`.
+
+    For floating-rate quotes with a specified `targetAmount`, the buffer applies when that
+    amount is worth more than GBP 1,000,000 at the current exchange rate and the source
+    and target currencies differ. Both currencies must be supported for this buffer.
+
+    - Supported source currencies are `AUD`, `CAD`, `CHF`, `CZK`, `DKK`, `EUR`, `GBP`, `HUF`,
+      `JPY`, `MXN`, `NOK`, `NZD`, `PLN`, `SEK`, `SGD`, and `USD`.
+    - Supported target currencies are `CAD`, `EUR`, `GBP`, and `USD`.
+
+    Each payment option's `sourceAmount` already includes this buffer. Use the selected
+    payment option's `sourceAmount` to fund the transfer. Wise refunds any unused portion
+    of the buffer in `sourceCurrency` after conversion.
+    """
+
     provided_amount_type: typing_extensions.Annotated[
         typing.Optional[QuoteProvidedAmountType],
         FieldMetadata(alias="providedAmountType"),

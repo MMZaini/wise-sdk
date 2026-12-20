@@ -10,7 +10,7 @@ import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.v3003data import V3003Data
 from ...types.v20023data import V20023Data
-from ...types.v40026data import V40026Data
+from ...types.v40028data import V40028Data
 
 
 class EventBulkSettlementPaymentReceivedPayload_400(UniversalBaseModel):
@@ -18,7 +18,7 @@ class EventBulkSettlementPaymentReceivedPayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40026Data] = None
+    data: typing.Optional[V40028Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

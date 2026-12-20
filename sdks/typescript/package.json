@@ -1,6 +1,6 @@
 {
   "name": "@mmzaini/wise-sdk",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Typed TypeScript client for the Wise Platform API",
   "license": "MIT",
   "author": "MMZaini",
@@ -62,6 +62,6 @@
     "esbuild": "^0.28.2"
   },
   "dependencies": {
-    "undici": "7.29.1"
+    "undici": "7.30.5"
   }
 }

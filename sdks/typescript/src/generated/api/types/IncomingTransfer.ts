@@ -5,6 +5,17 @@ import type * as Wise from "../index.js";
 export interface IncomingTransfer {
     /** Unique identifier for the incoming transfer. UUID-formatted string. */
     id: string;
+    /**
+     * Wise-generated reference that links this incoming transfer to a balance statement transaction.
+     * The value matches the transaction's `referenceNumber`.
+     *
+     * Treat this value as an opaque string and preserve it unchanged for reconciliation.
+     * Do not parse it, extract a numeric ID, or depend on a prefix or format.
+     * The format can change. `TRANSFER-123456789` is an example, not a guaranteed format.
+     *
+     * The field is omitted when no reconciliation reference is available.
+     */
+    reconciliationReference?: string | undefined;
     /** Profile ID of the balance owner. */
     profileId: number | bigint;
     /** Balance ID associated with the incoming transfer. This is the balance that was credited. */

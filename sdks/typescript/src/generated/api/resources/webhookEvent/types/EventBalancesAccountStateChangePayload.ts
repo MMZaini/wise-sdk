@@ -7,7 +7,7 @@ export type EventBalancesAccountStateChangePayload =
     | Wise.EventBalancesAccountStateChangePayload._200;
 
 export namespace EventBalancesAccountStateChangePayload {
-    export interface _400 extends Wise.V40020 {
+    export interface _400 extends Wise.V40021 {
         schema_version: "4.0.0";
     }
 

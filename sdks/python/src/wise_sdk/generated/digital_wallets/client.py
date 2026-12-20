@@ -9,6 +9,7 @@ from .types.activate_payment_token_digital_wallets_request_activation import (
     ActivatePaymentTokenDigitalWalletsRequestActivation,
 )
 from .types.get_apple_pay_payload_digital_wallets_response import GetApplePayPayloadDigitalWalletsResponse
+from .types.get_google_opc_payload_digital_wallets_response import GetGoogleOpcPayloadDigitalWalletsResponse
 from .types.get_google_pay_payload_digital_wallets_response import GetGooglePayPayloadDigitalWalletsResponse
 from .types.list_payment_tokens_digital_wallets_request_wallet_names_item import (
     ListPaymentTokensDigitalWalletsRequestWalletNamesItem,
@@ -161,7 +162,7 @@ class DigitalWalletsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetGooglePayPayloadDigitalWalletsResponse:
         """
-        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning.
+        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning. It returns the issuer opaque payment card (OPC), an encrypted payload containing the card details, which your app passes unchanged to Google's SDK. It is used in both Unified Android Push Provisioning and the Deprecated Token Service Provider (TSP) OPC-only flow. Unified Android Push Provisioning also uses [Push provisioning Google OPC](/api-reference/digital-wallet/pushprovisioninggoogleopcpost).
 
         {% admonition type="warning" %}
         This API is not available for sandbox testing.
@@ -208,6 +209,62 @@ class DigitalWalletsClient:
             tw_twcard_card_token=tw_twcard_card_token,
             client_device_id=client_device_id,
             client_wallet_account_id=client_wallet_account_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def get_google_opc_payload(
+        self,
+        *,
+        tw_twcard_card_token: str,
+        google_server_session_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetGoogleOpcPayloadDigitalWalletsResponse:
+        """
+        Returns the Google opaque payment card (OPC) needed for Unified Android Push Provisioning. It lets Google save the card to the user's Google account. The OPC is an encrypted payload containing the card details: do not parse or modify it, and pass it unchanged to Google's SDK.
+
+        Use this together with [Push provisioning for Google Pay](/api-reference/digital-wallet/pushprovisioninggooglepayget), which returns the issuer OPC. For Unified Android Push Provisioning, see the [Digital wallets guide](/guides/product/issue-cards/card-digital-wallet#unified-android-push-provisioning).
+
+        {% admonition type="warning" %}
+        This API is not available for sandbox testing.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        tw_twcard_card_token : str
+            The card token identifying which card to retrieve the Google OPC for.
+
+        google_server_session_id : str
+            Server session ID as received in the Google SDK during the push provisioning flow.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetGoogleOpcPayloadDigitalWalletsResponse
+            Google OPC for Google Pay.
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.digital_wallets.get_google_opc_payload(
+            tw_twcard_card_token="a3f90c98-1cd1-4488-9050-2e32c696f8fa",
+            google_server_session_id="d1c3b8e2-5f0a-4c7e-9a41-6b2f7e8d9c10",
+        )
+        """
+        _response = self._raw_client.get_google_opc_payload(
+            tw_twcard_card_token=tw_twcard_card_token,
+            google_server_session_id=google_server_session_id,
             request_options=request_options,
         )
         return _response.data
@@ -437,7 +494,7 @@ class AsyncDigitalWalletsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> GetGooglePayPayloadDigitalWalletsResponse:
         """
-        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning.
+        Returns encrypted cardholder information and other metadata needed for Google Pay push provisioning. It returns the issuer opaque payment card (OPC), an encrypted payload containing the card details, which your app passes unchanged to Google's SDK. It is used in both Unified Android Push Provisioning and the Deprecated Token Service Provider (TSP) OPC-only flow. Unified Android Push Provisioning also uses [Push provisioning Google OPC](/api-reference/digital-wallet/pushprovisioninggoogleopcpost).
 
         {% admonition type="warning" %}
         This API is not available for sandbox testing.
@@ -492,6 +549,70 @@ class AsyncDigitalWalletsClient:
             tw_twcard_card_token=tw_twcard_card_token,
             client_device_id=client_device_id,
             client_wallet_account_id=client_wallet_account_id,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def get_google_opc_payload(
+        self,
+        *,
+        tw_twcard_card_token: str,
+        google_server_session_id: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> GetGoogleOpcPayloadDigitalWalletsResponse:
+        """
+        Returns the Google opaque payment card (OPC) needed for Unified Android Push Provisioning. It lets Google save the card to the user's Google account. The OPC is an encrypted payload containing the card details: do not parse or modify it, and pass it unchanged to Google's SDK.
+
+        Use this together with [Push provisioning for Google Pay](/api-reference/digital-wallet/pushprovisioninggooglepayget), which returns the issuer OPC. For Unified Android Push Provisioning, see the [Digital wallets guide](/guides/product/issue-cards/card-digital-wallet#unified-android-push-provisioning).
+
+        {% admonition type="warning" %}
+        This API is not available for sandbox testing.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        tw_twcard_card_token : str
+            The card token identifying which card to retrieve the Google OPC for.
+
+        google_server_session_id : str
+            Server session ID as received in the Google SDK during the push provisioning flow.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        GetGoogleOpcPayloadDigitalWalletsResponse
+            Google OPC for Google Pay.
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.digital_wallets.get_google_opc_payload(
+                tw_twcard_card_token="a3f90c98-1cd1-4488-9050-2e32c696f8fa",
+                google_server_session_id="d1c3b8e2-5f0a-4c7e-9a41-6b2f7e8d9c10",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_google_opc_payload(
+            tw_twcard_card_token=tw_twcard_card_token,
+            google_server_session_id=google_server_session_id,
             request_options=request_options,
         )
         return _response.data

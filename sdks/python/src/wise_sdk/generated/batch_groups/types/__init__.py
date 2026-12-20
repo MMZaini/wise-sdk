@@ -6,7 +6,11 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .create_payment_initiation_batch_groups_request_type import CreatePaymentInitiationBatchGroupsRequestType
+    from .create_payment_initiation_batch_groups_request_body import (
+        CreatePaymentInitiationBatchGroupsRequestBody,
+        CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit,
+        CreatePaymentInitiationBatchGroupsRequestBody_PayinSession,
+    )
     from .create_transfer_batch_groups_request_details import CreateTransferBatchGroupsRequestDetails
     from .fund_batch_groups_request_type import FundBatchGroupsRequestType
     from .fund_batch_groups_response import FundBatchGroupsResponse
@@ -14,7 +18,9 @@ if typing.TYPE_CHECKING:
     from .fund_batch_groups_response_status import FundBatchGroupsResponseStatus
     from .update_batch_groups_request_status import UpdateBatchGroupsRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
-    "CreatePaymentInitiationBatchGroupsRequestType": ".create_payment_initiation_batch_groups_request_type",
+    "CreatePaymentInitiationBatchGroupsRequestBody": ".create_payment_initiation_batch_groups_request_body",
+    "CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit": ".create_payment_initiation_batch_groups_request_body",
+    "CreatePaymentInitiationBatchGroupsRequestBody_PayinSession": ".create_payment_initiation_batch_groups_request_body",
     "CreateTransferBatchGroupsRequestDetails": ".create_transfer_batch_groups_request_details",
     "FundBatchGroupsRequestType": ".fund_batch_groups_request_type",
     "FundBatchGroupsResponse": ".fund_batch_groups_response",
@@ -46,7 +52,9 @@ def __dir__():
 
 
 __all__ = [
-    "CreatePaymentInitiationBatchGroupsRequestType",
+    "CreatePaymentInitiationBatchGroupsRequestBody",
+    "CreatePaymentInitiationBatchGroupsRequestBody_DirectDebit",
+    "CreatePaymentInitiationBatchGroupsRequestBody_PayinSession",
     "CreateTransferBatchGroupsRequestDetails",
     "FundBatchGroupsRequestType",
     "FundBatchGroupsResponse",

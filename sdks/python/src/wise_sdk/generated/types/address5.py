@@ -3,52 +3,63 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.serialization import FieldMetadata
 
 
 class Address5(UniversalBaseModel):
+    first_line: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="firstLine"),
+        pydantic.Field(alias="firstLine", description="Payment originator address first line"),
+    ]
     """
-    Structured address details.
-    """
-
-    first_line: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Address lines concatenated into a single line. Use `address_lines` instead.
-    """
-
-    address_lines: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
-    """
-    Unstructured address lines.
+    Payment originator address first line
     """
 
-    street_name: typing.Optional[str] = pydantic.Field(default=None)
+    city: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Street name.
+    Payment originator address city.
+
+    Required.
     """
 
-    building_number: typing.Optional[str] = pydantic.Field(default=None)
+    state_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="stateCode"),
+        pydantic.Field(
+            alias="stateCode",
+            description="Payment originator address state code. Required when address country code is US, CA, BR, or AU.\n\nThis field uses the subdivision portion of the ISO 3166-2 code, without the country prefix. See our [address state codes guide](/guides/product/send-money/state-code-reference) for the list of allowed values.",
+        ),
+    ] = None
     """
-    Building number.
+    Payment originator address state code. Required when address country code is US, CA, BR, or AU.
+
+    This field uses the subdivision portion of the ISO 3166-2 code, without the country prefix. See our [address state codes guide](/guides/product/send-money/state-code-reference) for the list of allowed values.
     """
 
-    town_name: typing.Optional[str] = pydantic.Field(default=None)
+    country_code: typing_extensions.Annotated[
+        str,
+        FieldMetadata(alias="countryCode"),
+        pydantic.Field(alias="countryCode", description="Payment originator address country code ISO 3166-1 alpha-2"),
+    ]
     """
-    Town (city) name.
-    """
-
-    postal_code: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Postal code.
-    """
-
-    country_sub_division: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Country subdivision such as a state, province, or region.
+    Payment originator address country code ISO 3166-1 alpha-2
     """
 
-    country_code: typing.Optional[str] = pydantic.Field(default=None)
+    post_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="postCode"),
+        pydantic.Field(
+            alias="postCode",
+            description="Originator address postal code.\n\nRequired. May only be omitted when the originator's country does not use postal codes.",
+        ),
+    ] = None
     """
-    Country code. 2-letter ISO country code.
+    Originator address postal code.
+
+    Required. May only be omitted when the originator's country does not use postal codes.
     """
 
     if IS_PYDANTIC_V2:

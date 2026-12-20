@@ -8,7 +8,16 @@
  *         contactDetails: {
  *             email: "o.wilson@example.com",
  *             phoneNumber: "+3725064992"
- *         }
+ *         },
+ *         localizedInformation: [{
+ *                 key: "firstName",
+ *                 value: "\u30BF\u30ED\u30A6",
+ *                 localeScriptCode: "Kana"
+ *             }, {
+ *                 key: "lastName",
+ *                 value: "\u30E4\u30DE\u30C0",
+ *                 localeScriptCode: "Kana"
+ *             }]
  *     }
  *
  * @example
@@ -49,6 +58,13 @@ export interface UpdateBusinessRepresentativeProfilesRequest {
     dateOfBirth?: string;
     /** Email of the actor. */
     actorEmail?: string;
+    /**
+     * Optional localized information for the business representative.
+     * For Kana names, provide both firstName and lastName entries
+     * with localeScriptCode set to Kana.
+     * Each combination of key and localeScriptCode must be unique.
+     */
+    localizedInformation?: UpdateBusinessRepresentativeProfilesRequest.LocalizedInformation.Item[];
 }
 
 export namespace UpdateBusinessRepresentativeProfilesRequest {
@@ -77,5 +93,18 @@ export namespace UpdateBusinessRepresentativeProfilesRequest {
         email?: string | undefined;
         /** Contact phone number in international phone number format, example "+1408XXXXXXX" of the person representing the business. Please speak with your integration account manager for details on how customer communication is handled for your integration. */
         phoneNumber?: string | undefined;
+    }
+
+    export type LocalizedInformation = LocalizedInformation.Item[];
+
+    export namespace LocalizedInformation {
+        export interface Item {
+            /** Name of the field being localized. */
+            key: string;
+            /** Localized value of the field. */
+            value: string;
+            /** Script code for the localized value. */
+            localeScriptCode: string;
+        }
     }
 }

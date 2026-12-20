@@ -12,38 +12,34 @@ class Address2(UniversalBaseModel):
     address_first_line: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="addressFirstLine"),
-        pydantic.Field(alias="addressFirstLine", description="Address line: street, house, apartment."),
+        pydantic.Field(alias="addressFirstLine", description="Address first line (e.g., street name and number)."),
     ] = None
     """
-    Address line: street, house, apartment.
+    Address first line (e.g., street name and number).
     """
 
     city: typing.Optional[str] = pydantic.Field(default=None)
     """
-    City name.
-    """
-
-    postal_code: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="postalCode"),
-        pydantic.Field(alias="postalCode", description="Postal code."),
-    ] = None
-    """
-    Postal code.
-    """
-
-    state_code: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="stateCode"),
-        pydantic.Field(alias="stateCode", description="State code."),
-    ] = None
-    """
-    State code.
+    City of the account holder's address.
     """
 
     country: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Country code (ISO 3166-1 alpha-2).
+    Country of the account holder's address (ISO 3166-1 alpha-2 code).
+    """
+
+    post_code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="postCode"),
+        pydantic.Field(alias="postCode", description="Postal code of the address."),
+    ] = None
+    """
+    Postal code of the address.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State or province of the address.
     """
 
     if IS_PYDANTIC_V2:

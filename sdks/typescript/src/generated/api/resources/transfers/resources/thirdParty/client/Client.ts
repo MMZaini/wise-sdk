@@ -39,6 +39,8 @@ export class ThirdPartyClient {
      * @param {Wise.transfers.CreateThirdPartyTransferRequestContent} request
      * @param {ThirdPartyClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Wise.UnauthorizedError}
+     * @throws {@link Wise.ForbiddenError}
      * @throws {@link Wise.TooManyRequestsError}
      * @throws {@link errors.WiseError}
      * @throws {@link errors.WiseTimeoutError}
@@ -133,11 +135,12 @@ export class ThirdPartyClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 401:
+                    throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,
@@ -162,6 +165,8 @@ export class ThirdPartyClient {
      * @param {Wise.transfers.GetThirdPartyRequest} request
      * @param {ThirdPartyClient.RequestOptions} requestOptions - Request-specific configuration.
      *
+     * @throws {@link Wise.UnauthorizedError}
+     * @throws {@link Wise.ForbiddenError}
      * @throws {@link Wise.NotFoundError}
      * @throws {@link Wise.TooManyRequestsError}
      * @throws {@link errors.WiseError}
@@ -219,13 +224,14 @@ export class ThirdPartyClient {
 
         if (_response.error.reason === "status-code") {
             switch (_response.error.statusCode) {
+                case 401:
+                    throw new Wise.UnauthorizedError(_response.error.body as unknown, _response.rawResponse);
+                case 403:
+                    throw new Wise.ForbiddenError(_response.error.body as unknown, _response.rawResponse);
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

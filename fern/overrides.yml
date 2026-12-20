@@ -1,6 +1,6 @@
 # SDK naming and authentication, layered over Wise's unchanged specification.
 info:
-  version: 2026Q3
+  version: 2026Q4
 components:
   securitySchemes:
     AccessToken:
@@ -191,10 +191,10 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
-  /profiles/{profileId}/account-details:
+  /balances/account-details/{id}:
     get:
-      x-fern-sdk-group-name: accountDetails
-      x-fern-sdk-method-name: get
+      x-fern-sdk-group-name: balances
+      x-fern-sdk-method-name: getAccountDetails
       x-fern-server-name: api
       security:
         - AccessToken: []
@@ -334,6 +334,12 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
+    get:
+      x-fern-sdk-group-name: cards
+      x-fern-sdk-method-name: getPermissions
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
   /twcard-data/v1/clientSideEncryption/fetchEncryptingKey:
     get:
       x-fern-sdk-group-name:
@@ -495,7 +501,8 @@ paths:
       x-fern-sdk-group-name: comparisons
       x-fern-sdk-method-name: get
       x-fern-server-name: api
-      security: []
+      security:
+        - AccessToken: []
   /profiles/{profileId}/contacts:
     post:
       x-fern-sdk-group-name: contacts
@@ -546,6 +553,15 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
+  /twcard-data/v1/push-provisioning/encrypted-payload/google-opc:
+    post:
+      x-fern-sdk-group-name: digitalWallets
+      x-fern-sdk-method-name: getGoogleOpcPayload
+      x-fern-server-name: cards
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
   /twcard-data/v1/push-provisioning/encrypted-payload/apple-pay:
     post:
       x-fern-sdk-group-name: digitalWallets
@@ -570,15 +586,6 @@ paths:
       x-fern-server-name: api
       security:
         - AccessToken: []
-  /spend/profiles/{profileId}/dispute-form/flows/step/{scheme}/{reason}:
-    post:
-      x-fern-sdk-group-name: disputes
-      x-fern-sdk-method-name: submitStep
-      x-fern-server-name: api
-      security:
-        - AccessToken: []
-      x-fern-retries:
-        disabled: true
   /spend/profiles/{profileId}/dispute-form/reasons:
     get:
       x-fern-sdk-group-name: disputes
@@ -692,6 +699,12 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
+    get:
+      x-fern-sdk-group-name: jose
+      x-fern-sdk-method-name: getTestJwsJwe
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
   /profiles/{profileId}/kyc-reviews:
     post:
       x-fern-sdk-group-name: kycReviews
@@ -726,6 +739,15 @@ paths:
     post:
       x-fern-sdk-group-name: kycReviews
       x-fern-sdk-method-name: submitRequirement
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /profiles/{profileId}/embedded-flows/link-requests/spend/disputes:
+    post:
+      x-fern-sdk-group-name: linkRequests
+      x-fern-sdk-method-name: createDispute
       x-fern-server-name: api
       security:
         - AccessToken: []
@@ -768,6 +790,26 @@ paths:
         - ClientCredentials: []
       x-fern-retries:
         disabled: true
+  /login/saml2/sso:
+    post:
+      x-fern-sdk-group-name: saml
+      x-fern-sdk-method-name: consumeAssertion
+      x-fern-server-name: api
+      security: []
+      x-fern-retries:
+        disabled: true
+  /saml2/metadata:
+    get:
+      x-fern-sdk-group-name: saml
+      x-fern-sdk-method-name: getMetadata
+      x-fern-server-name: api
+      security: []
+  /saml2/authenticate/{registrationId}:
+    get:
+      x-fern-sdk-group-name: saml
+      x-fern-sdk-method-name: authenticate
+      x-fern-server-name: api
+      security: []
   /cases:
     post:
       x-fern-sdk-group-name: cases
@@ -793,10 +835,59 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
+  /cases/files:
+    post:
+      x-fern-sdk-group-name: cases
+      x-fern-sdk-method-name: uploadFile
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
   /profiles/{profileId}/payin-sessions/{payinSessionId}/paynow:
     post:
       x-fern-sdk-group-name: payins
       x-fern-sdk-method-name: createPaynow
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /profiles/{profileId}/payment-instruments:
+    post:
+      x-fern-sdk-group-name: paymentInstruments
+      x-fern-sdk-method-name: create
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /profiles/{profileId}/payment-instruments/{paymentInstrumentId}:
+    get:
+      x-fern-sdk-group-name: paymentInstruments
+      x-fern-sdk-method-name: get
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+  /profiles/{profileId}/payment-instruments/{paymentInstrumentId}/manual-confirmation:
+    post:
+      x-fern-sdk-group-name: paymentInstruments
+      x-fern-sdk-method-name: confirm
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins:
+    get:
+      x-fern-sdk-group-name: paymentInstruments
+      x-fern-sdk-method-name: listPayins
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+    post:
+      x-fern-sdk-group-name: paymentInstruments
+      x-fern-sdk-method-name: createPayin
       x-fern-server-name: api
       security:
         - AccessToken: []
@@ -915,6 +1006,16 @@ paths:
         - profiles
         - directors
       x-fern-sdk-method-name: update
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+    delete:
+      x-fern-sdk-group-name:
+        - profiles
+        - directors
+      x-fern-sdk-method-name: deleteAll
       x-fern-server-name: api
       security:
         - AccessToken: []
@@ -1078,6 +1179,29 @@ paths:
         - AccessToken: []
       x-fern-retries:
         disabled: true
+  /settlement/allocations:
+    post:
+      x-fern-sdk-group-name: settlement
+      x-fern-sdk-method-name: createAllocation
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /settlement/allocations/{allocationId}:
+    get:
+      x-fern-sdk-group-name: settlement
+      x-fern-sdk-method-name: getAllocation
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+  /settlement/allocations/{allocationId}/payment-intents/{paymentIntentId}:
+    get:
+      x-fern-sdk-group-name: settlement
+      x-fern-sdk-method-name: getPaymentIntent
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
   /simulation/transfers/{transferId}/{status}:
     get:
       x-fern-sdk-group-name: simulations
@@ -1091,6 +1215,15 @@ paths:
     post:
       x-fern-sdk-group-name: simulations
       x-fern-sdk-method-name: failTransferPayout
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /simulation/transfers/{transferId}/delivery-update:
+    post:
+      x-fern-sdk-group-name: simulations
+      x-fern-sdk-method-name: updateTransferDelivery
       x-fern-server-name: api
       security:
         - AccessToken: []
@@ -1118,6 +1251,15 @@ paths:
     post:
       x-fern-sdk-group-name: simulations
       x-fern-sdk-method-name: topUpBalance
+      x-fern-server-name: api
+      security:
+        - AccessToken: []
+      x-fern-retries:
+        disabled: true
+  /simulation/settlement/funds:
+    post:
+      x-fern-sdk-group-name: simulations
+      x-fern-sdk-method-name: receiveSettlementFunds
       x-fern-server-name: api
       security:
         - AccessToken: []

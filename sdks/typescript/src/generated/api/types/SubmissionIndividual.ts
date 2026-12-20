@@ -8,6 +8,7 @@
  * - `countryOfResidenceIso3` is REQUIRED for:
  *   - RECIPIENT_SANCTION_HIT_SUBMISSION
  *   - REFERENCE_SANCTION_HIT_SUBMISSION
+ * - `countryOfResidenceIso3` is optional for DEPOSIT_SANCTION_HIT_SUBMISSION
  */
 export interface SubmissionIndividual {
     individual: SubmissionIndividual.Individual;
@@ -20,11 +21,12 @@ export namespace SubmissionIndividual {
         /**
          * ISO 3166-1 alpha-3 country code for country of residence.
          * REQUIRED for RECIPIENT and REFERENCE sanction hit submissions.
+         * Optional for DEPOSIT sanction hit submissions.
          */
         countryOfResidenceIso3?: string | undefined;
         /**
-         * Date of birth.
-         * Accepted formats: DD/MM/YYYY or YYYY-MM-DD
+         * Date of birth in `YYYY-MM-DD` format (ISO 8601).
+         * Other formats, such as `DD/MM/YYYY`, are rejected.
          */
         dob?: string | undefined;
         /** Nationality of the individual. */

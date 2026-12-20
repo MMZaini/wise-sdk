@@ -366,17 +366,17 @@
   },
   {
     "method": "GET",
-    "path": "/profiles/{profileId}/account-details",
-    "operationId": "bankAccountDetailsGet",
-    "group": "accountDetails",
-    "name": "get",
+    "path": "/balances/account-details/{id}",
+    "operationId": "getAccountDetails",
+    "group": "balances",
+    "name": "getAccountDetails",
     "server": "api",
     "security": [
       {
-        "UserToken": []
+        "ClientCredentialsToken": []
       },
       {
-        "PersonalToken": []
+        "UserToken": []
       }
     ],
     "generated": true
@@ -613,6 +613,20 @@
     "operationId": "cardPinCountReset",
     "group": "cards",
     "name": "resetPinAttempts",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/spend/profiles/{profileId}/cards/{cardToken}/spending-permissions",
+    "operationId": "cardPermissionsGet",
+    "group": "cards",
+    "name": "getPermissions",
     "server": "api",
     "security": [
       {
@@ -911,7 +925,17 @@
     "group": "comparisons",
     "name": "get",
     "server": "api",
-    "security": [],
+    "security": [
+      {
+        "UserToken": []
+      },
+      {
+        "PersonalToken": []
+      },
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
     "generated": true
   },
   {
@@ -979,20 +1003,6 @@
     "operationId": "directDebitAccountGet",
     "group": "directDebitAccounts",
     "name": "get",
-    "server": "api",
-    "security": [
-      {
-        "UserToken": []
-      }
-    ],
-    "generated": true
-  },
-  {
-    "method": "POST",
-    "path": "/spend/profiles/{profileId}/dispute-form/flows/step/{scheme}/{reason}",
-    "operationId": "disputeDynamicFlowStep",
-    "group": "disputes",
-    "name": "submitStep",
     "server": "api",
     "security": [
       {
@@ -1184,9 +1194,23 @@
     "generated": true
   },
   {
+    "method": "GET",
+    "path": "/auth/jose/playground/jwsjwe",
+    "operationId": "josePlaygroundJwsJweGet",
+    "group": "jose",
+    "name": "getTestJwsJwe",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
     "method": "POST",
     "path": "/auth/jose/playground/jwsjwe",
-    "operationId": "josePlaygroundJwsJwe",
+    "operationId": "josePlaygroundJwsJwePost",
     "group": "jose",
     "name": "testJwsJwe",
     "server": "api",
@@ -1263,6 +1287,23 @@
     "security": [
       {
         "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/profiles/{profileId}/embedded-flows/link-requests/spend/disputes",
+    "operationId": "disputeEmbeddedLinkRequestCreate",
+    "group": "linkRequests",
+    "name": "createDispute",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      },
+      {
+        "ClientCredentialsToken": []
       }
     ],
     "generated": true
@@ -1391,6 +1432,36 @@
         "BasicAuth": []
       }
     ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/login/saml2/sso",
+    "operationId": "samlAssertionConsumerService",
+    "group": "saml",
+    "name": "consumeAssertion",
+    "server": "api",
+    "security": [],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/saml2/metadata",
+    "operationId": "samlMetadataGet",
+    "group": "saml",
+    "name": "getMetadata",
+    "server": "api",
+    "security": [],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/saml2/authenticate/{registrationId}",
+    "operationId": "samlAuthenticate",
+    "group": "saml",
+    "name": "authenticate",
+    "server": "api",
+    "security": [],
     "generated": true
   },
   {
@@ -1587,10 +1658,94 @@
   },
   {
     "method": "POST",
+    "path": "/cases/files",
+    "operationId": "caseFileUpload",
+    "group": "cases",
+    "name": "uploadFile",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
     "path": "/profiles/{profileId}/payin-sessions/{payinSessionId}/paynow",
     "operationId": "paynowCreate",
     "group": "payins",
     "name": "createPaynow",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/profiles/{profileId}/payment-instruments",
+    "operationId": "paymentInstrumentsCreate",
+    "group": "paymentInstruments",
+    "name": "create",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/profiles/{profileId}/payment-instruments/{paymentInstrumentId}",
+    "operationId": "paymentInstrumentsGet",
+    "group": "paymentInstruments",
+    "name": "get",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/manual-confirmation",
+    "operationId": "paymentInstrumentConfirm",
+    "group": "paymentInstruments",
+    "name": "confirm",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins",
+    "operationId": "paymentInstrumentGetAllPayins",
+    "group": "paymentInstruments",
+    "name": "listPayins",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins",
+    "operationId": "paymentInstrumentCreatePayin",
+    "group": "paymentInstruments",
+    "name": "createPayin",
     "server": "api",
     "security": [
       {
@@ -1820,6 +1975,23 @@
     "generated": true
   },
   {
+    "method": "DELETE",
+    "path": "/profiles/{profileId}/directors",
+    "operationId": "profileDirectorsDelete",
+    "group": [
+      "profiles",
+      "directors"
+    ],
+    "name": "deleteAll",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
     "method": "POST",
     "path": "/profiles/{profileId}/ubos",
     "operationId": "profileUboCreate",
@@ -1953,6 +2125,26 @@
     "security": [
       {
         "UserToken": []
+      },
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/twcard-data/v1/push-provisioning/encrypted-payload/google-opc",
+    "operationId": "pushProvisioningGoogleOpcPost",
+    "group": "digitalWallets",
+    "name": "getGoogleOpcPayload",
+    "server": "cards",
+    "security": [
+      {
+        "UserToken": []
+      },
+      {
+        "ClientCredentialsToken": []
       }
     ],
     "generated": true
@@ -1967,6 +2159,9 @@
     "security": [
       {
         "UserToken": []
+      },
+      {
+        "ClientCredentialsToken": []
       }
     ],
     "generated": true
@@ -2158,6 +2353,50 @@
     "generated": true
   },
   {
+    "method": "POST",
+    "path": "/settlement/allocations",
+    "operationId": "createFundsAllocationRequest",
+    "group": "settlement",
+    "name": "createAllocation",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": [],
+        "HmacSignature": [],
+        "HmacSignatureTimestamp": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/settlement/allocations/{allocationId}",
+    "operationId": "GetSettlementAllocation",
+    "group": "settlement",
+    "name": "getAllocation",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "GET",
+    "path": "/settlement/allocations/{allocationId}/payment-intents/{paymentIntentId}",
+    "operationId": "GetPaymentIntent",
+    "group": "settlement",
+    "name": "getPaymentIntent",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
     "method": "GET",
     "path": "/simulation/transfers/{transferId}/{status}",
     "operationId": "simulationTransferStateChange",
@@ -2177,6 +2416,20 @@
     "operationId": "simulationTransferPayoutFailure",
     "group": "simulations",
     "name": "failTransferPayout",
+    "server": "api",
+    "security": [
+      {
+        "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/simulation/transfers/{transferId}/delivery-update",
+    "operationId": "simulationTransferDeliveryUpdate",
+    "group": "simulations",
+    "name": "updateTransferDelivery",
     "server": "api",
     "security": [
       {
@@ -2223,6 +2476,20 @@
     "security": [
       {
         "UserToken": []
+      }
+    ],
+    "generated": true
+  },
+  {
+    "method": "POST",
+    "path": "/simulation/settlement/funds",
+    "operationId": "SimulateSettlementAllocationsFunds",
+    "group": "simulations",
+    "name": "receiveSettlementFunds",
+    "server": "api",
+    "security": [
+      {
+        "ClientCredentialsToken": []
       }
     ],
     "generated": true

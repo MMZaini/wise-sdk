@@ -18,7 +18,7 @@ def test_real_mtls_connection():
             assert context.verify_mode == ssl.CERT_REQUIRED
             assert context.check_hostname
             with httpx.Client(verify=context, trust_env=False) as http:
-                with WiseClient(access_token="test", environment=WiseEnvironment(api=config["origin"] + "/2026Q3", cards=config["origin"]), httpx_client=http) as client:
+                with WiseClient(access_token="test", environment=WiseEnvironment(api=config["origin"] + "/2026Q4", cards=config["origin"]), httpx_client=http) as client:
                     assert client.profiles.list() == []
             with httpx.Client(verify=ssl.create_default_context(cafile=config["ca"]), trust_env=False) as http:
                 with pytest.raises(httpx.TransportError):

@@ -5,15 +5,18 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .v40026data_action import V40026DataAction
 from .v40026data_resource import V40026DataResource
 
 
 class V40026Data(UniversalBaseModel):
-    resource: typing.Optional[V40026DataResource] = None
+    action: typing.Optional[V40026DataAction] = None
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the settlement fund was received.
+    Date and time at which the SWIFT message was processed by Wise. Time in UTC.
     """
+
+    resource: typing.Optional[V40026DataResource] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

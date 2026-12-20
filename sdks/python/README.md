@@ -79,5 +79,5 @@ Wise amounts use major currency units; use decimal arithmetic for calculations.
 [Webhooks](https://github.com/MMZaini/wise-sdk/blob/main/docs/webhooks.md) ·
 [Release notes](https://github.com/MMZaini/wise-sdk/releases)
 
-Generated from the official 2026Q3 specification with Fern. Account permissions,
+Generated from the official 2026Q4 specification with Fern. Account permissions,
 regional restrictions and partner onboarding determine which endpoints you can use.

@@ -12,6 +12,15 @@ import type * as Wise from "../../../../../../index.js";
  *                 countryOfResidenceIso3Code: "usa",
  *                 addressFirstLine: "123 Fake St",
  *                 postCode: "FK 12345",
+ *                 documentType: "PASSPORT",
+ *                 documentId: "AA299822313",
+ *                 documentCountryIso3Code: "usa",
+ *                 nationality: "usa",
+ *                 email: "john.doe@example.com",
+ *                 placeOfBirthCity: "London",
+ *                 placeOfBirthCountryIso3Code: "gbr",
+ *                 city: "Phoenix",
+ *                 state: "AZ",
  *                 ownershipPercentage: 30
  *             }, {
  *                 name: "Jane Doe",
@@ -19,6 +28,15 @@ import type * as Wise from "../../../../../../index.js";
  *                 countryOfResidenceIso3Code: "usa",
  *                 addressFirstLine: "125 Fake St",
  *                 postCode: "FK 12545",
+ *                 documentType: "DRIVING_LICENSE",
+ *                 documentId: "DL12345",
+ *                 documentCountryIso3Code: "usa",
+ *                 nationality: "usa",
+ *                 email: "jane.doe@example.com",
+ *                 placeOfBirthCity: "London",
+ *                 placeOfBirthCountryIso3Code: "gbr",
+ *                 city: "Phoenix",
+ *                 state: "AZ",
  *                 ownershipPercentage: 70
  *             }]
  *     }

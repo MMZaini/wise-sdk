@@ -38,4 +38,6 @@ export interface GetThirdPartyTransferResponseContent {
     originalTransferId?: string | undefined;
     /** Timestamp when transfer was created. */
     created?: string | undefined;
+    /** Payin session ID to use with the funding APIs. Newly created transfers include this ID. Legacy transfers may not have one. */
+    payinSessionId?: string | undefined;
 }

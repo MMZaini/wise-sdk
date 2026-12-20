@@ -6,28 +6,27 @@ import pydantic
 import typing_extensions
 from ....core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ....core.serialization import FieldMetadata
+from .create_beneficial_owners_request_body_item_document_type import CreateBeneficialOwnersRequestBodyItemDocumentType
 
 
 class CreateBeneficialOwnersRequestBodyItem(UniversalBaseModel):
-    name: typing.Optional[str] = pydantic.Field(default=None)
+    name: str = pydantic.Field()
     """
     Owner full name.
     """
 
     date_of_birth: typing_extensions.Annotated[
-        typing.Optional[str],
-        FieldMetadata(alias="dateOfBirth"),
-        pydantic.Field(alias="dateOfBirth", description="Date of birth."),
-    ] = None
+        str, FieldMetadata(alias="dateOfBirth"), pydantic.Field(alias="dateOfBirth", description="Date of birth.")
+    ]
     """
     Date of birth.
     """
 
     country_of_residence_iso3code: typing_extensions.Annotated[
-        typing.Optional[str],
+        str,
         FieldMetadata(alias="countryOfResidenceIso3Code"),
         pydantic.Field(alias="countryOfResidenceIso3Code", description="3 character country code."),
-    ] = None
+    ]
     """
     3 character country code.
     """
@@ -35,19 +34,98 @@ class CreateBeneficialOwnersRequestBodyItem(UniversalBaseModel):
     address_first_line: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="addressFirstLine"),
-        pydantic.Field(alias="addressFirstLine", description="First line of address."),
+        pydantic.Field(
+            alias="addressFirstLine",
+            description="First line of residential address. Required if the business profile's registered address is in the EU, EEA or US.",
+        ),
     ] = None
     """
-    First line of address.
+    First line of residential address. Required if the business profile's registered address is in the EU, EEA or US.
     """
 
     post_code: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="postCode"),
-        pydantic.Field(alias="postCode", description="Address post code."),
+        pydantic.Field(
+            alias="postCode",
+            description="Residential address post code. Required if the business profile's registered address is in the EU, EEA or US and the country in `countryOfResidenceIso3Code` uses post codes.",
+        ),
     ] = None
     """
-    Address post code.
+    Residential address post code. Required if the business profile's registered address is in the EU, EEA or US and the country in `countryOfResidenceIso3Code` uses post codes.
+    """
+
+    document_type: typing_extensions.Annotated[
+        typing.Optional[CreateBeneficialOwnersRequestBodyItemDocumentType],
+        FieldMetadata(alias="documentType"),
+        pydantic.Field(alias="documentType", description="Identification document type."),
+    ] = None
+    """
+    Identification document type.
+    """
+
+    document_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="documentId"),
+        pydantic.Field(alias="documentId", description="Document number or identifier."),
+    ] = None
+    """
+    Document number or identifier.
+    """
+
+    document_country_iso3code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="documentCountryIso3Code"),
+        pydantic.Field(
+            alias="documentCountryIso3Code", description="Document issuing country as an ISO 3166-1 alpha-3 code."
+        ),
+    ] = None
+    """
+    Document issuing country as an ISO 3166-1 alpha-3 code.
+    """
+
+    nationality: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Nationality as an ISO 3166-1 alpha-2 or alpha-3 country code. Required if the business profile's registered address is in Singapore.
+    """
+
+    email: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Owner email address.
+    """
+
+    place_of_birth_city: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="placeOfBirthCity"),
+        pydantic.Field(
+            alias="placeOfBirthCity",
+            description="City of birth. Required if the business profile's registered address is in the EU or EEA. Maximum 255 characters.",
+        ),
+    ] = None
+    """
+    City of birth. Required if the business profile's registered address is in the EU or EEA. Maximum 255 characters.
+    """
+
+    place_of_birth_country_iso3code: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="placeOfBirthCountryIso3Code"),
+        pydantic.Field(
+            alias="placeOfBirthCountryIso3Code",
+            description="Country of birth as an ISO 3166-1 alpha-3 code. Required if the business profile's registered address is in the EU or EEA.",
+        ),
+    ] = None
+    """
+    Country of birth as an ISO 3166-1 alpha-3 code. Required if the business profile's registered address is in the EU or EEA.
+    """
+
+    city: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    City of residential address. Required if `countryOfResidenceIso3Code` is `usa`, or if the business profile's registered address is in the EU, EEA or US. Maximum 255 characters.
+    """
+
+    state: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    State or region of residential address. Required if `countryOfResidenceIso3Code` is `usa`, or if the business profile's registered address is in the EU, EEA or US and the country in `countryOfResidenceIso3Code` has states. Maximum 32 characters.
     """
 
     ownership_percentage: typing_extensions.Annotated[

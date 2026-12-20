@@ -6,6 +6,9 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .account_requirements_response_item_fields_item_group_item_validation_async import (
+    AccountRequirementsResponseItemFieldsItemGroupItemValidationAsync,
+)
 from .account_requirements_response_item_fields_item_group_item_values_allowed_item import (
     AccountRequirementsResponseItemFieldsItemGroupItemValuesAllowedItem,
 )
@@ -90,15 +93,14 @@ class AccountRequirementsResponseItemFieldsItemGroupItem(UniversalBaseModel):
     """
 
     validation_async: typing_extensions.Annotated[
-        typing.Optional[str],
+        typing.Optional[AccountRequirementsResponseItemFieldsItemGroupItemValidationAsync],
         FieldMetadata(alias="validationAsync"),
         pydantic.Field(
-            alias="validationAsync",
-            description="Deprecated. This validation will instead be performed when submitting the request.",
+            alias="validationAsync", description="Deprecated. This validation is performed when submitting the request."
         ),
     ] = None
     """
-    Deprecated. This validation will instead be performed when submitting the request.
+    Deprecated. This validation is performed when submitting the request.
     """
 
     values_allowed: typing_extensions.Annotated[

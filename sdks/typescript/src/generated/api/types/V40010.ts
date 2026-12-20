@@ -13,40 +13,54 @@ export interface V40010 {
 export namespace V40010 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Card order ID associated with the status change. */
-        order_id?: string | undefined;
-        /** Updated card order status */
-        order_status?: Data.OrderStatus | undefined;
-        /** Delivery vendor used to dispatch the order (physical card only). */
-        delivery_vendor?: (string | null) | undefined;
-        /** When the card order status change occurred. */
+        /** The number of seconds before the challenge expires. */
+        challenge_expires_after?: (number | bigint) | undefined;
+        /** When the challenge is triggered. */
         occurred_at?: string | undefined;
+        /** The challenge method chosen by customer (always `PUSH`). */
+        challenge_method?: string | undefined;
+        transaction?: Data.Transaction | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** ID of the profile that owns the card. */
-            profile_id?: (number | bigint) | undefined;
-            /** Webhook notification of type 'card'. */
-            type?: string | undefined;
-            /** API `client_id` */
+            /** Your `api_client_id` */
             client_id?: string | undefined;
-            /** Unique identifier of the card. */
-            card_token?: (string | null) | undefined;
-            /** The card program associated with this card order. A card program is how Wise refers to all the cards you will be issuing with us, grouped by product type and issuing country. */
-            card_program?: string | undefined;
+            /** Card token */
+            card_token?: string | undefined;
+            /** Profile ID */
+            profile_id?: (number | bigint) | undefined;
+            /** Resource type (always `card`). */
+            type?: string | undefined;
         }
 
-        /** Updated card order status */
-        export const OrderStatus = {
-            Placed: "PLACED",
-            RequirementsFulfilled: "REQUIREMENTS_FULFILLED",
-            CardDetailsCreated: "CARD_DETAILS_CREATED",
-            Produced: "PRODUCED",
-            Completed: "COMPLETED",
-            Cancelled: "CANCELLED",
-            Returned: "RETURNED",
-        } as const;
-        export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus];
+        export interface Transaction {
+            /** Transaction reference. You should use this field when notifying us of the challenge result. */
+            reference?: string | undefined;
+            /** User agent (usually `browser` or `app`). */
+            channel?: string | undefined;
+            merchant?: Transaction.Merchant | undefined;
+            money_value?: Transaction.MoneyValue | undefined;
+        }
+
+        export namespace Transaction {
+            export interface Merchant {
+                /** Merchant category code */
+                category?: (string | null) | undefined;
+                /** Merchant country. Follows ISO 3166-1 alpha-2 standard. */
+                country?: string | undefined;
+                /** Merchant name */
+                name?: string | undefined;
+                /** Merchant url */
+                url?: (string | null) | undefined;
+            }
+
+            export interface MoneyValue {
+                /** Transaction amount */
+                value?: number | undefined;
+                /** Currency code */
+                currency?: string | undefined;
+            }
+        }
     }
 }

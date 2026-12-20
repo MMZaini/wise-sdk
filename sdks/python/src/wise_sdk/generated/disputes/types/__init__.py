@@ -11,7 +11,6 @@ if typing.TYPE_CHECKING:
     from .submit_disputes_request_disclaimer import SubmitDisputesRequestDisclaimer
     from .submit_disputes_request_scheme import SubmitDisputesRequestScheme
     from .submit_disputes_request_transaction import SubmitDisputesRequestTransaction
-    from .submit_step_disputes_request_scheme import SubmitStepDisputesRequestScheme
     from .withdraw_disputes_request_status import WithdrawDisputesRequestStatus
 _dynamic_imports: typing.Dict[str, str] = {
     "ListDisputesRequestStatus": ".list_disputes_request_status",
@@ -19,7 +18,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SubmitDisputesRequestDisclaimer": ".submit_disputes_request_disclaimer",
     "SubmitDisputesRequestScheme": ".submit_disputes_request_scheme",
     "SubmitDisputesRequestTransaction": ".submit_disputes_request_transaction",
-    "SubmitStepDisputesRequestScheme": ".submit_step_disputes_request_scheme",
     "WithdrawDisputesRequestStatus": ".withdraw_disputes_request_status",
 }
 
@@ -51,6 +49,5 @@ __all__ = [
     "SubmitDisputesRequestDisclaimer",
     "SubmitDisputesRequestScheme",
     "SubmitDisputesRequestTransaction",
-    "SubmitStepDisputesRequestScheme",
     "WithdrawDisputesRequestStatus",
 ]

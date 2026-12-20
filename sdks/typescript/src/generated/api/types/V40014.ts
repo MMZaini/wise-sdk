@@ -13,26 +13,41 @@ export interface V40014 {
 export namespace V40014 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        overdraft?: Data.Overdraft | undefined;
+        /** Current verification state of the profile (see table above). */
+        current_state?: string | undefined;
+        /**
+         * *Optional*
+         *
+         * Reason the verification review did not pass.
+         * Refer to the table above for reason descriptions.
+         */
+        review_outcome?: string | undefined;
+        /** List of required evidences for verification. See the [list of evidences](/guides/product/kyc/partner-kyc/supported-evidences) to find all possible values. */
+        required_evidences?: string[] | undefined;
+        /** When the CDD check state change occurred. */
+        occurred_at?: string | undefined;
+        /**
+         * *Optional*
+         *
+         * Source of income for a personal profile submitted via the [/upload-evidences endpoint](/api-reference/verification/verificationuploadevidences).
+         * Use this to upload the correct Source of Wealth document.
+         */
+        source_of_income?: string | undefined;
+        /**
+         * *Optional*
+         *
+         * Source of funding for a business profile submitted via the [/upload-evidences endpoint](/api-reference/verification/verificationuploadevidences).
+         * Use this to upload the correct Source of Wealth document.
+         */
+        source_of_funding?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Profile resource type (always `profile`). */
+            /** Profile resource type (always set to `profile`). */
             type?: string | undefined;
             /** ID of the profile. */
             id?: (number | bigint) | undefined;
-        }
-
-        export interface Overdraft {
-            /** Overdraft limit used */
-            used?: number | undefined;
-            /** Overdraft limit approved */
-            limit?: number | undefined;
-            /** Currency in which the amounts are expressed in */
-            profile_limit_currency?: string | undefined;
-            /** Percentage of overdraft limit used */
-            limit_usage_percentage?: number | undefined;
         }
     }
 }

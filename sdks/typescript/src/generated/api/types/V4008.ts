@@ -13,28 +13,36 @@ export interface V4008 {
 export namespace V4008 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Current production status. See possible values in the [production status flow diagram](/api-reference/card-kiosk-collection#production-status-flow). */
-        status?: string | undefined;
-        /** Identifier that specifies which kiosk machine is producing the card. */
-        kiosk_id?: (string | null) | undefined;
-        /** Time when the card production request was sent to the kiosk machine. */
+        /**
+         * The updated card status. Possible values:
+         * - `ACTIVE` - Card is active and can be used.
+         * - `INACTIVE` - Card is inactive and all transactions will be declined.
+         * - `BLOCKED` - Card is blocked and cannot be reversed back to any state.
+         * - `FROZEN` - Card is temporarily frozen; all authorization requests will be declined.
+         * - `PARTNER_SUSPENDED` - Card is suspended by Wise temporarily due to, for example, fraud reasons.
+         * - `EXPIRED` - Card is expired.
+         * - `PURGED` - The cardhoder data (ex: PAN, PIN) have been purged after exceeds the retention period (555 days after the card's expiry date).
+         */
+        card_status?: string | undefined;
+        /**
+         * The identifier of the entity that updated the card status. If changed by Wise, the value is set to `internal_system`,
+         * otherwise, it is set to your `api_client_id`.
+         */
+        changed_by?: string | undefined;
+        /** When the card status change occurred. */
         occurred_at?: string | undefined;
-        /** Code returned when card production is not successful. See possible values in [production errors](/api-reference/card-kiosk-collection/cardkioskcollectionproduce). */
-        error_code?: (string | null) | undefined;
-        /** Detailed description of the error code. */
-        description?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
             /** ID of the profile that owns the card. */
             profile_id?: (number | bigint) | undefined;
-            /** Webhook notification of type 'card'. */
-            type?: string | undefined;
-            /** API `client_id` */
+            /** Your api_client_id */
             client_id?: string | undefined;
             /** Unique identifier of the card. */
-            card_token?: (string | null) | undefined;
+            card_token?: string | undefined;
+            /** Resource type (always `card`) */
+            type?: string | undefined;
         }
     }
 }

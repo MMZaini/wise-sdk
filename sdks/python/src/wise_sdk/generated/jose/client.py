@@ -15,6 +15,8 @@ from .types.get_response_public_keys_jose_request_scope import GetResponsePublic
 from .types.get_response_public_keys_jose_response import GetResponsePublicKeysJoseResponse
 from .types.get_test_jwe_jose_request_accept import GetTestJweJoseRequestAccept
 from .types.get_test_jwe_jose_request_x_tw_jose_method import GetTestJweJoseRequestXTwJoseMethod
+from .types.get_test_jws_jwe_jose_request_accept import GetTestJwsJweJoseRequestAccept
+from .types.get_test_jws_jwe_jose_request_x_tw_jose_method import GetTestJwsJweJoseRequestXTwJoseMethod
 from .types.post_test_jwe_jose_request_accept import PostTestJweJoseRequestAccept
 from .types.post_test_jwe_jose_request_x_tw_jose_method import PostTestJweJoseRequestXTwJoseMethod
 from .types.test_direct_encryption_jose_request_accept import TestDirectEncryptionJoseRequestAccept
@@ -391,6 +393,71 @@ class JoseClient:
         """
         _response = self._raw_client.test_direct_encryption(
             accept=accept, tw_jose_method=tw_jose_method, request=request, request_options=request_options
+        )
+        return _response.data
+
+    def get_test_jws_jwe(
+        self,
+        *,
+        accept: GetTestJwsJweJoseRequestAccept,
+        tw_jose_method: GetTestJwsJweJoseRequestXTwJoseMethod,
+        tw_jose_encryption_kid: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> str:
+        """
+        Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
+
+        The flow combines both JWS and JWE:
+        1. **Request**: Send request to Wise, setting the correct jose method header and setting a valid Encryption Key ID in the relevant header.
+        2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
+
+        {% admonition type="warning" name="" %}
+        Currently, the Wise API returns a generic 500 Internal Server Error for decryption failures across endpoints using JWE and JWS+JWE. For example, an invalid key can cause a decryption failure.
+
+        Our team is currently planning improvements for these types of error messages to make them more specific and clear. Thank you for your patience.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        accept : GetTestJwsJweJoseRequestAccept
+
+        tw_jose_method : GetTestJwsJweJoseRequestXTwJoseMethod
+            JOSE method identifier.
+
+        tw_jose_encryption_kid : str
+            ID of the public JWE key uploaded to Wise for encrypting the response.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        str
+            Signed and encrypted response.
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.jose.get_test_jws_jwe(
+            accept="application/jose+json",
+            tw_jose_method="jws+jwe",
+            tw_jose_encryption_kid="2333836d-2e1c-4acd-8b52-234d379260aa",
+        )
+        """
+        _response = self._raw_client.get_test_jws_jwe(
+            accept=accept,
+            tw_jose_method=tw_jose_method,
+            tw_jose_encryption_kid=tw_jose_encryption_kid,
+            request_options=request_options,
         )
         return _response.data
 
@@ -880,6 +947,79 @@ class AsyncJoseClient:
         """
         _response = await self._raw_client.test_direct_encryption(
             accept=accept, tw_jose_method=tw_jose_method, request=request, request_options=request_options
+        )
+        return _response.data
+
+    async def get_test_jws_jwe(
+        self,
+        *,
+        accept: GetTestJwsJweJoseRequestAccept,
+        tw_jose_method: GetTestJwsJweJoseRequestXTwJoseMethod,
+        tw_jose_encryption_kid: str,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> str:
+        """
+        Send test signed and encrypted HTTP requests and receive signed and encrypted responses. Both signing and encryption are mandatory for this endpoint. The request must be a JSON Web Signature (JWS) wrapped in JSON Web Encryption (JWE) — any message that does not follow this format will be rejected.
+
+        The flow combines both JWS and JWE:
+        1. **Request**: Send request to Wise, setting the correct jose method header and setting a valid Encryption Key ID in the relevant header.
+        2. **Response**: Receive encrypted response → Decrypt (JWE) → Verify signature (JWS)
+
+        {% admonition type="warning" name="" %}
+        Currently, the Wise API returns a generic 500 Internal Server Error for decryption failures across endpoints using JWE and JWS+JWE. For example, an invalid key can cause a decryption failure.
+
+        Our team is currently planning improvements for these types of error messages to make them more specific and clear. Thank you for your patience.
+        {% /admonition %}
+
+        Parameters
+        ----------
+        accept : GetTestJwsJweJoseRequestAccept
+
+        tw_jose_method : GetTestJwsJweJoseRequestXTwJoseMethod
+            JOSE method identifier.
+
+        tw_jose_encryption_kid : str
+            ID of the public JWE key uploaded to Wise for encrypting the response.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        str
+            Signed and encrypted response.
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.jose.get_test_jws_jwe(
+                accept="application/jose+json",
+                tw_jose_method="jws+jwe",
+                tw_jose_encryption_kid="2333836d-2e1c-4acd-8b52-234d379260aa",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.get_test_jws_jwe(
+            accept=accept,
+            tw_jose_method=tw_jose_method,
+            tw_jose_encryption_kid=tw_jose_encryption_kid,
+            request_options=request_options,
         )
         return _response.data
 

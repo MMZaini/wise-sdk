@@ -2,31 +2,7 @@
 
 import typing
 
-import pydantic
-from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .bad_request_error_body_errors_item import BadRequestErrorBodyErrorsItem
+from .simulation_error import SimulationError
+from .simulation_errors import SimulationErrors
 
-
-class BadRequestErrorBody(UniversalBaseModel):
-    """
-    Recipient creation validation error response.
-    """
-
-    timestamp: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Timestamp of occurrence (ISO-8601 timestamp).
-    """
-
-    errors: typing.Optional[typing.List[BadRequestErrorBodyErrorsItem]] = pydantic.Field(default=None)
-    """
-    List of validation errors.
-    """
-
-    if IS_PYDANTIC_V2:
-        model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
-    else:
-
-        class Config:
-            frozen = True
-            smart_union = True
-            extra = pydantic.Extra.allow
+BadRequestErrorBody = typing.Union[SimulationError, SimulationErrors]

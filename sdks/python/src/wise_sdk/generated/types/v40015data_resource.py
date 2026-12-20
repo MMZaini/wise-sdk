@@ -7,14 +7,14 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class V40015DataResource(UniversalBaseModel):
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Profile resource type (always `profile`).
+    """
+
     id: typing.Optional[int] = pydantic.Field(default=None)
     """
     ID of the profile.
-    """
-
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Resource type (always `profile`).
     """
 
     if IS_PYDANTIC_V2:

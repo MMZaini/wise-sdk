@@ -5,7 +5,7 @@ export interface AddressResponse {
     firstLine?: string | undefined;
     /** Payment originator address city */
     city?: string | undefined;
-    /** Payment originator address state code. Required if address country code in (US, CA, BR, AU) */
+    /** Payment originator address state code. Applicable when address country code is US, CA, BR, or AU. */
     stateCode?: string | undefined;
     /** Payment originator address country code ISO 3166-1 alpha-2 */
     countryCode?: string | undefined;

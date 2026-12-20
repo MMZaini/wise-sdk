@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import typing
 
-from ..bank_account_details.types.bank_account_details import BankAccountDetails
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from .raw_client import AsyncRawAccountDetailsClient, RawAccountDetailsClient
@@ -81,46 +80,6 @@ class AccountDetailsClient:
         _response = self._raw_client.create_bank_details(
             profile_id=profile_id, target_account_id=target_account_id, request_options=request_options
         )
-        return _response.data
-
-    def get(
-        self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[BankAccountDetails]:
-        """
-        Returns a list with all the `AVAILABLE` and `ACTIVE` account details for the given profile, including examples. Account receive options can also include local and international details to receive money on the currency balance.
-
-        Example bank account details are returned for any currency where bank account details have not been requested and issued. Examples will always include an `id` of `null`.
-
-        Parameters
-        ----------
-        profile_id : int
-            The ID of the profile to retrieve bank account details for.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        typing.List[BankAccountDetails]
-            A list of bank account details.
-
-        Examples
-        --------
-        from wise_sdk.generated import WiseClient
-        from wise_sdk.generated.environment import WiseClientEnvironment
-
-        client = WiseClient(
-            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
-            client_id="YOUR_CLIENT_ID",
-            client_secret="YOUR_CLIENT_SECRET",
-            access_token="YOUR_ACCESS_TOKEN",
-            environment=WiseClientEnvironment.SANDBOX,
-        )
-        client.account_details.get(
-            profile_id=12345678,
-        )
-        """
-        _response = self._raw_client.get(profile_id=profile_id, request_options=request_options)
         return _response.data
 
     def return_payment(
@@ -257,54 +216,6 @@ class AsyncAccountDetailsClient:
         _response = await self._raw_client.create_bank_details(
             profile_id=profile_id, target_account_id=target_account_id, request_options=request_options
         )
-        return _response.data
-
-    async def get(
-        self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
-    ) -> typing.List[BankAccountDetails]:
-        """
-        Returns a list with all the `AVAILABLE` and `ACTIVE` account details for the given profile, including examples. Account receive options can also include local and international details to receive money on the currency balance.
-
-        Example bank account details are returned for any currency where bank account details have not been requested and issued. Examples will always include an `id` of `null`.
-
-        Parameters
-        ----------
-        profile_id : int
-            The ID of the profile to retrieve bank account details for.
-
-        request_options : typing.Optional[RequestOptions]
-            Request-specific configuration.
-
-        Returns
-        -------
-        typing.List[BankAccountDetails]
-            A list of bank account details.
-
-        Examples
-        --------
-        import asyncio
-
-        from wise_sdk.generated import AsyncWiseClient
-        from wise_sdk.generated.environment import WiseClientEnvironment
-
-        client = AsyncWiseClient(
-            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
-            client_id="YOUR_CLIENT_ID",
-            client_secret="YOUR_CLIENT_SECRET",
-            access_token="YOUR_ACCESS_TOKEN",
-            environment=WiseClientEnvironment.SANDBOX,
-        )
-
-
-        async def main() -> None:
-            await client.account_details.get(
-                profile_id=12345678,
-            )
-
-
-        asyncio.run(main())
-        """
-        _response = await self._raw_client.get(profile_id=profile_id, request_options=request_options)
         return _response.data
 
     async def return_payment(

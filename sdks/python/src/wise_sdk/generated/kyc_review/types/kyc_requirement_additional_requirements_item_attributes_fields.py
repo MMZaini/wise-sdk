@@ -45,11 +45,12 @@ class KycRequirementAdditionalRequirementsItemAttributesFields(UniversalBaseMode
         typing.Optional[str],
         FieldMetadata(alias="markdownText"),
         pydantic.Field(
-            alias="markdownText", description="Free format text written by a Wise Agent in markdown format."
+            alias="markdownText",
+            description="Free format text written by a Wise Agent in markdown format. Only returned when the additional requirement's reason has the `CUSTOM_QUESTION` `errorCode`, where the same text is returned as the reason's `description`. This field is deprecated and will be removed in the future. Use the reason's `description` instead.",
         ),
     ] = None
     """
-    Free format text written by a Wise Agent in markdown format.
+    Free format text written by a Wise Agent in markdown format. Only returned when the additional requirement's reason has the `CUSTOM_QUESTION` `errorCode`, where the same text is returned as the reason's `description`. This field is deprecated and will be removed in the future. Use the reason's `description` instead.
     """
 
     if IS_PYDANTIC_V2:

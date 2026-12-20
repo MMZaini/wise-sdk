@@ -13,51 +13,43 @@ export interface V40022 {
 export namespace V40022 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** The type of the webhook being sent. */
-        type?: Data.Type | undefined;
-        /** When the case update occurred. */
+        /** Previous payment initiation state. */
+        previous_status?: Data.PreviousStatus | undefined;
+        /** Current payment initiation state. */
+        current_status?: Data.CurrentStatus | undefined;
+        /** When the payment initiation state change occurred. */
         occurred_at?: string | undefined;
+        /** Return code of the underlying payment system. */
+        return_code?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Type of resource for webhook. Will always be `partner-support-case`. */
-            type?: string | undefined;
-            /** ID of the case. */
-            case_id?: (number | bigint) | undefined;
-            /** Type of the case. Value must be `GENERAL_ENQUIRY`. More case types to be added in the future. */
-            case_type?: string | undefined;
-            details?: Resource.Details | undefined;
-            /** Status of the case. */
-            status?: Resource.Status | undefined;
+            /** Payment initiation ID */
+            id?: (number | bigint) | undefined;
+            /** Batch group ID */
+            batch_group_id?: string | undefined;
+            /** The ID of the profile this payment belongs to. */
+            profile_id?: (number | bigint) | undefined;
         }
 
-        export namespace Resource {
-            export interface Details {
-                /** ID of the transfer that is associated with the case. */
-                transfer_id?: ((number | bigint) | null) | undefined;
-                /** ID of the user account that is associated with the case. */
-                user_id?: (number | bigint) | undefined;
-                /** ID of the profile that is associated with the case. */
-                profile_id?: (number | bigint) | undefined;
-            }
-
-            /** Status of the case. */
-            export const Status = {
-                Open: "OPEN",
-                Pending: "PENDING",
-                Solved: "SOLVED",
-                Closed: "CLOSED",
-            } as const;
-            export type Status = (typeof Status)[keyof typeof Status];
-        }
-
-        /** The type of the webhook being sent. */
-        export const Type = {
-            StatusUpdated: "STATUS_UPDATED",
-            NewComment: "NEW_COMMENT",
-            NewCase: "NEW_CASE",
+        /** Previous payment initiation state. */
+        export const PreviousStatus = {
+            New: "NEW",
+            Processing: "PROCESSING",
+            Completed: "COMPLETED",
+            Failed: "FAILED",
+            ChargedBack: "CHARGED_BACK",
         } as const;
-        export type Type = (typeof Type)[keyof typeof Type];
+        export type PreviousStatus = (typeof PreviousStatus)[keyof typeof PreviousStatus];
+        /** Current payment initiation state. */
+        export const CurrentStatus = {
+            New: "NEW",
+            Processing: "PROCESSING",
+            Completed: "COMPLETED",
+            Failed: "FAILED",
+            ChargedBack: "CHARGED_BACK",
+        } as const;
+        export type CurrentStatus = (typeof CurrentStatus)[keyof typeof CurrentStatus];
     }
 }

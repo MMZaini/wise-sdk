@@ -12,19 +12,19 @@ class V4008DataResource(UniversalBaseModel):
     ID of the profile that owns the card.
     """
 
-    type: typing.Optional[str] = pydantic.Field(default=None)
-    """
-    Webhook notification of type 'card'.
-    """
-
     client_id: typing.Optional[str] = pydantic.Field(default=None)
     """
-    API `client_id`
+    Your api_client_id
     """
 
     card_token: typing.Optional[str] = pydantic.Field(default=None)
     """
     Unique identifier of the card.
+    """
+
+    type: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Resource type (always `card`)
     """
 
     if IS_PYDANTIC_V2:

@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .validation_error import ValidationError
+from .validation_error2 import ValidationError2
 
 
 class ErrorResponse(UniversalBaseModel):
@@ -57,7 +57,7 @@ class ErrorResponse(UniversalBaseModel):
     - `rate_limit_exceeded` - Too many requests
     """
 
-    errors: typing.Optional[typing.List[ValidationError]] = pydantic.Field(default=None)
+    errors: typing.Optional[typing.List[ValidationError2]] = pydantic.Field(default=None)
     """
     List of field-level validation errors.
     Only present for validation errors (type `/errors/types/validation`).

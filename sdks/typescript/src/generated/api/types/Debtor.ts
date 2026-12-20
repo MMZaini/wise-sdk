@@ -3,8 +3,8 @@
 import type * as Wise from "../index.js";
 
 export interface Debtor {
-    /** Full name of the debtor. */
-    name: string;
+    /** Full name of the debtor. Omitted when unavailable, for example on some `FI_CREDIT_TRANSFER` payments. */
+    name?: string | undefined;
     /** Address of the debtor */
     address?: Wise.Iso20022Address | undefined;
     /** Account details of the debtor */

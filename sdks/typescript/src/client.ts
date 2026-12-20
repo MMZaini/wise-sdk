@@ -66,9 +66,13 @@ export class WiseClient extends GeneratedClient {
     };
     const guardedFetcher: FetchFunction = (args) => requestWithDeadline(args, async () => {
       const headers = Object.fromEntries(Object.entries(args.headers ?? {}).filter(([key]) => key.toLowerCase() !== "authorization"));
-      if (new URL(args.url).pathname.endsWith("/oauth/token")) {
+      const endpoint = args.url.split("?", 1)[0];
+      if (endpoint === `${environment.api}/saml2/metadata`) {
+        headers.Accept = "application/samlmetadata+xml";
+      } else if (endpoint === `${environment.api}/oauth/token`) {
         headers.Authorization = basicAuthorization(options.clientId, options.clientSecret);
-      } else {
+      } else if (endpoint !== `${environment.api}/login/saml2/sso` &&
+                 !endpoint.startsWith(`${environment.api}/saml2/authenticate/`)) {
         const token = options.accessToken === false ? undefined : typeof options.accessToken === "function"
           ? await options.accessToken() : options.accessToken ?? process.env.WISE_ACCESS_TOKEN;
         if (token !== undefined) {

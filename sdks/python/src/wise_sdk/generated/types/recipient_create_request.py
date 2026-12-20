@@ -33,10 +33,18 @@ class RecipientCreateRequest(UniversalBaseModel):
     account_holder_name: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="accountHolderName"),
-        pydantic.Field(alias="accountHolderName", description="Recipient full name."),
+        pydantic.Field(
+            alias="accountHolderName",
+            description='Recipient full name.\n\nRules: \n  - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.\n  - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).\n  - Special characters `_()\'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()\'*,.\\s]`.',
+        ),
     ] = None
     """
     Recipient full name.
+
+    Rules:
+      - **Personal recipients**: Full names must include more than one name, and both first and last name must have more than one character. Numbers are not allowed.
+      - **Business recipients**: Business names must be in full and can be a single name. The full name cannot be just a single character, but can be made up of a set of single characters (for example, `"A"` is not permitted but `"A 1"` or `"A1"` is permitted).
+      - Special characters `_()'*,.` are allowed for personal and business names. In general, the following regex describes permitted characters: `[0-9A-Za-zÀ-ÖØ-öø-ÿ-_()'*,.\\s]`.
     """
 
     owned_by_customer: typing_extensions.Annotated[

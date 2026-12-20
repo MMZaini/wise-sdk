@@ -6,27 +6,34 @@ import typing
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from .v4009data_resource import V4009DataResource
-from .v4009data_transaction import V4009DataTransaction
 
 
 class V4009Data(UniversalBaseModel):
     resource: typing.Optional[V4009DataResource] = None
-    challenge_expires_after: typing.Optional[int] = pydantic.Field(default=None)
+    status: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The number of seconds before the challenge expires.
+    Current production status. See possible values in the [production status flow diagram](/api-reference/card-kiosk-collection#production-status-flow).
+    """
+
+    kiosk_id: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Identifier that specifies which kiosk machine is producing the card.
     """
 
     occurred_at: typing.Optional[dt.datetime] = pydantic.Field(default=None)
     """
-    When the challenge is triggered.
+    Time when the card production request was sent to the kiosk machine.
     """
 
-    challenge_method: typing.Optional[str] = pydantic.Field(default=None)
+    error_code: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The challenge method chosen by customer (always `PUSH`).
+    Code returned when card production is not successful. See possible values in [production errors](/api-reference/card-kiosk-collection/cardkioskcollectionproduce).
     """
 
-    transaction: typing.Optional[V4009DataTransaction] = None
+    description: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Detailed description of the error code.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

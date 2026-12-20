@@ -4,7 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .address5 import Address5
+from .address6 import Address6
 from .bank_details2 import BankDetails2
 
 
@@ -14,7 +14,7 @@ class Party(UniversalBaseModel):
     Party name.
     """
 
-    address: typing.Optional[Address5] = pydantic.Field(default=None)
+    address: typing.Optional[Address6] = pydantic.Field(default=None)
     """
     Party address.
     """

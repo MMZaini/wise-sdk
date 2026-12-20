@@ -41,7 +41,11 @@ async function checkSpec() {
   const spec = await prepareSpec(JSON.parse(bytes));
   const overrides = YAML.parse(await readFile("fern/overrides.yml", "utf8"));
   const config = YAML.parse(await readFile("fern/generators.yml", "utf8"));
-  assert.equal(source.apiVersion, "2026Q3", "A new API quarter requires an explicit migration");
+  assert.equal(source.apiVersion, "2026Q4", "A new API quarter requires an explicit migration");
+  assert.equal(overrides.info.version, source.apiVersion, "Fern version mismatch");
+  for (const { url } of spec.servers) {
+    assert.equal(new URL(url).pathname, `/${source.apiVersion}`, "Upstream API version mismatch");
+  }
   for (const environment of Object.values(config.api.environments)) {
     assert.equal(new URL(environment.urls.api).pathname, `/${source.apiVersion}`, "Environment API version mismatch");
   }
@@ -66,7 +70,17 @@ async function checkSpec() {
         assert.equal(override["x-fern-retries"]?.disabled, true, `Disable retries for ${operation.operationId}`);
       }
       const server = override["x-fern-server-name"];
-      assert(["api", "cards"].includes(server), `Missing server for ${operation.operationId}`);
+      const cardHost = operation.servers?.some(({ url }) => new URL(url).hostname.startsWith("twcard."));
+      assert.equal(server, cardHost ? "cards" : "api", `Wrong server for ${operation.operationId}`);
+      for (const requirement of security) {
+        for (const scheme of Object.keys(requirement)) {
+          const definition = spec.components.securitySchemes[scheme];
+          if (definition?.type !== "apiKey") continue;
+          assert(definition.in === "header" && operation.parameters?.some((parameter) =>
+            parameter.in === "header" && parameter.name === definition.name && parameter.required),
+          `Expose the required ${scheme} header for ${operation.operationId}`);
+        }
+      }
       const basic = security.some((requirement) => "BasicAuth" in requirement);
       assert.deepEqual(override.security, basic ? [{ ClientCredentials: [] }] : security.length ? [{ AccessToken: [] }] : []);
       operations.push({ method: method.toUpperCase(), path, operationId: operation.operationId,

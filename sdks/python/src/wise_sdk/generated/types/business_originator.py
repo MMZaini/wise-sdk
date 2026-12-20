@@ -7,7 +7,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
-from .address4 import Address4
+from .address5 import Address5
 from .name import Name
 
 
@@ -18,12 +18,12 @@ class BusinessOriginator(UniversalBaseModel):
 
     reference: str = pydantic.Field()
     """
-    Unique customer ID in your system. This allows us to uniquely identify each originator
+    Unique customer ID in your system. This allows Wise to identify each originator for compliance purposes. All transfers sent by the same originator must use the same `originator.reference` value.
     """
 
     name: Name = pydantic.Field()
     """
-    Data block to capture the originator name details
+    Data block to capture the originator name details. For `BUSINESS` entities, include `fullName`.
     """
 
     business_registration_code: typing_extensions.Annotated[
@@ -31,11 +31,15 @@ class BusinessOriginator(UniversalBaseModel):
         FieldMetadata(alias="businessRegistrationCode"),
         pydantic.Field(
             alias="businessRegistrationCode",
-            description="Payment originator business registry number / incorporation number",
+            description="Payment originator business registry number / incorporation number.\n\nRequired for `BUSINESS` entities, where available, as of 1st July, 2026.\n\nWhere the business entity type does not have an LEI (Legal Entity Identifier) or other applicable business registration code, such as a charity, send `null` for this field. Do not send an empty string.",
         ),
     ] = None
     """
-    Payment originator business registry number / incorporation number
+    Payment originator business registry number / incorporation number.
+
+    Required for `BUSINESS` entities, where available, as of 1st July, 2026.
+
+    Where the business entity type does not have an LEI (Legal Entity Identifier) or other applicable business registration code, such as a charity, send `null` for this field. Do not send an empty string.
     """
 
     business_registration_date: typing_extensions.Annotated[
@@ -53,13 +57,21 @@ class BusinessOriginator(UniversalBaseModel):
     account_details: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="accountDetails"),
-        pydantic.Field(alias="accountDetails", description="Payment originator account number"),
+        pydantic.Field(
+            alias="accountDetails",
+            description="Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:\n- The originator account IBAN\n- If IBAN is not available, BBAN, or\n- If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)\n\nIf payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.",
+        ),
     ] = None
     """
-    Payment originator account number
+    Payment originator account details. Required unless your integration has been specifically exempted by Wise. Provide:
+    - The originator account IBAN
+    - If IBAN is not available, BBAN, or
+    - If BBAN is not available, a payment account number (for example, an account number uniquely identifying the customer)
+
+    If payments don't originate from an account the originator holds with you, contact your Wise implementation team for guidance on this field.
     """
 
-    address: Address4 = pydantic.Field()
+    address: Address5 = pydantic.Field()
     """
     Payment originator address
     """

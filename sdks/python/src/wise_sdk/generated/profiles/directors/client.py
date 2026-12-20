@@ -188,6 +188,44 @@ class DirectorsClient:
         _response = self._raw_client.update(profile_id=profile_id, request=request, request_options=request_options)
         return _response.data
 
+    def delete_all(
+        self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.List[Director]:
+        """
+        Deletes all director objects associated with the business profile.
+
+        Parameters
+        ----------
+        profile_id : int
+            Business profile ID.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[Director]
+            List of all directors deleted from the business profile.
+
+        Examples
+        --------
+        from wise_sdk.generated import WiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = WiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+        client.profiles.directors.delete_all(
+            profile_id=1000000,
+        )
+        """
+        _response = self._raw_client.delete_all(profile_id=profile_id, request_options=request_options)
+        return _response.data
+
 
 class AsyncDirectorsClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -390,4 +428,50 @@ class AsyncDirectorsClient:
         _response = await self._raw_client.update(
             profile_id=profile_id, request=request, request_options=request_options
         )
+        return _response.data
+
+    async def delete_all(
+        self, *, profile_id: int, request_options: typing.Optional[RequestOptions] = None
+    ) -> typing.List[Director]:
+        """
+        Deletes all director objects associated with the business profile.
+
+        Parameters
+        ----------
+        profile_id : int
+            Business profile ID.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        typing.List[Director]
+            List of all directors deleted from the business profile.
+
+        Examples
+        --------
+        import asyncio
+
+        from wise_sdk.generated import AsyncWiseClient
+        from wise_sdk.generated.environment import WiseClientEnvironment
+
+        client = AsyncWiseClient(
+            external_correlation_id="YOUR_EXTERNAL_CORRELATION_ID",
+            client_id="YOUR_CLIENT_ID",
+            client_secret="YOUR_CLIENT_SECRET",
+            access_token="YOUR_ACCESS_TOKEN",
+            environment=WiseClientEnvironment.SANDBOX,
+        )
+
+
+        async def main() -> None:
+            await client.profiles.directors.delete_all(
+                profile_id=1000000,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.delete_all(profile_id=profile_id, request_options=request_options)
         return _response.data

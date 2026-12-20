@@ -30,9 +30,11 @@ export interface UpdateBusinessProfilesRequest {
     address?: UpdateBusinessProfilesRequest.Address;
     /** Role of person. */
     companyRole?: UpdateBusinessProfilesRequest.CompanyRole;
+    /** Optional contact details for the business, separate from the representative's contact details. */
+    contactDetails?: UpdateBusinessProfilesRequest.ContactDetails;
     /** An external reference identifier mapping the customer of this profile to your system. */
     externalCustomerId?: string;
-    /** One or more industry categories classifying the business. See [Business Categories](guides/product/kyc/business-categories) for the full list of valid values. */
+    /** One or more industry categories classifying the business. See [Business Categories](/guides/product/kyc/business-categories) for the full list of valid values. */
     industryCategories?: string[];
     /** Legacy primary [business category](/guides/product/kyc/business-categories). Use `industryCategories` instead. Cannot be combined with `industryCategories`. */
     firstLevelCategory?: string;
@@ -90,6 +92,17 @@ export namespace UpdateBusinessProfilesRequest {
         Other: "OTHER",
     } as const;
     export type CompanyRole = (typeof CompanyRole)[keyof typeof CompanyRole];
+
+    /**
+     * Optional contact details for the business, separate from the representative's contact details.
+     */
+    export interface ContactDetails {
+        /** Contact email address for the business. */
+        email: string;
+        /** Contact phone number for the business. */
+        phoneNumber: string;
+    }
+
     export type OperationalAddresses = OperationalAddresses.Item[];
 
     export namespace OperationalAddresses {

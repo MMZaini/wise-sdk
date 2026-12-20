@@ -6,7 +6,8 @@
  *
  * **Validation Rules:**
  * - All fields in `other` are REQUIRED
- * - All required fields must be non-blank strings
+ * - `relatedToLocation` must be one of `YES`, `NO`, or `NOT_SURE`
+ * - All other fields must be non-blank strings
  */
 export interface SubmissionReferenceLocation {
     other: SubmissionReferenceLocation.Other;
@@ -14,13 +15,23 @@ export interface SubmissionReferenceLocation {
 
 export namespace SubmissionReferenceLocation {
     export interface Other {
-        /** Explanation of how the reference is related to the flagged location. */
-        relatedToLocation: string;
+        /** Whether the payment reference is related to the flagged location. */
+        relatedToLocation: Other.RelatedToLocation;
         /** Explanation of the purpose of the payment. */
         paymentExplanation: string;
         /** The specific location being addressed. */
         location: string;
-        /** Description of the payment reference that triggered the location hit. */
-        referenceDescription: string;
+        /** Explanation of the payment reference that triggered the location hit. */
+        referenceExplanation: string;
+    }
+
+    export namespace Other {
+        /** Whether the payment reference is related to the flagged location. */
+        export const RelatedToLocation = {
+            Yes: "YES",
+            No: "NO",
+            NotSure: "NOT_SURE",
+        } as const;
+        export type RelatedToLocation = (typeof RelatedToLocation)[keyof typeof RelatedToLocation];
     }
 }

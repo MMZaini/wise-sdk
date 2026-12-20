@@ -2,4 +2,6 @@
 
 import typing
 
-CreateOrdersResponseStatus = typing.Union[typing.Literal["PENDING_USER", "PENDING_TW", "DONE"], typing.Any]
+CreateOrdersResponseStatus = typing.Union[
+    typing.Literal["PENDING_USER", "PENDING_TW", "REQUIREMENTS_FULFILLED", "DONE"], typing.Any
+]

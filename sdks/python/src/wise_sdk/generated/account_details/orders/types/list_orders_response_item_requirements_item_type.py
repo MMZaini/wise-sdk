@@ -2,4 +2,6 @@
 
 import typing
 
-ListOrdersResponseItemRequirementsItemType = typing.Union[typing.Literal["VERIFICATION", "TOP_UP"], typing.Any]
+ListOrdersResponseItemRequirementsItemType = typing.Union[
+    typing.Literal["VERIFICATION", "TOP_UP", "FEE", "PARTNER_APPROVAL", "TERMS_ACCEPTANCE"], typing.Any
+]

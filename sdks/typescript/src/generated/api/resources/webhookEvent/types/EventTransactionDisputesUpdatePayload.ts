@@ -7,7 +7,7 @@ export type EventTransactionDisputesUpdatePayload =
     | Wise.EventTransactionDisputesUpdatePayload._200;
 
 export namespace EventTransactionDisputesUpdatePayload {
-    export interface _400 extends Wise.V40025 {
+    export interface _400 extends Wise.V40027 {
         schema_version: "4.0.0";
     }
 

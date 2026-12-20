@@ -9,7 +9,7 @@ import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ...types.v20020data import V20020Data
-from ...types.v40021data import V40021Data
+from ...types.v40022data import V40022Data
 
 
 class EventBatchPaymentInitiationsStateChangePayload_400(UniversalBaseModel):
@@ -17,7 +17,7 @@ class EventBatchPaymentInitiationsStateChangePayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40021Data] = None
+    data: typing.Optional[V40022Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

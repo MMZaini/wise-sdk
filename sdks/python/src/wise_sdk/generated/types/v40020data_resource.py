@@ -4,7 +4,6 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from .v40020data_resource_state import V40020DataResourceState
 
 
 class V40020DataResource(UniversalBaseModel):
@@ -21,11 +20,6 @@ class V40020DataResource(UniversalBaseModel):
     profile_id: typing.Optional[int] = pydantic.Field(default=None)
     """
     ID of the profile that owns the account.
-    """
-
-    state: typing.Optional[V40020DataResourceState] = pydantic.Field(default=None)
-    """
-    State of the account.
     """
 
     if IS_PYDANTIC_V2:

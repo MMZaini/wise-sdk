@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
         ActivatePaymentTokenDigitalWalletsRequestActivation,
     )
     from .get_apple_pay_payload_digital_wallets_response import GetApplePayPayloadDigitalWalletsResponse
+    from .get_google_opc_payload_digital_wallets_response import GetGoogleOpcPayloadDigitalWalletsResponse
     from .get_google_pay_payload_digital_wallets_response import GetGooglePayPayloadDigitalWalletsResponse
     from .get_google_pay_payload_digital_wallets_response_card_network import (
         GetGooglePayPayloadDigitalWalletsResponseCardNetwork,
@@ -36,6 +37,7 @@ if typing.TYPE_CHECKING:
 _dynamic_imports: typing.Dict[str, str] = {
     "ActivatePaymentTokenDigitalWalletsRequestActivation": ".activate_payment_token_digital_wallets_request_activation",
     "GetApplePayPayloadDigitalWalletsResponse": ".get_apple_pay_payload_digital_wallets_response",
+    "GetGoogleOpcPayloadDigitalWalletsResponse": ".get_google_opc_payload_digital_wallets_response",
     "GetGooglePayPayloadDigitalWalletsResponse": ".get_google_pay_payload_digital_wallets_response",
     "GetGooglePayPayloadDigitalWalletsResponseCardNetwork": ".get_google_pay_payload_digital_wallets_response_card_network",
     "GetGooglePayPayloadDigitalWalletsResponseTokenServiceProvider": ".get_google_pay_payload_digital_wallets_response_token_service_provider",
@@ -72,6 +74,7 @@ def __dir__():
 __all__ = [
     "ActivatePaymentTokenDigitalWalletsRequestActivation",
     "GetApplePayPayloadDigitalWalletsResponse",
+    "GetGoogleOpcPayloadDigitalWalletsResponse",
     "GetGooglePayPayloadDigitalWalletsResponse",
     "GetGooglePayPayloadDigitalWalletsResponseCardNetwork",
     "GetGooglePayPayloadDigitalWalletsResponseTokenServiceProvider",

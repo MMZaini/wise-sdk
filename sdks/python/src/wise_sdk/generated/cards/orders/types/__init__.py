@@ -16,6 +16,7 @@ if typing.TYPE_CHECKING:
         GetProgramsOrdersResponseCardProgramsItemCardType,
     )
     from .get_programs_orders_response_card_programs_item_scheme import GetProgramsOrdersResponseCardProgramsItemScheme
+    from .get_programs_orders_response_decline_reasons_item import GetProgramsOrdersResponseDeclineReasonsItem
     from .get_requirements_orders_response import GetRequirementsOrdersResponse
     from .get_requirements_orders_response_requirements_item import GetRequirementsOrdersResponseRequirementsItem
     from .get_requirements_orders_response_requirements_item_status import (
@@ -37,6 +38,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "GetProgramsOrdersResponseCardProgramsItem": ".get_programs_orders_response_card_programs_item",
     "GetProgramsOrdersResponseCardProgramsItemCardType": ".get_programs_orders_response_card_programs_item_card_type",
     "GetProgramsOrdersResponseCardProgramsItemScheme": ".get_programs_orders_response_card_programs_item_scheme",
+    "GetProgramsOrdersResponseDeclineReasonsItem": ".get_programs_orders_response_decline_reasons_item",
     "GetRequirementsOrdersResponse": ".get_requirements_orders_response",
     "GetRequirementsOrdersResponseRequirementsItem": ".get_requirements_orders_response_requirements_item",
     "GetRequirementsOrdersResponseRequirementsItemStatus": ".get_requirements_orders_response_requirements_item_status",
@@ -78,6 +80,7 @@ __all__ = [
     "GetProgramsOrdersResponseCardProgramsItem",
     "GetProgramsOrdersResponseCardProgramsItemCardType",
     "GetProgramsOrdersResponseCardProgramsItemScheme",
+    "GetProgramsOrdersResponseDeclineReasonsItem",
     "GetRequirementsOrdersResponse",
     "GetRequirementsOrdersResponseRequirementsItem",
     "GetRequirementsOrdersResponseRequirementsItemStatus",

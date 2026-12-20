@@ -119,6 +119,15 @@ class BeneficialOwnersClient:
                     country_of_residence_iso3code="usa",
                     address_first_line="123 Fake St",
                     post_code="FK 12345",
+                    document_type="PASSPORT",
+                    document_id="AA299822313",
+                    document_country_iso3code="usa",
+                    nationality="usa",
+                    email="john.doe@example.com",
+                    place_of_birth_city="London",
+                    place_of_birth_country_iso3code="gbr",
+                    city="Phoenix",
+                    state="AZ",
                     ownership_percentage=30,
                 ),
                 CreateBeneficialOwnersRequestBodyItem(
@@ -127,6 +136,15 @@ class BeneficialOwnersClient:
                     country_of_residence_iso3code="usa",
                     address_first_line="125 Fake St",
                     post_code="FK 12545",
+                    document_type="DRIVING_LICENSE",
+                    document_id="DL12345",
+                    document_country_iso3code="usa",
+                    nationality="usa",
+                    email="jane.doe@example.com",
+                    place_of_birth_city="London",
+                    place_of_birth_country_iso3code="gbr",
+                    city="Phoenix",
+                    state="AZ",
                     ownership_percentage=70,
                 ),
             ],
@@ -143,9 +161,11 @@ class BeneficialOwnersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[Ubo]:
         """
-        Overrides ultimate beneficial owners in the business profile.
+        Replaces the entire collection of ultimate beneficial owners in the business profile.
 
         Returns the list of all ultimate beneficial owners associated with the business profile.
+
+        If the business profile's registered address is in the EU, EEA or US, each owner's residential address is required: `addressFirstLine` and `city`, plus `postCode` and `state` where the owner's country of residence (`countryOfResidenceIso3Code`) uses them. Because this request replaces the whole collection, owners that were created earlier without an address must be resent with one.
 
         Parameters
         ----------
@@ -186,6 +206,15 @@ class BeneficialOwnersClient:
                     country_of_residence_iso3code="usa",
                     address_first_line="123 Fake St",
                     post_code="FK 12345",
+                    document_type="PASSPORT",
+                    document_id="AA299822313",
+                    document_country_iso3code="usa",
+                    nationality="usa",
+                    email="john.doe@example.com",
+                    place_of_birth_city="London",
+                    place_of_birth_country_iso3code="gbr",
+                    city="Phoenix",
+                    state="AZ",
                     ownership_percentage=30,
                 ),
                 UpdateBeneficialOwnersRequestBodyItem(
@@ -194,6 +223,15 @@ class BeneficialOwnersClient:
                     country_of_residence_iso3code="usa",
                     address_first_line="125 Fake St",
                     post_code="FK 12545",
+                    document_type="DRIVING_LICENSE",
+                    document_id="DL12345",
+                    document_country_iso3code="usa",
+                    nationality="usa",
+                    email="jane.doe@example.com",
+                    place_of_birth_city="London",
+                    place_of_birth_country_iso3code="gbr",
+                    city="Phoenix",
+                    state="AZ",
                     ownership_percentage=70,
                 ),
             ],
@@ -324,6 +362,15 @@ class AsyncBeneficialOwnersClient:
                         country_of_residence_iso3code="usa",
                         address_first_line="123 Fake St",
                         post_code="FK 12345",
+                        document_type="PASSPORT",
+                        document_id="AA299822313",
+                        document_country_iso3code="usa",
+                        nationality="usa",
+                        email="john.doe@example.com",
+                        place_of_birth_city="London",
+                        place_of_birth_country_iso3code="gbr",
+                        city="Phoenix",
+                        state="AZ",
                         ownership_percentage=30,
                     ),
                     CreateBeneficialOwnersRequestBodyItem(
@@ -332,6 +379,15 @@ class AsyncBeneficialOwnersClient:
                         country_of_residence_iso3code="usa",
                         address_first_line="125 Fake St",
                         post_code="FK 12545",
+                        document_type="DRIVING_LICENSE",
+                        document_id="DL12345",
+                        document_country_iso3code="usa",
+                        nationality="usa",
+                        email="jane.doe@example.com",
+                        place_of_birth_city="London",
+                        place_of_birth_country_iso3code="gbr",
+                        city="Phoenix",
+                        state="AZ",
                         ownership_percentage=70,
                     ),
                 ],
@@ -353,9 +409,11 @@ class AsyncBeneficialOwnersClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> typing.List[Ubo]:
         """
-        Overrides ultimate beneficial owners in the business profile.
+        Replaces the entire collection of ultimate beneficial owners in the business profile.
 
         Returns the list of all ultimate beneficial owners associated with the business profile.
+
+        If the business profile's registered address is in the EU, EEA or US, each owner's residential address is required: `addressFirstLine` and `city`, plus `postCode` and `state` where the owner's country of residence (`countryOfResidenceIso3Code`) uses them. Because this request replaces the whole collection, owners that were created earlier without an address must be resent with one.
 
         Parameters
         ----------
@@ -401,6 +459,15 @@ class AsyncBeneficialOwnersClient:
                         country_of_residence_iso3code="usa",
                         address_first_line="123 Fake St",
                         post_code="FK 12345",
+                        document_type="PASSPORT",
+                        document_id="AA299822313",
+                        document_country_iso3code="usa",
+                        nationality="usa",
+                        email="john.doe@example.com",
+                        place_of_birth_city="London",
+                        place_of_birth_country_iso3code="gbr",
+                        city="Phoenix",
+                        state="AZ",
                         ownership_percentage=30,
                     ),
                     UpdateBeneficialOwnersRequestBodyItem(
@@ -409,6 +476,15 @@ class AsyncBeneficialOwnersClient:
                         country_of_residence_iso3code="usa",
                         address_first_line="125 Fake St",
                         post_code="FK 12545",
+                        document_type="DRIVING_LICENSE",
+                        document_id="DL12345",
+                        document_country_iso3code="usa",
+                        nationality="usa",
+                        email="jane.doe@example.com",
+                        place_of_birth_city="London",
+                        place_of_birth_country_iso3code="gbr",
+                        city="Phoenix",
+                        state="AZ",
                         ownership_percentage=70,
                     ),
                 ],

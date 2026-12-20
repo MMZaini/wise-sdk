@@ -7,19 +7,19 @@ export interface WiseEnvironmentUrls {
 
 export const WiseEnvironment = {
     Sandbox: {
-        api: "https://api.wise-sandbox.com/2026Q3",
+        api: "https://api.wise-sandbox.com/2026Q4",
         cards: "https://twcard.wise-sandbox.com",
     },
     Production: {
-        api: "https://api.wise.com/2026Q3",
+        api: "https://api.wise.com/2026Q4",
         cards: "https://twcard.wise.com",
     },
     SandboxMtls: {
-        api: "https://api-mtls.wise-sandbox.com/2026Q3",
+        api: "https://api-mtls.wise-sandbox.com/2026Q4",
         cards: "https://twcard.wise-sandbox.com",
     },
     ProductionMtls: {
-        api: "https://api-mtls.transferwise.com/2026Q3",
+        api: "https://api-mtls.transferwise.com/2026Q4",
         cards: "https://twcard.wise.com",
     },
 } as const;

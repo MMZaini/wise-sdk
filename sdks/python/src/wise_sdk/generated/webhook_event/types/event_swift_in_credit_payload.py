@@ -8,11 +8,11 @@ import typing
 import pydantic
 import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
-from ...types.v410data import V410Data
 from ...types.v420data import V420Data
 from ...types.v430data import V430Data
 from ...types.v3002data import V3002Data
-from ...types.v40023data import V40023Data
+from ...types.v4103data import V4103Data
+from ...types.v40025data import V40025Data
 
 
 class EventSwiftInCreditPayload_430(UniversalBaseModel):
@@ -54,7 +54,7 @@ class EventSwiftInCreditPayload_410(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V410Data] = None
+    data: typing.Optional[V4103Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
@@ -71,7 +71,7 @@ class EventSwiftInCreditPayload_400(UniversalBaseModel):
     subscription_id: typing.Optional[str] = None
     event_type: typing.Optional[str] = None
     sent_at: typing.Optional[dt.datetime] = None
-    data: typing.Optional[V40023Data] = None
+    data: typing.Optional[V40025Data] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

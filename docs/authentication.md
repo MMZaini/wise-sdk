@@ -184,3 +184,30 @@ JOSE payload encryption, signing, card provisioning and embedded SCA require the
 keys and flows agreed with Wise. Generated methods accept the documented payloads
 and headers; the SDK does not automatically perform those workflows or embed
 Wise's separate SCA UI library.
+
+## Settlement allocations
+
+Wise requires a client credentials bearer token and a separate environment-specific
+HMAC secret for [settlement allocations](https://docs.wise.com/api-reference/settlement).
+Keep both on the server. Sign immediately before sending. Pass the same command
+object and unmodified file bytes to the helper and the client. Changing the
+JSON serialization or file encoding changes the signature.
+
+```typescript
+import { signSettlementAllocation } from "@mmzaini/wise-sdk";
+
+const signature = signSettlementAllocation(secret, command, fileBytes);
+await client.settlement.createAllocation({ command, file: fileBytes, ...signature });
+```
+
+```python
+from wise_sdk import sign_settlement_allocation
+
+signature = sign_settlement_allocation(secret, command, file_bytes)
+client.settlement.create_allocation(command=command, file=file_bytes, **signature)
+```
+
+Use a TypeScript `Wise.SettlementAllocationRequest` and a `Uint8Array`, or a Python
+`SettlementAllocationRequest` and `bytes`. For an external signer, supply the two
+required signature fields directly. See [Wise's HMAC guide](https://docs.wise.com/guides/developer/auth-and-security/hmac)
+for the signing rules. The SDK does not retry the upload.

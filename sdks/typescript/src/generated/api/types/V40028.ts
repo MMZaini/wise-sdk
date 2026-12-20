@@ -2,59 +2,33 @@
 
 export interface V40028 {
     /** ID of the webhook subscription that triggered this event. */
-    subscription_id: string;
-    /** Event type identifier. */
-    event_type: V40028.EventType;
+    subscription_id?: string | undefined;
+    /** Event type identifier */
+    event_type?: string | undefined;
     /** Timestamp when the event was sent. */
-    sent_at: string;
-    data: V40028.Data;
+    sent_at?: string | undefined;
+    data?: V40028.Data | undefined;
 }
 
 export namespace V40028 {
-    /** Event type identifier. */
-    export const EventType = {
-        RecipientsStateChange: "recipients#state-change",
-    } as const;
-    export type EventType = (typeof EventType)[keyof typeof EventType];
-
     export interface Data {
-        resource: Data.Resource;
+        resource?: Data.Resource | undefined;
+        /** When the settlement fund was received. */
+        occurred_at?: string | undefined;
     }
 
     export namespace Data {
         export interface Resource {
-            /** Resource identifier for the changed recipient. */
-            id: string;
-            /** Timestamp when the recipient state change occurred. */
-            occurred_at: string;
-            data: Resource.Data;
-        }
-
-        export namespace Resource {
-            export interface Data {
-                /** Recipient account ID. */
-                recipientId: number | bigint;
-                /** Profile ID that owns the recipient. */
-                profileId: number | bigint;
-                /** Recipient account currency. */
-                currency: string;
-                /** Recipient state that triggered the event. */
-                state: Data.State;
-                /** Partner client ID associated with the recipient. */
-                clientId: string;
-            }
-
-            export namespace Data {
-                /** Recipient state that triggered the event. */
-                export const State = {
-                    Create: "CREATE",
-                    Update: "UPDATE",
-                    Deactivate: "DEACTIVATE",
-                    Obfuscate: "OBFUSCATE",
-                    Delete: "DELETE",
-                } as const;
-                export type State = (typeof State)[keyof typeof State];
-            }
+            /** Reference on settlement journal */
+            settlement_reference?: string | undefined;
+            /** Settlement currency */
+            source_currency?: string | undefined;
+            /** The amount Wise paid out on behalf of partner. */
+            source_amount?: number | undefined;
+            /** Total settlement fund received for this settlement journal. */
+            target_amount?: number | undefined;
+            /** Whether amount received matches what is expected. */
+            amount_matched?: boolean | undefined;
         }
     }
 }

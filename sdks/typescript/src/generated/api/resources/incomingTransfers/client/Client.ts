@@ -22,7 +22,7 @@ export class IncomingTransfersClient {
     }
 
     /**
-     * Retrieves an incoming transfer by id. You can pull the incoming-transfer ID from the webhook payload.
+     * Retrieves an incoming transfer by its ID. Retrieve the `incoming_transfer_id` value from the [incoming transfer credited webhook](/api-reference/webhook-event/eventincomingtransfercredited) payload.
      *
      * @param {Wise.GetIncomingTransfersRequest} request
      * @param {IncomingTransfersClient.RequestOptions} requestOptions - Request-specific configuration.
@@ -83,10 +83,7 @@ export class IncomingTransfersClient {
                 case 404:
                     throw new Wise.NotFoundError(_response.error.body as unknown, _response.rawResponse);
                 case 429:
-                    throw new Wise.TooManyRequestsError(
-                        _response.error.body as Record<string, unknown>,
-                        _response.rawResponse,
-                    );
+                    throw new Wise.TooManyRequestsError(_response.error.body as unknown, _response.rawResponse);
                 default:
                     throw new errors.WiseError({
                         statusCode: _response.error.statusCode,

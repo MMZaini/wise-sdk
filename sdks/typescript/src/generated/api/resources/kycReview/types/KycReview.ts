@@ -36,6 +36,7 @@ export namespace KycReview {
         PassedWithRequirements: "PASSED_WITH_REQUIREMENTS",
         WaitingCustomerInput: "WAITING_CUSTOMER_INPUT",
         Processing: "PROCESSING",
+        Expired: "EXPIRED",
     } as const;
     export type Status = (typeof Status)[keyof typeof Status];
     export type TriggerReferences = TriggerReferences.Item[];

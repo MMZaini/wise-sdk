@@ -7,7 +7,7 @@ export type EventProfilesOverdraftLimitThresholdPayload =
     | Wise.EventProfilesOverdraftLimitThresholdPayload._200;
 
 export namespace EventProfilesOverdraftLimitThresholdPayload {
-    export interface _400 extends Wise.V40014 {
+    export interface _400 extends Wise.V40015 {
         schema_version: "4.0.0";
     }
 

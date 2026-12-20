@@ -7,30 +7,24 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 
 class ValidationError(UniversalBaseModel):
+    type: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Details about a specific field validation error.
-    """
-
-    code: str = pydantic.Field()
-    """
-    Machine-readable validation error code.
-
-    Values:
-    - `parameter_missing` - A required field is null, empty, or blank
-    - `parameter_invalid` - A field value is present but not acceptable
-    - `invalid_value` - A field value fails a business validation rule
-    - `invalid_request` - The request structure is malformed or invalid
+    The error type. Always `/errors/types/validation` for these errors.
     """
 
-    ref: str = pydantic.Field()
+    title: typing.Optional[str] = pydantic.Field(default=None)
     """
-    The field that caused the validation error.
-    For nested fields, only the leaf property name is used (e.g., `name` not `submissionData.individual.name`).
+    A short summary of the error type.
     """
 
-    detail: typing.Optional[str] = pydantic.Field(default=None)
+    status: typing.Optional[int] = pydantic.Field(default=None)
     """
-    Human-readable description of the validation error. May be null.
+    The HTTP status code.
+    """
+
+    instance: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The path of the request.
     """
 
     if IS_PYDANTIC_V2:

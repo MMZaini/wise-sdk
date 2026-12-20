@@ -13,8 +13,24 @@ export interface V40020 {
 export namespace V40020 {
     export interface Data {
         resource?: Data.Resource | undefined;
-        /** Timestamp when the event occurred. */
+        /** Transaction amount */
+        amount?: number | undefined;
+        /** ID of the balance credited or debited. */
+        balance_id?: (number | bigint) | undefined;
+        /** Transfer category */
+        channel_name?: string | undefined;
+        /** Currency code */
+        currency?: string | undefined;
+        /** When the transaction occurred. */
         occurred_at?: string | undefined;
+        /** Available balance after current transaction. */
+        post_transaction_balance_amount?: number | undefined;
+        /** Unique identifier for tracking sequence of transaction events. */
+        step_id?: (number | bigint) | undefined;
+        /** Either credit or debit */
+        transaction_type?: string | undefined;
+        /** ID of the transfer. */
+        transfer_reference?: string | undefined;
     }
 
     export namespace Data {
@@ -25,17 +41,6 @@ export namespace V40020 {
             id?: (number | bigint) | undefined;
             /** ID of the profile that owns the account. */
             profile_id?: (number | bigint) | undefined;
-            /** State of the account. */
-            state?: Resource.State | undefined;
-        }
-
-        export namespace Resource {
-            /** State of the account. */
-            export const State = {
-                Active: "ACTIVE",
-                Inactive: "INACTIVE",
-            } as const;
-            export type State = (typeof State)[keyof typeof State];
         }
     }
 }

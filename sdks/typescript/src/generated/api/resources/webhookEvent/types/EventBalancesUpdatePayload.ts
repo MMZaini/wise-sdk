@@ -9,7 +9,7 @@ export type EventBalancesUpdatePayload =
     | Wise.EventBalancesUpdatePayload._210;
 
 export namespace EventBalancesUpdatePayload {
-    export interface _400 extends Wise.V40019 {
+    export interface _400 extends Wise.V40020 {
         schema_version: "4.0.0";
     }
 
