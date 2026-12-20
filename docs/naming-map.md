@@ -1,6 +1,6 @@
 # Endpoint map
 
-Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream REST operations and 1 documented format supplement. Account permissions still apply. Original authentication alternatives and supplement sources are recorded in `openapi/operations.json`.
+Generated from Wise's 2026Q4 specification and the Fern overrides: 229 upstream REST operations and 1 documented format supplement. Account permissions still apply. Original authentication alternatives and supplement sources are recorded in `openapi/operations.json`.
 
 | HTTP | Path | TypeScript | Python | Server |
 | --- | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | POST | `/profiles/{profileId}/balances/hold-limit-breach/{holdLimitBreachId}` | `balances.holdLimitBreaches.close` | `balances.hold_limit_breaches.close` | api |
 | GET | `/profiles/{profileId}/balance-statements/{balanceId}/statement.json` | `statements.get` | `statements.get` | api |
 | POST | `/profiles/{profileId}/bank-details` | `accountDetails.createBankDetails` | `account_details.create_bank_details` | api |
-| GET | `/profiles/{profileId}/account-details` | `accountDetails.get` | `account_details.get` | api |
+| GET | `/balances/account-details/{id}` | `balances.getAccountDetails` | `balances.get_account_details` | api |
 | POST | `/profiles/{profileId}/account-details-orders` | `accountDetails.orders.create` | `account_details.orders.create` | api |
 | GET | `/profiles/{profileId}/account-details-orders` | `accountDetails.orders.list` | `account_details.orders.list` | api |
 | POST | `/profiles/{profileId}/account-details/payments/{paymentId}/returns` | `accountDetails.returnPayment` | `account_details.return_payment` | api |
@@ -42,6 +42,7 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | GET | `/spend/profiles/{profileId}/cards/{cardToken}` | `cards.get` | `cards.get` | api |
 | PUT | `/spend/profiles/{profileId}/cards/{cardToken}/status` | `cards.updateStatus` | `cards.update_status` | api |
 | POST | `/spend/profiles/{profileId}/cards/{cardToken}/reset-pin-count` | `cards.resetPinAttempts` | `cards.reset_pin_attempts` | api |
+| GET | `/spend/profiles/{profileId}/cards/{cardToken}/spending-permissions` | `cards.getPermissions` | `cards.get_permissions` | api |
 | PATCH | `/spend/profiles/{profileId}/cards/{cardToken}/spending-permissions` | `cards.updatePermissions` | `cards.update_permissions` | api |
 | GET | `/twcard-data/v1/clientSideEncryption/fetchEncryptingKey` | `cards.sensitiveDetails.getEncryptionKey` | `cards.sensitive_details.get_encryption_key` | cards |
 | POST | `/twcard-data/v1/sensitive-card-data/details` | `cards.sensitiveDetails.get` | `cards.sensitive_details.get` | cards |
@@ -65,7 +66,6 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | GET | `/delivery-estimates/{transferId}` | `deliveryEstimates.get` | `delivery_estimates.get` | api |
 | POST | `/profiles/{profileId}/direct-debit-accounts` | `directDebitAccounts.create` | `direct_debit_accounts.create` | api |
 | GET | `/profiles/{profileId}/direct-debit-accounts` | `directDebitAccounts.get` | `direct_debit_accounts.get` | api |
-| POST | `/spend/profiles/{profileId}/dispute-form/flows/step/{scheme}/{reason}` | `disputes.submitStep` | `disputes.submit_step` | api |
 | GET | `/spend/profiles/{profileId}/dispute-form/reasons` | `disputes.getReasons` | `disputes.get_reasons` | api |
 | POST | `/spend/profiles/{profileId}/dispute-form/flows/{scheme}/{reason}` | `disputes.submit` | `disputes.submit` | api |
 | POST | `/spend/profiles/{profileId}/dispute-form/file` | `disputes.uploadFile` | `disputes.upload_file` | api |
@@ -79,12 +79,14 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | GET | `/auth/jose/playground/jwe` | `jose.getTestJwe` | `jose.get_test_jwe` | api |
 | POST | `/auth/jose/playground/jwe` | `jose.postTestJwe` | `jose.post_test_jwe` | api |
 | POST | `/auth/jose/playground/jwe-direct-encryption` | `jose.testDirectEncryption` | `jose.test_direct_encryption` | api |
+| GET | `/auth/jose/playground/jwsjwe` | `jose.getTestJwsJwe` | `jose.get_test_jws_jwe` | api |
 | POST | `/auth/jose/playground/jwsjwe` | `jose.testJwsJwe` | `jose.test_jws_jwe` | api |
 | POST | `/profiles/{profileId}/kyc-reviews` | `kycReviews.create` | `kyc_reviews.create` | api |
 | GET | `/profiles/{profileId}/kyc-reviews` | `kycReviews.list` | `kyc_reviews.list` | api |
 | GET | `/profiles/{profileId}/kyc-reviews/{kycReviewId}` | `kycReviews.get` | `kyc_reviews.get` | api |
 | PATCH | `/profiles/{profileId}/kyc-reviews/{kycReviewId}` | `kycReviews.updateRedirectUrl` | `kyc_reviews.update_redirect_url` | api |
 | POST | `/profiles/{profileId}/kyc-requirements/{requirementKey}` | `kycReviews.submitRequirement` | `kyc_reviews.submit_requirement` | api |
+| POST | `/profiles/{profileId}/embedded-flows/link-requests/spend/disputes` | `linkRequests.createDispute` | `link_requests.create_dispute` | api |
 | POST | `/profiles/{profileId}/embedded-flows/link-requests/recipients` | `linkRequests.createRecipient` | `link_requests.create_recipient` | api |
 | POST | `/profiles/{profileId}/embedded-flows/link-requests/payment-instrument` | `linkRequests.createPaymentInstrument` | `link_requests.create_payment_instrument` | api |
 | POST | `/profiles/{profileId}/embedded-flows/link-requests/kyc-reviews` | `linkRequests.createKycReview` | `link_requests.create_kyc_review` | api |
@@ -94,6 +96,9 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | GET | `/profiles/{profileId}/multi-currency-account` | `multiCurrencyAccounts.get` | `multi_currency_accounts.get` | api |
 | GET | `/multi-currency-account/eligibility` | `multiCurrencyAccounts.getEligibility` | `multi_currency_accounts.get_eligibility` | api |
 | POST | `/oauth/token` | `oauth.createToken` | `oauth.create_token` | api |
+| POST | `/login/saml2/sso` | `saml.consumeAssertion` | `saml.consume_assertion` | api |
+| GET | `/saml2/metadata` | `saml.getMetadata` | `saml.get_metadata` | api |
+| GET | `/saml2/authenticate/{registrationId}` | `saml.authenticate` | `saml.authenticate` | api |
 | POST | `/application/users/{userId}/phone-numbers` | `sca.otp.registerPhoneNumber` | `sca.otp.register_phone_number` | api |
 | GET | `/one-time-token/status` | `sca.getOneTimeTokenStatus` | `sca.get_one_time_token_status` | api |
 | POST | `/one-time-token/sms/trigger` | `sca.otp.sendSms` | `sca.otp.send_sms` | api |
@@ -106,7 +111,13 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | POST | `/cases` | `cases.create` | `cases.create` | api |
 | GET | `/cases/{caseId}` | `cases.get` | `cases.get` | api |
 | POST | `/cases/{caseId}/messages` | `cases.submitMessage` | `cases.submit_message` | api |
+| POST | `/cases/files` | `cases.uploadFile` | `cases.upload_file` | api |
 | POST | `/profiles/{profileId}/payin-sessions/{payinSessionId}/paynow` | `payins.createPaynow` | `payins.create_paynow` | api |
+| POST | `/profiles/{profileId}/payment-instruments` | `paymentInstruments.create` | `payment_instruments.create` | api |
+| GET | `/profiles/{profileId}/payment-instruments/{paymentInstrumentId}` | `paymentInstruments.get` | `payment_instruments.get` | api |
+| POST | `/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/manual-confirmation` | `paymentInstruments.confirm` | `payment_instruments.confirm` | api |
+| GET | `/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins` | `paymentInstruments.listPayins` | `payment_instruments.list_payins` | api |
+| POST | `/profiles/{profileId}/payment-instruments/{paymentInstrumentId}/payins` | `paymentInstruments.createPayin` | `payment_instruments.create_payin` | api |
 | GET | `/profiles/{profileId}/transfers/{transferId}/deposit-details/bank-transfer` | `payinDepositDetails.get` | `payin_deposit_details.get` | api |
 | GET | `/profiles` | `profiles.list` | `profiles.list` | api |
 | POST | `/profiles/personal-profile` | `profiles.createPersonal` | `profiles.create_personal` | api |
@@ -121,6 +132,7 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | POST | `/profiles/{profileId}/directors` | `profiles.directors.create` | `profiles.directors.create` | api |
 | GET | `/profiles/{profileId}/directors` | `profiles.directors.list` | `profiles.directors.list` | api |
 | PUT | `/profiles/{profileId}/directors` | `profiles.directors.update` | `profiles.directors.update` | api |
+| DELETE | `/profiles/{profileId}/directors` | `profiles.directors.deleteAll` | `profiles.directors.delete_all` | api |
 | POST | `/profiles/{profileId}/ubos` | `profiles.beneficialOwners.create` | `profiles.beneficial_owners.create` | api |
 | GET | `/profiles/{profileId}/ubos` | `profiles.beneficialOwners.list` | `profiles.beneficial_owners.list` | api |
 | PUT | `/profiles/{profileId}/ubos` | `profiles.beneficialOwners.update` | `profiles.beneficial_owners.update` | api |
@@ -130,6 +142,7 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | POST | `/spend/profiles/{profileId}/cards/{cardToken}/payment-tokens` | `digitalWallets.listPaymentTokens` | `digital_wallets.list_payment_tokens` | api |
 | POST | `/spend/profiles/{profileId}/cards/{cardToken}/payment-tokens/{paymentTokenUniqueReference}/activation` | `digitalWallets.activatePaymentToken` | `digital_wallets.activate_payment_token` | api |
 | POST | `/twcard-data/v1/push-provisioning/encrypted-payload/google-pay` | `digitalWallets.getGooglePayPayload` | `digital_wallets.get_google_pay_payload` | cards |
+| POST | `/twcard-data/v1/push-provisioning/encrypted-payload/google-opc` | `digitalWallets.getGoogleOpcPayload` | `digital_wallets.get_google_opc_payload` | cards |
 | POST | `/twcard-data/v1/push-provisioning/encrypted-payload/apple-pay` | `digitalWallets.getApplePayPayload` | `digital_wallets.get_apple_pay_payload` | cards |
 | POST | `/quotes` | `quotes.createUnauthenticated` | `quotes.create_unauthenticated` | api |
 | POST | `/profiles/{profileId}/quotes` | `quotes.create` | `quotes.create` | api |
@@ -144,11 +157,16 @@ Generated from Wise's 2026Q3 specification and the Fern overrides: 211 upstream 
 | POST | `/quotes/{quoteId}/account-requirements` | `recipients.refreshRequirements` | `recipients.refresh_requirements` | api |
 | POST | `/accounts/{accountId}/quotes/{quoteId}/compatibility` | `recipients.checkCompatibility` | `recipients.check_compatibility` | api |
 | PATCH | `/accounts/{accountId}/confirmations` | `recipients.acceptConfirmations` | `recipients.accept_confirmations` | api |
+| POST | `/settlement/allocations` | `settlement.createAllocation` | `settlement.create_allocation` | api |
+| GET | `/settlement/allocations/{allocationId}` | `settlement.getAllocation` | `settlement.get_allocation` | api |
+| GET | `/settlement/allocations/{allocationId}/payment-intents/{paymentIntentId}` | `settlement.getPaymentIntent` | `settlement.get_payment_intent` | api |
 | GET | `/simulation/transfers/{transferId}/{status}` | `simulations.changeTransferState` | `simulations.change_transfer_state` | api |
 | POST | `/simulation/transfers/{transferId}/payout-failure` | `simulations.failTransferPayout` | `simulations.fail_transfer_payout` | api |
+| POST | `/simulation/transfers/{transferId}/delivery-update` | `simulations.updateTransferDelivery` | `simulations.update_transfer_delivery` | api |
 | POST | `/simulation/profiles/{profileId}/verifications` | `simulations.verifyUser` | `simulations.verify_user` | api |
 | POST | `/simulation/verify-profile` | `simulations.verifyProfile` | `simulations.verify_profile` | api |
 | POST | `/simulation/balance/topup` | `simulations.topUpBalance` | `simulations.top_up_balance` | api |
+| POST | `/simulation/settlement/funds` | `simulations.receiveSettlementFunds` | `simulations.receive_settlement_funds` | api |
 | POST | `/simulation/spend/profiles/{profileId}/cards/{cardToken}/transactions/authorisation` | `simulations.authorizeCardTransaction` | `simulations.authorize_card_transaction` | api |
 | POST | `/simulation/spend/profiles/{profileId}/cards/{cardToken}/transactions/clearing` | `simulations.clearCardTransaction` | `simulations.clear_card_transaction` | api |
 | POST | `/simulation/spend/profiles/{profileId}/cards/{cardToken}/transactions/reversal` | `simulations.reverseCardTransaction` | `simulations.reverse_card_transaction` | api |
