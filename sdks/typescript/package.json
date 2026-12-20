@@ -53,9 +53,9 @@
     "prepublishOnly": "npm run typecheck && npm run build"
   },
   "devDependencies": {
-    "@types/node": "22.20.2",
+    "@types/node": "22.20.8",
     "tsup": "8.5.1",
-    "tsx": "4.23.13",
+    "tsx": "4.23.16",
     "typescript": "5.9.3"
   },
   "overrides": {
