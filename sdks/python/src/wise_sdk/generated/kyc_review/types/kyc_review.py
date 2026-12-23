@@ -50,11 +50,11 @@ class KycReview(UniversalBaseModel):
         FieldMetadata(alias="requiredBy"),
         pydantic.Field(
             alias="requiredBy",
-            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
+            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.",
         ),
     ] = None
     """
-    Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.
+    Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.
     """
 
     trigger_references: typing_extensions.Annotated[

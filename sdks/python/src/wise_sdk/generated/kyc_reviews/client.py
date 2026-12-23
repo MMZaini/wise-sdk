@@ -104,7 +104,7 @@ class KycReviewsClient:
             The profile ID.
 
         type : CreateKycReviewsRequestType
-            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
 
             Following types are available when creating a KYC Review using this endpoint:
             - `QUOTE`
@@ -435,7 +435,7 @@ class AsyncKycReviewsClient:
             The profile ID.
 
         type : CreateKycReviewsRequestType
-            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
 
             Following types are available when creating a KYC Review using this endpoint:
             - `QUOTE`

@@ -59,7 +59,7 @@ export namespace V5002 {
                     /**
                      * Type of the underlying action/process this KYC review is for. Usually a reference to which product
                      * this KYC review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile
-                     * that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+                     * that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
                      */
                     type?: Item.Type | undefined;
                     /**
@@ -75,8 +75,9 @@ export namespace V5002 {
                      * | `TRANSFER`              | `id`          | long           |
                      * | `ADD_MONEY`             | `id`          | long           |
                      * | `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of string |
+                     * | `DATA_REFRESH`          | none          | empty object   |
                      *
-                     * This ID might be null if underlying action is a process like `REPAPERING`.
+                     * This ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.
                      */
                     triggerData?: Record<string, unknown> | undefined;
                 }
@@ -85,7 +86,7 @@ export namespace V5002 {
                     /**
                      * Type of the underlying action/process this KYC review is for. Usually a reference to which product
                      * this KYC review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile
-                     * that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+                     * that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
                      */
                     export const Type = {
                         Quote: "QUOTE",
@@ -95,6 +96,7 @@ export namespace V5002 {
                         Card: "CARD",
                         BankAccountDetails: "BANK_ACCOUNT_DETAILS",
                         InfoRequest: "INFO_REQUEST",
+                        DataRefresh: "DATA_REFRESH",
                     } as const;
                     export type Type = (typeof Type)[keyof typeof Type];
                 }

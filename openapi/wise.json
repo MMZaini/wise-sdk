@@ -10368,7 +10368,7 @@
                 "properties": {
                   "type": {
                     "type": "string",
-                    "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n\nFollowing types are available when creating a KYC Review using this endpoint:\n- `QUOTE`\n- `PROACTIVE_SEND_MONEY`\n- `CARD`\n",
+                    "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n\nFollowing types are available when creating a KYC Review using this endpoint:\n- `QUOTE`\n- `PROACTIVE_SEND_MONEY`\n- `CARD`\n",
                     "enum": [
                       "QUOTE",
                       "PROACTIVE_SEND_MONEY",
@@ -10383,7 +10383,7 @@
                       "id": {
                         "type": "string",
                         "format": "uuid",
-                        "description": "ID of the underlying product object. For example, if type is `QUOTE` then this would be the quote ID. This ID might be null when referencing an ID isn't meaningful. As an example, there's only ever one active refresh cycle per profile so referencing by ID isn't useful.",
+                        "description": "ID of the underlying product object. For example, if type is `QUOTE` then this would be the quote ID. This ID might be null when referencing an ID isn't meaningful. As an example, there's only ever one active data refresh per profile so referencing by ID isn't useful.",
                         "example": "ba83a43a-f623-46f0-956d-196c13e2ab01"
                       }
                     }
@@ -36400,7 +36400,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
+            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.",
             "example": "2024-09-03T16:22:02.257725"
           },
           "triggerReferences": {
@@ -36412,12 +36412,12 @@
               "properties": {
                 "type": {
                   "type": "string",
-                  "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n\nCurrently supported types:\n- `QUOTE`\n- `TRANSFER`\n- `PROACTIVE_SEND_MONEY`\n- `ADD_MONEY`\n- `CARD`\n- `BANK_ACCOUNT_DETAILS`\n- `INFO_REQUEST`\n",
+                  "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n\nCurrently supported types:\n- `QUOTE`\n- `TRANSFER`\n- `PROACTIVE_SEND_MONEY`\n- `ADD_MONEY`\n- `CARD`\n- `BANK_ACCOUNT_DETAILS`\n- `INFO_REQUEST`\n- `DATA_REFRESH`\n",
                   "example": "QUOTE"
                 },
                 "triggerData": {
                   "type": "object",
-                  "description": "Key-value object containing metadata of the underlying product object that triggered the KYC Review.\nFor `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\nFor `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` which contains a list of currencies (e.g. USD, SGD, EUR) that the bank details have been created for.\n\nFields and their data types for each `triggerReference.type`:\n- `QUOTE` - `id` (uuid)\n- `TRANSFER` - `id` (long)\n- `ADD_MONEY` - `id` (long)\n- `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)\n",
+                  "description": "Key-value object containing metadata of the underlying product object that triggered the KYC Review.\nFor `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\nFor `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` which contains a list of currencies (e.g. USD, SGD, EUR) that the bank details have been created for.\nFor `DATA_REFRESH`, `triggerData` is an empty object. Wise creates this KYC Review as part of the periodic data refresh, and there is only one active data refresh per profile.\n\nFields and their data types for each `triggerReference.type`:\n- `QUOTE` - `id` (uuid)\n- `TRANSFER` - `id` (long)\n- `ADD_MONEY` - `id` (long)\n- `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)\n- `DATA_REFRESH` - no fields (empty object)\n",
                   "additionalProperties": true,
                   "example": {
                     "id": "ba83a43a-f623-46f0-956d-196c13e2ab01"
@@ -36481,7 +36481,7 @@
               "object",
               "null"
             ],
-            "description": "Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update redirect URL](kycreviewredirecturlupdate) is called.\n",
+            "description": "Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when [Update redirect URL](kycreviewredirecturlupdate) is called and `status` is `WAITING_CUSTOMER_INPUT`. For a `DATA_REFRESH` KYC Review, `link` is also returned when `status` is `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review during the grace period.\n",
             "properties": {
               "value": {
                 "type": "string",
@@ -36514,7 +36514,7 @@
               "null"
             ],
             "format": "date-time",
-            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
+            "description": "Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.",
             "example": "2024-09-03T16:22:02.257725"
           },
           "triggerReferences": {
@@ -36526,12 +36526,12 @@
               "properties": {
                 "type": {
                   "type": "string",
-                  "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n\nCurrently supported types:\n- `QUOTE`\n- `TRANSFER`\n- `PROACTIVE_SEND_MONEY`\n- `ADD_MONEY`\n- `CARD`\n- `BANK_ACCOUNT_DETAILS`\n- `INFO_REQUEST`\n",
+                  "description": "Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n\nCurrently supported types:\n- `QUOTE`\n- `TRANSFER`\n- `PROACTIVE_SEND_MONEY`\n- `ADD_MONEY`\n- `CARD`\n- `BANK_ACCOUNT_DETAILS`\n- `INFO_REQUEST`\n- `DATA_REFRESH`\n",
                   "example": "QUOTE"
                 },
                 "triggerData": {
                   "type": "object",
-                  "description": "Key-value object containing metadata of the underlying product object that triggered the KYC Review.\nFor `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\nFor `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` which contains a list of currencies (e.g. USD, SGD, EUR) that the bank details have been created for.\n\nFields and their data types for each `triggerReference.type`:\n- `QUOTE` - `id` (uuid)\n- `TRANSFER` - `id` (long)\n- `ADD_MONEY` - `id` (long)\n- `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)\n",
+                  "description": "Key-value object containing metadata of the underlying product object that triggered the KYC Review.\nFor `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\nFor `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` which contains a list of currencies (e.g. USD, SGD, EUR) that the bank details have been created for.\nFor `DATA_REFRESH`, `triggerData` is an empty object. Wise creates this KYC Review as part of the periodic data refresh, and there is only one active data refresh per profile.\n\nFields and their data types for each `triggerReference.type`:\n- `QUOTE` - `id` (uuid)\n- `TRANSFER` - `id` (long)\n- `ADD_MONEY` - `id` (long)\n- `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)\n- `DATA_REFRESH` - no fields (empty object)\n",
                   "additionalProperties": true,
                   "example": {
                     "id": "ba83a43a-f623-46f0-956d-196c13e2ab01"
@@ -55324,7 +55324,7 @@
                       "properties": {
                         "type": {
                           "type": "string",
-                          "description": "Type of the underlying action/process this KYC review is for. Usually a reference to which product\nthis KYC review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n",
+                          "description": "Type of the underlying action/process this KYC review is for. Usually a reference to which product\nthis KYC review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n",
                           "enum": [
                             "QUOTE",
                             "TRANSFER",
@@ -55332,13 +55332,14 @@
                             "ADD_MONEY",
                             "CARD",
                             "BANK_ACCOUNT_DETAILS",
-                            "INFO_REQUEST"
+                            "INFO_REQUEST",
+                            "DATA_REFRESH"
                           ],
                           "example": "QUOTE"
                         },
                         "triggerData": {
                           "type": "object",
-                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\n\n- For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\n- For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| `triggerReference.type` | Field       | Type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | `id`          | uuid           |\n| `TRANSFER`              | `id`          | long           |\n| `ADD_MONEY`             | `id`          | long           |\n| `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.\n",
+                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC review.\n\n- For `QUOTE`, `TRANSFER`, and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.\n- For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` that contains a list of currencies (ex: USD, SGD, EUR)\nthe bank details have been created for.\n\n| `triggerReference.type` | Field       | Type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | `id`          | uuid           |\n| `TRANSFER`              | `id`          | long           |\n| `ADD_MONEY`             | `id`          | long           |\n| `BANK_ACCOUNT_DETAILS`  | `currencies`  | list of string |\n| `DATA_REFRESH`          | none          | empty object   |\n\nThis ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.\n",
                           "additionalProperties": true,
                           "example": {
                             "id": "ba83s43a-f623-46f0-956d-196c13e2ab01"
@@ -55508,20 +55509,21 @@
                       "properties": {
                         "type": {
                           "type": "string",
-                          "description": "Type of the underlying action/process this KYC Review is for. Usually a reference to which product\nthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n",
+                          "description": "Type of the underlying action/process this KYC Review is for. Usually a reference to which product\nthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n",
                           "enum": [
                             "QUOTE",
                             "TRANSFER",
                             "PROACTIVE_SEND_MONEY",
                             "ADD_MONEY",
                             "CARD",
-                            "BANK_ACCOUNT_DETAILS"
+                            "BANK_ACCOUNT_DETAILS",
+                            "DATA_REFRESH"
                           ],
                           "example": "QUOTE"
                         },
                         "triggerData": {
                           "type": "object",
-                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `\"QUOTE\"`, `\"TRANSFER\"` and `\"ADD_MONEY\"` types, triggerData contains an `\"id\"` field that refers to their respective IDs.\nFor `\"BANK_ACCOUNT_DETAILS\"`, triggerData has a field called `\"currencies\"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.\n",
+                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `\"QUOTE\"`, `\"TRANSFER\"` and `\"ADD_MONEY\"` types, triggerData contains an `\"id\"` field that refers to their respective IDs.\nFor `\"BANK_ACCOUNT_DETAILS\"`, triggerData has a field called `\"currencies\"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n| `DATA_REFRESH`          | none          | empty object   |\n\nThis ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.\n",
                           "additionalProperties": true,
                           "example": {
                             "id": "ba83s43a-f623-46f0-956d-196c13e2ab01"
@@ -55659,20 +55661,21 @@
                       "properties": {
                         "type": {
                           "type": "string",
-                          "description": "Type of the underlying action/process this KYC Review is for. Usually a reference to which product\nthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).\n",
+                          "description": "Type of the underlying action/process this KYC Review is for. Usually a reference to which product\nthis KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile\nthat isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).\n",
                           "enum": [
                             "QUOTE",
                             "TRANSFER",
                             "PROACTIVE_SEND_MONEY",
                             "ADD_MONEY",
                             "CARD",
-                            "BANK_ACCOUNT_DETAILS"
+                            "BANK_ACCOUNT_DETAILS",
+                            "DATA_REFRESH"
                           ],
                           "example": "QUOTE"
                         },
                         "triggerData": {
                           "type": "object",
-                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `\"QUOTE\"`, `\"TRANSFER\"` and `\"ADD_MONEY\"` types, triggerData contains an `\"id\"` field that refers to their respective IDs.\nFor `\"BANK_ACCOUNT_DETAILS\"`, triggerData has a field called `\"currencies\"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.\n",
+                          "description": "Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `\"QUOTE\"`, `\"TRANSFER\"` and `\"ADD_MONEY\"` types, triggerData contains an `\"id\"` field that refers to their respective IDs.\nFor `\"BANK_ACCOUNT_DETAILS\"`, triggerData has a field called `\"currencies\"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n| `DATA_REFRESH`          | none          | empty object   |\n\nThis ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.\n",
                           "additionalProperties": true,
                           "example": {
                             "id": "ba83s43a-f623-46f0-956d-196c13e2ab01"
