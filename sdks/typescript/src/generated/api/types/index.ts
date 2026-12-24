@@ -212,6 +212,8 @@ export * from "./RecipientType.js";
 export * from "./RefreshTokenGrant.js";
 export * from "./RegistrationCodeGrant.js";
 export * from "./ResponseBody.js";
+export * from "./RightToReside.js";
+export * from "./RightToReside2.js";
 export * from "./SelectRequirementType.js";
 export * from "./SelectRequirementType2.js";
 export * from "./ServerError.js";

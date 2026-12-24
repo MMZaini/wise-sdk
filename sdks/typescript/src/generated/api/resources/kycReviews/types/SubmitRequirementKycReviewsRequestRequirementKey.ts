@@ -29,6 +29,7 @@ export const SubmitRequirementKycReviewsRequestRequirementKey = {
     LegalEntityShareholder: "LEGAL_ENTITY_SHAREHOLDER",
     PersonalProofOfAddress: "PERSONAL_PROOF_OF_ADDRESS",
     ProofOfTradingAddress: "PROOF_OF_TRADING_ADDRESS",
+    RightToReside: "RIGHT_TO_RESIDE",
     SourceOfFunds: "SOURCE_OF_FUNDS",
     SourceOfWealth: "SOURCE_OF_WEALTH",
     SourceOfWealthInfo: "SOURCE_OF_WEALTH_INFO",

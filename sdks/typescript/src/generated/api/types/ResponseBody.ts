@@ -32,6 +32,7 @@ export type ResponseBody =
     | Wise.LegalEntityShareholder2
     | Wise.PersonalProofOfAddress2
     | Wise.ProofOfTradingAddress2
+    | Wise.RightToReside2
     | Wise.SourceOfFunds2
     | Wise.SourceOfWealth2
     | Wise.SourceOfWealthInfo2

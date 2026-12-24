@@ -46,7 +46,7 @@ export namespace V20017 {
                     /**
                      * Type of the underlying action/process this KYC Review is for. Usually a reference to which product
                      * this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile
-                     * that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+                     * that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
                      */
                     type?: Item.Type | undefined;
                     /**
@@ -61,8 +61,9 @@ export namespace V20017 {
                      * | `TRANSFER`              | id          | long           |
                      * | `ADD_MONEY`             | id          | long           |
                      * | `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |
+                     * | `DATA_REFRESH`          | none          | empty object   |
                      *
-                     * This ID might be null if underlying action is a process like `REPAPERING`.
+                     * This ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.
                      */
                     triggerData?: Record<string, unknown> | undefined;
                 }
@@ -71,7 +72,7 @@ export namespace V20017 {
                     /**
                      * Type of the underlying action/process this KYC Review is for. Usually a reference to which product
                      * this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile
-                     * that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+                     * that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
                      */
                     export const Type = {
                         Quote: "QUOTE",
@@ -80,6 +81,7 @@ export namespace V20017 {
                         AddMoney: "ADD_MONEY",
                         Card: "CARD",
                         BankAccountDetails: "BANK_ACCOUNT_DETAILS",
+                        DataRefresh: "DATA_REFRESH",
                     } as const;
                     export type Type = (typeof Type)[keyof typeof Type];
                 }

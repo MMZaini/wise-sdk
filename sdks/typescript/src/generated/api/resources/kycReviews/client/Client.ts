@@ -415,6 +415,7 @@ export class KycReviewsClient {
      *   "LEGAL_ENTITY_SHAREHOLDER",
      *   "PERSONAL_PROOF_OF_ADDRESS",
      *   "PROOF_OF_TRADING_ADDRESS",
+     *   "RIGHT_TO_RESIDE",
      *   "SOURCE_OF_FUNDS",
      *   "SOURCE_OF_WEALTH",
      *   "SOURCE_OF_WEALTH_INFO",

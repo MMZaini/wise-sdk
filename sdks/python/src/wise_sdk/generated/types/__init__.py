@@ -729,6 +729,59 @@ if typing.TYPE_CHECKING:
     from .refresh_token_grant import RefreshTokenGrant
     from .registration_code_grant import RegistrationCodeGrant
     from .response_body import ResponseBody
+    from .right_to_reside import RightToReside
+    from .right_to_reside2 import RightToReside2
+    from .right_to_reside2eight import RightToReside2Eight
+    from .right_to_reside2eight_errors_item import RightToReside2EightErrorsItem
+    from .right_to_reside2eight_errors_item_code import RightToReside2EightErrorsItemCode
+    from .right_to_reside2eight_errors_item_ref import RightToReside2EightErrorsItemRef
+    from .right_to_reside2eleven import RightToReside2Eleven
+    from .right_to_reside2eleven_errors_item import RightToReside2ElevenErrorsItem
+    from .right_to_reside2eleven_errors_item_code import RightToReside2ElevenErrorsItemCode
+    from .right_to_reside2eleven_errors_item_ref import RightToReside2ElevenErrorsItemRef
+    from .right_to_reside2five import RightToReside2Five
+    from .right_to_reside2five_errors_item import RightToReside2FiveErrorsItem
+    from .right_to_reside2five_errors_item_attributes import RightToReside2FiveErrorsItemAttributes
+    from .right_to_reside2five_errors_item_code import RightToReside2FiveErrorsItemCode
+    from .right_to_reside2five_errors_item_ref import RightToReside2FiveErrorsItemRef
+    from .right_to_reside2nine import RightToReside2Nine
+    from .right_to_reside2nine_errors_item import RightToReside2NineErrorsItem
+    from .right_to_reside2nine_errors_item_code import RightToReside2NineErrorsItemCode
+    from .right_to_reside2nine_errors_item_ref import RightToReside2NineErrorsItemRef
+    from .right_to_reside2one import RightToReside2One
+    from .right_to_reside2one_errors_item import RightToReside2OneErrorsItem
+    from .right_to_reside2one_errors_item_attributes import RightToReside2OneErrorsItemAttributes
+    from .right_to_reside2one_errors_item_code import RightToReside2OneErrorsItemCode
+    from .right_to_reside2one_errors_item_ref import RightToReside2OneErrorsItemRef
+    from .right_to_reside2seventeen import RightToReside2Seventeen
+    from .right_to_reside2seventeen_detail import RightToReside2SeventeenDetail
+    from .right_to_reside2six import RightToReside2Six
+    from .right_to_reside2six_errors_item import RightToReside2SixErrorsItem
+    from .right_to_reside2six_errors_item_code import RightToReside2SixErrorsItemCode
+    from .right_to_reside2six_errors_item_ref import RightToReside2SixErrorsItemRef
+    from .right_to_reside2ten import RightToReside2Ten
+    from .right_to_reside2ten_errors_item import RightToReside2TenErrorsItem
+    from .right_to_reside2ten_errors_item_code import RightToReside2TenErrorsItemCode
+    from .right_to_reside2ten_errors_item_ref import RightToReside2TenErrorsItemRef
+    from .right_to_reside2two import RightToReside2Two
+    from .right_to_reside2two_errors_item import RightToReside2TwoErrorsItem
+    from .right_to_reside2two_errors_item_code import RightToReside2TwoErrorsItemCode
+    from .right_to_reside2two_errors_item_ref import RightToReside2TwoErrorsItemRef
+    from .right_to_reside2zero import RightToReside2Zero
+    from .right_to_reside2zero_errors_item import RightToReside2ZeroErrorsItem
+    from .right_to_reside2zero_errors_item_attributes import RightToReside2ZeroErrorsItemAttributes
+    from .right_to_reside2zero_errors_item_code import RightToReside2ZeroErrorsItemCode
+    from .right_to_reside2zero_errors_item_ref import RightToReside2ZeroErrorsItemRef
+    from .right_to_reside_files import RightToResideFiles
+    from .right_to_reside_files_submission_data import RightToResideFilesSubmissionData
+    from .right_to_reside_files_submission_data_data import RightToResideFilesSubmissionDataData
+    from .right_to_reside_files_submission_data_data_document_type import (
+        RightToResideFilesSubmissionDataDataDocumentType,
+    )
+    from .right_to_reside_one import RightToResideOne
+    from .right_to_reside_one_submission_data import RightToResideOneSubmissionData
+    from .right_to_reside_one_submission_data_data import RightToResideOneSubmissionDataData
+    from .right_to_reside_one_submission_data_data_document_type import RightToResideOneSubmissionDataDataDocumentType
     from .select_requirement_type import SelectRequirementType
     from .select_requirement_type2 import SelectRequirementType2
     from .select_requirement_type2five import SelectRequirementType2Five
@@ -1928,6 +1981,57 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RefreshTokenGrant": ".refresh_token_grant",
     "RegistrationCodeGrant": ".registration_code_grant",
     "ResponseBody": ".response_body",
+    "RightToReside": ".right_to_reside",
+    "RightToReside2": ".right_to_reside2",
+    "RightToReside2Eight": ".right_to_reside2eight",
+    "RightToReside2EightErrorsItem": ".right_to_reside2eight_errors_item",
+    "RightToReside2EightErrorsItemCode": ".right_to_reside2eight_errors_item_code",
+    "RightToReside2EightErrorsItemRef": ".right_to_reside2eight_errors_item_ref",
+    "RightToReside2Eleven": ".right_to_reside2eleven",
+    "RightToReside2ElevenErrorsItem": ".right_to_reside2eleven_errors_item",
+    "RightToReside2ElevenErrorsItemCode": ".right_to_reside2eleven_errors_item_code",
+    "RightToReside2ElevenErrorsItemRef": ".right_to_reside2eleven_errors_item_ref",
+    "RightToReside2Five": ".right_to_reside2five",
+    "RightToReside2FiveErrorsItem": ".right_to_reside2five_errors_item",
+    "RightToReside2FiveErrorsItemAttributes": ".right_to_reside2five_errors_item_attributes",
+    "RightToReside2FiveErrorsItemCode": ".right_to_reside2five_errors_item_code",
+    "RightToReside2FiveErrorsItemRef": ".right_to_reside2five_errors_item_ref",
+    "RightToReside2Nine": ".right_to_reside2nine",
+    "RightToReside2NineErrorsItem": ".right_to_reside2nine_errors_item",
+    "RightToReside2NineErrorsItemCode": ".right_to_reside2nine_errors_item_code",
+    "RightToReside2NineErrorsItemRef": ".right_to_reside2nine_errors_item_ref",
+    "RightToReside2One": ".right_to_reside2one",
+    "RightToReside2OneErrorsItem": ".right_to_reside2one_errors_item",
+    "RightToReside2OneErrorsItemAttributes": ".right_to_reside2one_errors_item_attributes",
+    "RightToReside2OneErrorsItemCode": ".right_to_reside2one_errors_item_code",
+    "RightToReside2OneErrorsItemRef": ".right_to_reside2one_errors_item_ref",
+    "RightToReside2Seventeen": ".right_to_reside2seventeen",
+    "RightToReside2SeventeenDetail": ".right_to_reside2seventeen_detail",
+    "RightToReside2Six": ".right_to_reside2six",
+    "RightToReside2SixErrorsItem": ".right_to_reside2six_errors_item",
+    "RightToReside2SixErrorsItemCode": ".right_to_reside2six_errors_item_code",
+    "RightToReside2SixErrorsItemRef": ".right_to_reside2six_errors_item_ref",
+    "RightToReside2Ten": ".right_to_reside2ten",
+    "RightToReside2TenErrorsItem": ".right_to_reside2ten_errors_item",
+    "RightToReside2TenErrorsItemCode": ".right_to_reside2ten_errors_item_code",
+    "RightToReside2TenErrorsItemRef": ".right_to_reside2ten_errors_item_ref",
+    "RightToReside2Two": ".right_to_reside2two",
+    "RightToReside2TwoErrorsItem": ".right_to_reside2two_errors_item",
+    "RightToReside2TwoErrorsItemCode": ".right_to_reside2two_errors_item_code",
+    "RightToReside2TwoErrorsItemRef": ".right_to_reside2two_errors_item_ref",
+    "RightToReside2Zero": ".right_to_reside2zero",
+    "RightToReside2ZeroErrorsItem": ".right_to_reside2zero_errors_item",
+    "RightToReside2ZeroErrorsItemAttributes": ".right_to_reside2zero_errors_item_attributes",
+    "RightToReside2ZeroErrorsItemCode": ".right_to_reside2zero_errors_item_code",
+    "RightToReside2ZeroErrorsItemRef": ".right_to_reside2zero_errors_item_ref",
+    "RightToResideFiles": ".right_to_reside_files",
+    "RightToResideFilesSubmissionData": ".right_to_reside_files_submission_data",
+    "RightToResideFilesSubmissionDataData": ".right_to_reside_files_submission_data_data",
+    "RightToResideFilesSubmissionDataDataDocumentType": ".right_to_reside_files_submission_data_data_document_type",
+    "RightToResideOne": ".right_to_reside_one",
+    "RightToResideOneSubmissionData": ".right_to_reside_one_submission_data",
+    "RightToResideOneSubmissionDataData": ".right_to_reside_one_submission_data_data",
+    "RightToResideOneSubmissionDataDataDocumentType": ".right_to_reside_one_submission_data_data_document_type",
     "SelectRequirementType": ".select_requirement_type",
     "SelectRequirementType2": ".select_requirement_type2",
     "SelectRequirementType2Five": ".select_requirement_type2five",
@@ -3117,6 +3221,57 @@ __all__ = [
     "RefreshTokenGrant",
     "RegistrationCodeGrant",
     "ResponseBody",
+    "RightToReside",
+    "RightToReside2",
+    "RightToReside2Eight",
+    "RightToReside2EightErrorsItem",
+    "RightToReside2EightErrorsItemCode",
+    "RightToReside2EightErrorsItemRef",
+    "RightToReside2Eleven",
+    "RightToReside2ElevenErrorsItem",
+    "RightToReside2ElevenErrorsItemCode",
+    "RightToReside2ElevenErrorsItemRef",
+    "RightToReside2Five",
+    "RightToReside2FiveErrorsItem",
+    "RightToReside2FiveErrorsItemAttributes",
+    "RightToReside2FiveErrorsItemCode",
+    "RightToReside2FiveErrorsItemRef",
+    "RightToReside2Nine",
+    "RightToReside2NineErrorsItem",
+    "RightToReside2NineErrorsItemCode",
+    "RightToReside2NineErrorsItemRef",
+    "RightToReside2One",
+    "RightToReside2OneErrorsItem",
+    "RightToReside2OneErrorsItemAttributes",
+    "RightToReside2OneErrorsItemCode",
+    "RightToReside2OneErrorsItemRef",
+    "RightToReside2Seventeen",
+    "RightToReside2SeventeenDetail",
+    "RightToReside2Six",
+    "RightToReside2SixErrorsItem",
+    "RightToReside2SixErrorsItemCode",
+    "RightToReside2SixErrorsItemRef",
+    "RightToReside2Ten",
+    "RightToReside2TenErrorsItem",
+    "RightToReside2TenErrorsItemCode",
+    "RightToReside2TenErrorsItemRef",
+    "RightToReside2Two",
+    "RightToReside2TwoErrorsItem",
+    "RightToReside2TwoErrorsItemCode",
+    "RightToReside2TwoErrorsItemRef",
+    "RightToReside2Zero",
+    "RightToReside2ZeroErrorsItem",
+    "RightToReside2ZeroErrorsItemAttributes",
+    "RightToReside2ZeroErrorsItemCode",
+    "RightToReside2ZeroErrorsItemRef",
+    "RightToResideFiles",
+    "RightToResideFilesSubmissionData",
+    "RightToResideFilesSubmissionDataData",
+    "RightToResideFilesSubmissionDataDataDocumentType",
+    "RightToResideOne",
+    "RightToResideOneSubmissionData",
+    "RightToResideOneSubmissionDataData",
+    "RightToResideOneSubmissionDataDataDocumentType",
     "SelectRequirementType",
     "SelectRequirementType2",
     "SelectRequirementType2Five",

@@ -11,7 +11,7 @@ from ...core.serialization import FieldMetadata
 
 class KycReviewWithLinkLink(UniversalBaseModel):
     """
-    Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update redirect URL](kycreviewredirecturlupdate) is called.
+    Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when [Update redirect URL](kycreviewredirecturlupdate) is called and `status` is `WAITING_CUSTOMER_INPUT`. For a `DATA_REFRESH` KYC Review, `link` is also returned when `status` is `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review during the grace period.
     """
 
     value: typing.Optional[str] = pydantic.Field(default=None)

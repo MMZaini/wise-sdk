@@ -3,5 +3,8 @@
 import typing
 
 V40018DataResourceTriggerReferencesItemType = typing.Union[
-    typing.Literal["QUOTE", "TRANSFER", "PROACTIVE_SEND_MONEY", "ADD_MONEY", "CARD", "BANK_ACCOUNT_DETAILS"], typing.Any
+    typing.Literal[
+        "QUOTE", "TRANSFER", "PROACTIVE_SEND_MONEY", "ADD_MONEY", "CARD", "BANK_ACCOUNT_DETAILS", "DATA_REFRESH"
+    ],
+    typing.Any,
 ]
