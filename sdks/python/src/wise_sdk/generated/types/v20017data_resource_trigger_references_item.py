@@ -14,7 +14,7 @@ class V20017DataResourceTriggerReferencesItem(UniversalBaseModel):
     """
     Type of the underlying action/process this KYC Review is for. Usually a reference to which product
     this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile
-    that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+    that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
     """
 
     trigger_data: typing_extensions.Annotated[
@@ -22,7 +22,7 @@ class V20017DataResourceTriggerReferencesItem(UniversalBaseModel):
         FieldMetadata(alias="triggerData"),
         pydantic.Field(
             alias="triggerData",
-            description='Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `"QUOTE"`, `"TRANSFER"` and `"ADD_MONEY"` types, triggerData contains an `"id"` field that refers to their respective IDs.\nFor `"BANK_ACCOUNT_DETAILS"`, triggerData has a field called `"currencies"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n\nThis ID might be null if underlying action is a process like `REPAPERING`.',
+            description='Key-value Object containing metadata of the underlying product object that triggered the KYC Review.\nFor `"QUOTE"`, `"TRANSFER"` and `"ADD_MONEY"` types, triggerData contains an `"id"` field that refers to their respective IDs.\nFor `"BANK_ACCOUNT_DETAILS"`, triggerData has a field called `"currencies"` which contains a list of currencies (i.e USD, SGD, EUR) that\nthe bank details have been created for.\n\n| triggerReference.type | field       | type           |\n|-----------------------|-------------|----------------|\n| `QUOTE`                 | id          | uuid           |\n| `TRANSFER`              | id          | long           |\n| `ADD_MONEY`             | id          | long           |\n| `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |\n| `DATA_REFRESH`          | none          | empty object   |\n\nThis ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.',
         ),
     ] = None
     """
@@ -37,8 +37,9 @@ class V20017DataResourceTriggerReferencesItem(UniversalBaseModel):
     | `TRANSFER`              | id          | long           |
     | `ADD_MONEY`             | id          | long           |
     | `BANK_ACCOUNT_DETAILS`  | currencies  | list of string |
+    | `DATA_REFRESH`          | none          | empty object   |
 
-    This ID might be null if underlying action is a process like `REPAPERING`.
+    This ID might be null if underlying action is a process like `REPAPERING`. For `DATA_REFRESH`, `triggerData` is an empty object.
     """
 
     if IS_PYDANTIC_V2:

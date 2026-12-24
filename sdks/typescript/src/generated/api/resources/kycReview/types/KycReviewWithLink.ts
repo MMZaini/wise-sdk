@@ -10,13 +10,13 @@ export interface KycReviewWithLink {
     id?: string | undefined;
     /** Aggregated state of the underlying requirement set. Any of the states below could move into any other state. */
     status?: KycReviewWithLink.Status | undefined;
-    /** Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update redirect URL](kycreviewredirecturlupdate) is called. */
+    /** Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when [Update redirect URL](kycreviewredirecturlupdate) is called and `status` is `WAITING_CUSTOMER_INPUT`. For a `DATA_REFRESH` KYC Review, `link` is also returned when `status` is `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review during the grace period. */
     link?: (KycReviewWithLink.Link | null) | undefined;
     /** Timestamp marking the creation of the KYC Review. */
     createdAt?: string | undefined;
     /** Timestamp marking the last update of the KYC Review. */
     updatedAt?: string | undefined;
-    /** Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. */
+    /** Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`. */
     requiredBy?: (string | null) | undefined;
     /** List of trigger reference objects. */
     triggerReferences?: KycReviewWithLink.TriggerReferences.Item[] | undefined;
@@ -42,7 +42,7 @@ export namespace KycReviewWithLink {
     export type Status = (typeof Status)[keyof typeof Status];
 
     /**
-     * Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update redirect URL](kycreviewredirecturlupdate) is called.
+     * Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when [Update redirect URL](kycreviewredirecturlupdate) is called and `status` is `WAITING_CUSTOMER_INPUT`. For a `DATA_REFRESH` KYC Review, `link` is also returned when `status` is `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review during the grace period.
      */
     export interface Link {
         /** The URL that the end customer needs to be directed to in order to go through the Hosted KYC flow. */
@@ -59,7 +59,7 @@ export namespace KycReviewWithLink {
          */
         export interface Item {
             /**
-             * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+             * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review pertains to (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
              *
              * Currently supported types:
              * - `QUOTE`
@@ -69,18 +69,21 @@ export namespace KycReviewWithLink {
              * - `CARD`
              * - `BANK_ACCOUNT_DETAILS`
              * - `INFO_REQUEST`
+             * - `DATA_REFRESH`
              */
             type?: string | undefined;
             /**
              * Key-value object containing metadata of the underlying product object that triggered the KYC Review.
              * For `QUOTE`, `TRANSFER` and `ADD_MONEY` types, `triggerData` contains an `id` field that refers to their respective IDs.
              * For `BANK_ACCOUNT_DETAILS`, `triggerData` has a field called `currencies` which contains a list of currencies (e.g. USD, SGD, EUR) that the bank details have been created for.
+             * For `DATA_REFRESH`, `triggerData` is an empty object. Wise creates this KYC Review as part of the periodic data refresh, and there is only one active data refresh per profile.
              *
              * Fields and their data types for each `triggerReference.type`:
              * - `QUOTE` - `id` (uuid)
              * - `TRANSFER` - `id` (long)
              * - `ADD_MONEY` - `id` (long)
              * - `BANK_ACCOUNT_DETAILS` - `currencies` (list of string)
+             * - `DATA_REFRESH` - no fields (empty object)
              */
             triggerData?: Record<string, unknown> | undefined;
         }

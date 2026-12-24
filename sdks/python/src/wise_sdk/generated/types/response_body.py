@@ -30,6 +30,7 @@ from .jpn_personal_mynumber2 import JpnPersonalMynumber2
 from .legal_entity_shareholder2 import LegalEntityShareholder2
 from .personal_proof_of_address2 import PersonalProofOfAddress2
 from .proof_of_trading_address2 import ProofOfTradingAddress2
+from .right_to_reside2 import RightToReside2
 from .select_requirement_type2 import SelectRequirementType2
 from .source_of_funds2 import SourceOfFunds2
 from .source_of_wealth2 import SourceOfWealth2
@@ -69,6 +70,7 @@ ResponseBody = typing.Union[
     LegalEntityShareholder2,
     PersonalProofOfAddress2,
     ProofOfTradingAddress2,
+    RightToReside2,
     SourceOfFunds2,
     SourceOfWealth2,
     SourceOfWealthInfo2,

@@ -30,7 +30,7 @@ class KycReviewWithLink(UniversalBaseModel):
 
     link: typing.Optional[KycReviewWithLinkLink] = pydantic.Field(default=None)
     """
-    Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when `status` is `WAITING_CUSTOMER_INPUT` and [Update redirect URL](kycreviewredirecturlupdate) is called.
+    Contains the URL and expiry of said URL the end customer needs to be directed to in order to go through Hosted KYC flow. `link` is returned only when [Update redirect URL](kycreviewredirecturlupdate) is called and `status` is `WAITING_CUSTOMER_INPUT`. For a `DATA_REFRESH` KYC Review, `link` is also returned when `status` is `PASSED_WITH_REQUIREMENTS`, so the customer can complete the review during the grace period.
     """
 
     created_at: typing_extensions.Annotated[
@@ -56,11 +56,11 @@ class KycReviewWithLink(UniversalBaseModel):
         FieldMetadata(alias="requiredBy"),
         pydantic.Field(
             alias="requiredBy",
-            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.",
+            description="Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.",
         ),
     ] = None
     """
-    Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`.
+    Timestamp by which the underlying requirement set needs to be verified to not block the customer. Only relevant if the status is `PASSED_WITH_REQUIREMENTS`. For a `DATA_REFRESH` KYC Review, this is the end of the grace period. If the customer hasn't completed the review by then, Wise restricts the account and the status changes to `WAITING_CUSTOMER_INPUT`.
     """
 
     trigger_references: typing_extensions.Annotated[

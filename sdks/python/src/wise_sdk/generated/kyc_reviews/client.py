@@ -104,7 +104,7 @@ class KycReviewsClient:
             The profile ID.
 
         type : CreateKycReviewsRequestType
-            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
 
             Following types are available when creating a KYC Review using this endpoint:
             - `QUOTE`
@@ -287,6 +287,7 @@ class KycReviewsClient:
           "LEGAL_ENTITY_SHAREHOLDER",
           "PERSONAL_PROOF_OF_ADDRESS",
           "PROOF_OF_TRADING_ADDRESS",
+          "RIGHT_TO_RESIDE",
           "SOURCE_OF_FUNDS",
           "SOURCE_OF_WEALTH",
           "SOURCE_OF_WEALTH_INFO",
@@ -435,7 +436,7 @@ class AsyncKycReviewsClient:
             The profile ID.
 
         type : CreateKycReviewsRequestType
-            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+            Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
 
             Following types are available when creating a KYC Review using this endpoint:
             - `QUOTE`
@@ -642,6 +643,7 @@ class AsyncKycReviewsClient:
           "LEGAL_ENTITY_SHAREHOLDER",
           "PERSONAL_PROOF_OF_ADDRESS",
           "PROOF_OF_TRADING_ADDRESS",
+          "RIGHT_TO_RESIDE",
           "SOURCE_OF_FUNDS",
           "SOURCE_OF_WEALTH",
           "SOURCE_OF_WEALTH_INFO",

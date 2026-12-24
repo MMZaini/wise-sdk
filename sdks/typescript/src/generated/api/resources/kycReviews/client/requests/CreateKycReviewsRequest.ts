@@ -11,7 +11,7 @@ export interface CreateKycReviewsRequest {
     /** The profile ID. */
     profileId: number | bigint;
     /**
-     * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+     * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
      *
      * Following types are available when creating a KYC Review using this endpoint:
      * - `QUOTE`
@@ -25,7 +25,7 @@ export interface CreateKycReviewsRequest {
 
 export namespace CreateKycReviewsRequest {
     /**
-     * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `REFRESH_CYCLE` or `REPAPERING`).
+     * Type of the underlying action or process this KYC Review is for. Usually a reference to which product this KYC Review is for (like `QUOTE` or `TRANSFER`) or a reference to a KYC process on the profile that isn't related to a specific product (like `DATA_REFRESH` or `REPAPERING`).
      *
      * Following types are available when creating a KYC Review using this endpoint:
      * - `QUOTE`
@@ -43,7 +43,7 @@ export namespace CreateKycReviewsRequest {
      * Object containing data of the underlying product object that triggered the KYC Review.
      */
     export interface TriggerData {
-        /** ID of the underlying product object. For example, if type is `QUOTE` then this would be the quote ID. This ID might be null when referencing an ID isn't meaningful. As an example, there's only ever one active refresh cycle per profile so referencing by ID isn't useful. */
+        /** ID of the underlying product object. For example, if type is `QUOTE` then this would be the quote ID. This ID might be null when referencing an ID isn't meaningful. As an example, there's only ever one active data refresh per profile so referencing by ID isn't useful. */
         id?: string | undefined;
     }
 }
